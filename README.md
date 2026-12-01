@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://tanvi3001.github.io/">
-    <img src="assets/dl-neural-banner.svg" width="100%" alt="Lê Tấn Vĩ (@TanVi3001) — Deep Learning & AI Engineering" />
+    <img src="assets/neural-hero-3d.svg" width="100%" alt="From data to impact. — Animated five-layer 3D neural network with signal flow and a loss landscape. Open the interactive AI portfolio." />
   </a>
 </p>
 
