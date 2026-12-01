@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="58" viewBox="0 0 1200 58" role="img" aria-label="PERFORMANCE DASHBOARD">
+  <defs>
+    <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14092b"/>
+      <stop offset="50%" stop-color="#0b0519"/>
+      <stop offset="100%" stop-color="#14092b"/>
+    </linearGradient>
+    <linearGradient id="hdrStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="50%" stop-color="#e879f9"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)" stroke="url(#hdrStroke)" stroke-width="1.8"/>
+  <path d="M 16 26 L 16 12 L 30 12" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
+  <path d="M 1170 12 L 1184 12 L 1184 26" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
+  <path d="M 16 32 L 16 46 L 30 46" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
+  <path d="M 1170 46 L 1184 46 L 1184 32" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
+  <text x="42" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">PERFORMANCE DASHBOARD</text>
+  <text x="1158" y="34" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".85" letter-spacing="1.1">GITHUB TELEMETRY • STREAK</text>
+</svg>

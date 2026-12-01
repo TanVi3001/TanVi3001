@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://tanvi3001.github.io/">
-    <img src="assets/neural-hero-3d.svg" width="100%" alt="From data to impact. — Animated five-layer 3D neural network with signal flow and a loss landscape. Open the interactive AI portfolio." />
+    <img src="assets/neural-hero-3d.svg" width="100%" alt="Cosmic 3D Neural Observatory — Lê Tấn Vĩ (@TanVi3001)" />
   </a>
 </p>
 
@@ -9,60 +9,60 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/STATUS-ONLINE-7C3AED?style=for-the-badge&amp;labelColor=110B1B" alt="Status: online" />
-  <img src="https://img.shields.io/badge/FOCUS-DEEP%20LEARNING-6D28D9?style=for-the-badge&amp;labelColor=110B1B" alt="Focus: Deep Learning" />
+  <img src="https://img.shields.io/badge/STATUS-ONLINE-7C3AED?style=for-the-badge&amp;labelColor=0B0519" alt="Status: online" />
+  <img src="https://img.shields.io/badge/FOCUS-DEEP%20LEARNING-6D28D9?style=for-the-badge&amp;labelColor=0B0519" alt="Focus: Deep Learning" />
   <a href="https://tanvi3001.github.io/">
-    <img src="https://img.shields.io/badge/EXPLORE-MY%20PORTFOLIO-8B5CF6?style=for-the-badge&amp;logo=threedotjs&amp;logoColor=FFFFFF&amp;labelColor=110B1B" alt="Explore my portfolio — Lê Tấn Vĩ" />
+    <img src="https://img.shields.io/badge/EXPLORE-MY%20PORTFOLIO-8B5CF6?style=for-the-badge&amp;logo=threedotjs&amp;logoColor=FFFFFF&amp;labelColor=0B0519" alt="Explore my portfolio — Lê Tấn Vĩ" />
   </a>
 </p>
 
----
-
-## 🧠 About Me
-
-<img align="right" src="https://github.com/user-attachments/assets/83c23519-b80a-4bfa-9aad-5004939ddfdb" width="240" alt="Profile illustration" />
-
-- 🎓 **UIT Student** passionate about **AI, Deep Learning, Data Science, and real-world ML**
-- 🔬 Main interests: **Deep Learning, Computer Vision, Data Analytics**
-- 🧠 Exploring **Large Language Models (LLMs)** and **Fly Brain / Drosophila brain modeling**
-- ⚡ Building &amp; experimenting with **SolMEV** and high-performance systems
-- 🧩 Strengths: **Problem Solving, Logical Thinking, Team Collaboration**
-- 🚀 Mission: Build useful projects and grow into a strong AI Engineer
-
-<p>
-  <img src="https://img.shields.io/github/followers/TanVi3001?label=Follow&amp;style=social" alt="GitHub followers" />
-  <img src="https://img.shields.io/badge/UIT-Student-8B5CF6?style=flat-square" alt="UIT Student" />
-  <img src="https://img.shields.io/badge/Profile-Deep%20Learning%20V3-9B6DFF?style=flat-square" alt="Profile Deep Learning V3" />
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
 </p>
 
-<br clear="right" />
-
----
-
-## ⚡ Current Focus
-
-- 📘 Strengthening **Deep Learning &amp; ML fundamentals** (end-to-end pipeline)
-- 🧪 Practicing **feature engineering**, neural architectures, and **model evaluation**
-- 🛠️ Building portfolio projects with clean structure
-- 🌱 Learning **MLOps basics** and model deployment
-
----
-
-## 📊 Performance Dashboard
+<p align="center">
+  <img src="assets/about-card.svg" width="100%" alt="About Me — Lê Tấn Vĩ" />
+</p>
 
 <p align="center">
-  <img width="49%" src="https://streak-stats.demolab.com/?user=TanVi3001&amp;theme=tokyonight&amp;hide_border=false&amp;background=0D0A18&amp;ring=A78BFA&amp;fire=C4B5FD&amp;currStreakLabel=C4B5FD&amp;sideNums=EDE9FE&amp;currStreakNum=EDE9FE&amp;sideLabels=B9ABC9&amp;dates=9484A8&amp;stroke=382650" alt="GitHub contribution streak for TanVi3001" />
+  <img src="https://img.shields.io/github/followers/TanVi3001?label=Follow&amp;style=social" alt="GitHub followers" />
+  <img src="https://img.shields.io/badge/UIT-Student-7C3AED?style=for-the-badge&amp;labelColor=0B0519" alt="UIT Student" />
+  <img src="https://img.shields.io/badge/Theme-Cosmic%20Violet-A855F7?style=for-the-badge&amp;labelColor=0B0519" alt="Theme Cosmic Violet" />
+</p>
+
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
+</p>
+
+<p align="center">
+  <img src="assets/focus-card.svg" width="100%" alt="Current Focus — TanVi3001" />
+</p>
+
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
+</p>
+
+<p align="center">
+  <img src="assets/section-dashboard.svg" width="100%" alt="Performance Dashboard" />
+</p>
+
+<p align="center">
+  <img width="54%" src="https://streak-stats.demolab.com/?user=TanVi3001&amp;theme=tokyonight&amp;hide_border=false&amp;background=090414&amp;ring=A855F7&amp;fire=E879F9&amp;currStreakLabel=C4B5FD&amp;sideNums=F5F3FF&amp;currStreakNum=F5F3FF&amp;sideLabels=C4B5FD&amp;dates=9484A8&amp;stroke=8B5CF6" alt="GitHub contribution streak for TanVi3001" />
 </p>
 
 <p align="center">
   <a href="https://github.com/TanVi3001?tab=overview">
-    <img src="https://img.shields.io/badge/View%20Contribution%20Activity-GitHub-7C3AED?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=0D0A18" alt="View contribution activity on GitHub" />
+    <img src="https://img.shields.io/badge/View%20Contribution%20Activity-GitHub-7C3AED?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=0B0519" alt="View contribution activity on GitHub" />
   </a>
 </p>
 
----
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
+</p>
 
-## 🛠️ Tech Stack
+<p align="center">
+  <img src="assets/section-techstack.svg" width="100%" alt="Tech Stack & Tools" />
+</p>
 
 <div align="center">
 
@@ -91,33 +91,41 @@
 
 </div>
 
----
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
+</p>
 
-## 🐍 Contribution Snake
+<p align="center">
+  <img src="assets/section-snake.svg" width="100%" alt="Contribution Snake" />
+</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/TanVi3001/TanVi3001/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub contribution graph for TanVi3001" />
 </p>
 
----
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
+</p>
 
-## 🌐 Connect
+<p align="center">
+  <img src="assets/section-connect.svg" width="100%" alt="Connect & Links" />
+</p>
 
 <p align="center">
   <a href="https://github.com/TanVi3001">
-    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-@TanVi3001-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" />
+    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-@TanVi3001-6D28D9?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=0B0519" />
   </a>
   <a href="https://www.facebook.com/vi.tan.7982780/">
-    <img alt="Facebook" src="https://img.shields.io/badge/Facebook-L%C3%AA%20T%E1%BA%A5n%20V%C4%A9-1877F2?style=for-the-badge&amp;logo=facebook&amp;logoColor=white" />
+    <img alt="Facebook" src="https://img.shields.io/badge/Facebook-L%C3%AA%20T%E1%BA%A5n%20V%C4%A9-7C3AED?style=for-the-badge&amp;logo=facebook&amp;logoColor=white&amp;labelColor=0B0519" />
   </a>
   <a href="https://www.instagram.com/tvi3001/">
-    <img alt="Instagram" src="https://img.shields.io/badge/Instagram-@tvi3001-E4405F?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" />
+    <img alt="Instagram" src="https://img.shields.io/badge/Instagram-@tvi3001-A855F7?style=for-the-badge&amp;logo=instagram&amp;logoColor=white&amp;labelColor=0B0519" />
   </a>
 </p>
 
----
-
-## 💡 Motto
+<p align="center">
+  <img src="assets/divider-purple.svg" width="100%" alt="" />
+</p>
 
 <p align="center">
   <em>"Code in silence. Let your results make the noise."</em>

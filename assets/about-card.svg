@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-label="About Me — Lê Tấn Vĩ">
+  <defs>
+    <radialGradient id="cardBg" cx="25%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#190b38"/>
+      <stop offset="55%" stop-color="#0b0519"/>
+      <stop offset="100%" stop-color="#060310"/>
+    </radialGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#060310" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="1196" height="312" rx="18" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="2"/>
+  <ellipse cx="1030" cy="158" rx="180" ry="130" fill="url(#orbGlow)"/>
+  <!-- Corner Reticles -->
+  <path d="M 18 42 L 18 18 L 42 18" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
+  <path d="M 1158 18 L 1182 18 L 1182 42" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
+  <path d="M 18 274 L 18 298 L 42 298" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
+  <path d="M 1158 298 L 1182 298 L 1182 274" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
+  <!-- Decorative Stars -->
+  <circle cx="960" cy="64" r="1.6" fill="#e9d5ff" opacity=".8"/>
+  <circle cx="1115" cy="92" r="1.4" fill="#f5d0fe" opacity=".75"/>
+  <circle cx="910" cy="248" r="1.5" fill="#c4b5fd" opacity=".7"/>
+  <circle cx="1130" cy="236" r="1.8" fill="#e9d5ff" opacity=".8"/>
+  <!-- Mini Cosmic Neural Emblem (Right) -->
+  <g transform="translate(1035 162)" opacity=".92">
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="5 8" opacity=".65"/>
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-dasharray="3 7" opacity=".55"/>
+    <line x1="-38" y1="-22" x2="0" y2="-40" stroke="#c4b5fd" stroke-width="1.4" opacity=".65"/>
+    <line x1="-38" y1="-22" x2="0" y2="12" stroke="#c4b5fd" stroke-width="1.4" opacity=".65"/>
+    <line x1="-38" y1="24" x2="0" y2="12" stroke="#c4b5fd" stroke-width="1.4" opacity=".65"/>
+    <line x1="0" y1="-40" x2="38" y2="-10" stroke="#e879f9" stroke-width="1.4" opacity=".65"/>
+    <line x1="0" y1="12" x2="38" y2="-10" stroke="#e879f9" stroke-width="1.4" opacity=".65"/>
+    <line x1="0" y1="12" x2="34" y2="28" stroke="#e879f9" stroke-width="1.4" opacity=".65"/>
+    <circle cx="-38" cy="-22" r="5.5" fill="#c4b5fd"/>
+    <circle cx="-38" cy="24" r="5.5" fill="#a855f7"/>
+    <circle cx="0" cy="-40" r="6" fill="#e9d5ff"/>
+    <circle cx="0" cy="12" r="7" fill="#e879f9"/>
+    <circle cx="38" cy="-10" r="6" fill="#c4b5fd"/>
+    <circle cx="34" cy="28" r="5" fill="#a855f7"/>
+  </g>
+  <!-- Header -->
+  <text x="44" y="54" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">ABOUT ME</text>
+  <line x1="44" y1="68" x2="860" y2="68" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
+  <!-- Bullets -->
+  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="16" fill="#ede9fe">
+    <text x="46" y="102"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> <tspan font-weight="700" fill="#ffffff">UIT Student</tspan> passionate about <tspan font-weight="700" fill="#d8b4fe">AI, Deep Learning, Data Science, and real-world ML</tspan></text>
+    <text x="46" y="138"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Main interests: <tspan font-weight="700" fill="#d8b4fe">Deep Learning, Computer Vision, Data Analytics</tspan></text>
+    <text x="46" y="174"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Exploring <tspan font-weight="700" fill="#d8b4fe">Large Language Models (LLMs)</tspan> and <tspan font-weight="700" fill="#d8b4fe">Fly Brain / Drosophila modeling</tspan></text>
+    <text x="46" y="210"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Building &amp; experimenting with <tspan font-weight="700" fill="#f0abfc">SolMEV</tspan> and high-performance systems</text>
+    <text x="46" y="246"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Strengths: <tspan font-weight="700" fill="#d8b4fe">Problem Solving, Logical Thinking, Team Collaboration</tspan></text>
+    <text x="46" y="282"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Mission: Build useful projects and grow into a strong <tspan font-weight="700" fill="#ffffff">AI Engineer</tspan></text>
+  </g>
+</svg>

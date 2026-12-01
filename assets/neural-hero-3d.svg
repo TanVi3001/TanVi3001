@@ -9,23 +9,23 @@
     <stop offset="1" stop-color="#020107"/>
   </radialGradient>
   <radialGradient id="nebViolet" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/>
-    <stop offset=".55" stop-color="#4c1d95" stop-opacity=".11"/>
+    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".36"/>
+    <stop offset=".55" stop-color="#4c1d95" stop-opacity=".14"/>
     <stop offset="1" stop-color="#020107" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="nebCyan" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#38bdf8" stop-opacity=".24"/>
-    <stop offset=".55" stop-color="#1d4ed8" stop-opacity=".08"/>
+    <stop offset="0" stop-color="#a855f7" stop-opacity=".30"/>
+    <stop offset=".55" stop-color="#6d28d9" stop-opacity=".11"/>
     <stop offset="1" stop-color="#020107" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="nebMagenta" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#e879f9" stop-opacity=".22"/>
-    <stop offset=".55" stop-color="#86198f" stop-opacity=".08"/>
+    <stop offset="0" stop-color="#e879f9" stop-opacity=".28"/>
+    <stop offset=".55" stop-color="#86198f" stop-opacity=".10"/>
     <stop offset="1" stop-color="#020107" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="nebGold" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#fbbf24" stop-opacity=".14"/>
-    <stop offset=".6" stop-color="#92400e" stop-opacity=".04"/>
+    <stop offset="0" stop-color="#c084fc" stop-opacity=".22"/>
+    <stop offset=".6" stop-color="#5b21b6" stop-opacity=".07"/>
     <stop offset="1" stop-color="#020107" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="nodeViolet">
@@ -33,30 +33,30 @@
     <stop offset=".66" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/>
   </radialGradient>
   <radialGradient id="nodeCyan">
-    <stop offset="0" stop-color="#f0f9ff"/><stop offset=".28" stop-color="#bae6fd"/>
-    <stop offset=".68" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/>
+    <stop offset="0" stop-color="#faf5ff"/><stop offset=".28" stop-color="#d8b4fe"/>
+    <stop offset=".68" stop-color="#9333ea"/><stop offset="1" stop-color="#4c1d95"/>
   </radialGradient>
   <radialGradient id="nodeMagenta">
     <stop offset="0" stop-color="#fdf4ff"/><stop offset=".28" stop-color="#f5d0fe"/>
     <stop offset=".68" stop-color="#e879f9"/><stop offset="1" stop-color="#86198f"/>
   </radialGradient>
   <radialGradient id="planetCyan" cx="32%" cy="30%" r="68%">
-    <stop offset="0" stop-color="#e0f2fe"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#0f172a"/>
+    <stop offset="0" stop-color="#f3e8ff"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#2e1065"/>
   </radialGradient>
   <radialGradient id="planetGold" cx="32%" cy="30%" r="68%">
-    <stop offset="0" stop-color="#fef9c3"/><stop offset=".45" stop-color="#f59e0b"/><stop offset="1" stop-color="#451a03"/>
+    <stop offset="0" stop-color="#fdf4ff"/><stop offset=".45" stop-color="#e879f9"/><stop offset="1" stop-color="#4a044e"/>
   </radialGradient>
   <linearGradient id="edgeGrad" x1="0" x2="1">
-    <stop stop-color="#38bdf8"/><stop offset=".5" stop-color="#c4b5fd"/><stop offset="1" stop-color="#e879f9"/>
+    <stop stop-color="#7c3aed"/><stop offset=".5" stop-color="#c4b5fd"/><stop offset="1" stop-color="#e879f9"/>
   </linearGradient>
   <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#38bdf8" stop-opacity=".65"/>
-    <stop offset="50%" stop-color="#e9d5ff" stop-opacity=".85"/>
-    <stop offset="100%" stop-color="#e879f9" stop-opacity=".65"/>
+    <stop offset="0%" stop-color="#7c3aed" stop-opacity=".70"/>
+    <stop offset="50%" stop-color="#e9d5ff" stop-opacity=".95"/>
+    <stop offset="100%" stop-color="#e879f9" stop-opacity=".70"/>
   </linearGradient>
   <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-    <stop offset="68%" stop-color="#bae6fd" stop-opacity=".75"/>
+    <stop offset="68%" stop-color="#d8b4fe" stop-opacity=".80"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
   </linearGradient>
   <filter id="glow" x="-250%" y="-250%" width="600%" height="600%">
@@ -604,7 +604,7 @@
 </g>
 <g class="mono" font-size="12" fill="#e9d5ff">
   <text x="58" y="1044" opacity=".90">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
-  <text x="1222" y="1044" text-anchor="end" opacity=".90">CYAN/VIOLET = FORWARD • MAGENTA = BACKPROP</text>
+  <text x="1222" y="1044" text-anchor="end" opacity=".90">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
 </g>
 <rect x="1.5" y="1.5" width="1277" height="1077" rx="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".68"/>
 </g>

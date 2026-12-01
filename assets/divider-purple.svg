@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="28" viewBox="0 0 1200 28" role="img" aria-label="Purple cosmic divider">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#7c3aed" stop-opacity=".65"/>
+      <stop offset="50%" stop-color="#e879f9" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#7c3aed" stop-opacity=".65"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="divGlow" x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divGrad)" stroke-width="1.8" filter="url(#divGlow)"/>
+  <circle cx="360" cy="14" r="2.2" fill="#c4b5fd" opacity=".8"/>
+  <circle cx="840" cy="14" r="2.2" fill="#c4b5fd" opacity=".8"/>
+  <path d="M600 4 L602 12 L610 14 L602 16 L600 24 L598 16 L590 14 L598 12 Z" fill="#f5d0fe" filter="url(#divGlow)"/>
+</svg>
