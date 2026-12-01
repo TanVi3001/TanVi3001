@@ -128,9 +128,5 @@
 </p>
 
 <p align="center">
-  <em>"Code in silence. Let your results make the noise."</em>
-</p>
-
-<p align="center">
-  <img src="assets/profile-footer.svg" width="100%" alt="Learn. Build. Test. Repeat. — TanVi3001 / UIT" />
+  <img src="assets/profile-footer.svg" width="100%" alt="Code in silence. Let your results make the noise. — Learn, Build, Test, Repeat — TanVi3001 / UIT" />
 </p>

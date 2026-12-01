@@ -322,6 +322,55 @@ def build_focus_card() -> str:
 </svg>"""
 
 
+def build_profile_footer() -> str:
+    border = build_magical_border(1200, 176, 18, corner_scale=0.82, compact=False, firefly_dur=12.5)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img" aria-label="Code in silence. Let your results make the noise. — TanVi3001 / UIT">
+  <defs>
+    <radialGradient id="ftrBg" cx="50%" cy="35%" r="85%">
+      <stop offset="0%" stop-color="#1b0c3b"/>
+      <stop offset="55%" stop-color="#0b0519"/>
+      <stop offset="100%" stop-color="#060310"/>
+    </radialGradient>
+    <linearGradient id="ftrLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#a855f7" stop-opacity=".8"/>
+      <stop offset="50%" stop-color="#f0abfc" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#a855f7" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity=".18"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="1196" height="172" rx="18" fill="url(#ftrBg)"/>
+  <!-- Subtle Cosmic Horizon Wave -->
+  <path d="M 30 144 Q 300 118 600 138 T 1170 134 L 1170 168 L 30 168 Z" fill="url(#waveGrad)" opacity=".55">
+    <animate attributeName="d" values="M 30 144 Q 300 118 600 138 T 1170 134 L 1170 168 L 30 168 Z;M 30 138 Q 300 152 600 130 T 1170 142 L 1170 168 L 30 168 Z;M 30 144 Q 300 118 600 138 T 1170 134 L 1170 168 L 30 168 Z" dur="7s" repeatCount="indefinite"/>
+  </path>
+  <!-- Twinkling Stars -->
+  <circle cx="150" cy="48" r="1.7" fill="#e9d5ff"><animate attributeName="opacity" values=".25;1;.25" dur="3.1s" repeatCount="indefinite"/></circle>
+  <circle cx="290" cy="122" r="1.5" fill="#f5d0fe"><animate attributeName="opacity" values=".25;1;.25" dur="3.6s" begin="-1.1s" repeatCount="indefinite"/></circle>
+  <circle cx="910" cy="46" r="1.8" fill="#c4b5fd"><animate attributeName="opacity" values=".25;1;.25" dur="2.9s" begin="-0.7s" repeatCount="indefinite"/></circle>
+  <circle cx="1045" cy="118" r="1.6" fill="#f0abfc"><animate attributeName="opacity" values=".25;1;.25" dur="3.4s" begin="-1.8s" repeatCount="indefinite"/></circle>
+  <!-- Motto -->
+  <text x="600" y="68" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-style="italic" font-weight="600" fill="#f5f3ff" letter-spacing="0.6">
+    <tspan fill="#e879f9" font-style="normal">✦ </tspan>"Code in silence. Let your results make the noise."<tspan fill="#e879f9" font-style="normal"> ✦</tspan>
+  </text>
+  <!-- Glowing Divider + Traveling Pulse -->
+  <line x1="180" y1="96" x2="1020" y2="96" stroke="url(#ftrLine)" stroke-width="1.5"/>
+  <circle cx="600" cy="96" r="2.6" fill="#fdf4ff">
+    <animate attributeName="cx" values="180;1020;180" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Bottom Telemetry Signature -->
+  <text x="600" y="132" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#d8b4fe" letter-spacing="2.2">
+    LEARN • BUILD • TEST • REPEAT   <tspan fill="#a855f7">|</tspan>   TANVI3001 • UIT • DEEP LEARNING &amp; SOLMEV
+  </text>
+  {border}
+</svg>"""
+
+
 def main() -> None:
     write_svg("divider-purple.svg", build_divider())
     write_svg("about-card.svg", build_about_card())
@@ -330,6 +379,7 @@ def main() -> None:
     write_svg("section-techstack.svg", build_section_header("TECH STACK &amp; TOOLS", "AI • SYSTEMS • SOLMEV"))
     write_svg("section-snake.svg", build_section_header("CONTRIBUTION SNAKE", "COMMIT ACTIVITY GRID"))
     write_svg("section-connect.svg", build_section_header("CONNECT &amp; LINKS", "TANVI3001 • UIT"))
+    write_svg("profile-footer.svg", build_profile_footer())
 
 
 if __name__ == "__main__":
