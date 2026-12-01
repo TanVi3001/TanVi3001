@@ -11,14 +11,39 @@
       <stop offset="100%" stop-color="#a855f7"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="1196" height="228" rx="18" fill="url(#focusBg)" stroke="url(#focusBorder)" stroke-width="2"/>
-  <path d="M 18 42 L 18 18 L 42 18" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
-  <path d="M 1158 18 L 1182 18 L 1182 42" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
-  <path d="M 18 190 L 18 214 L 42 214" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
-  <path d="M 1158 214 L 1182 214 L 1182 190" fill="none" stroke="#d8b4fe" stroke-width="1.6" opacity=".8"/>
+  <style>
+    .focus-flow{stroke-dasharray:160 2640;animation:focusTrace 6.5s linear infinite}
+    @keyframes focusTrace{to{stroke-dashoffset:-2800}}
+  </style>
+  <rect x="2" y="2" width="1196" height="228" rx="18" fill="url(#focusBg)" stroke="url(#focusBorder)" stroke-width="1.8" stroke-opacity=".75"/>
+  <rect x="2" y="2" width="1196" height="228" rx="18" fill="none" stroke="#f5d0fe" stroke-width="2.2" class="focus-flow" opacity=".9"/>
+  <g stroke="#d8b4fe" stroke-width="1.6" fill="none">
+    <path d="M 18 42 L 18 18 L 42 18"><animate attributeName="opacity" values=".45;1;.45" dur="3s" repeatCount="indefinite"/></path>
+    <path d="M 1158 18 L 1182 18 L 1182 42"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-0.8s" repeatCount="indefinite"/></path>
+    <path d="M 18 190 L 18 214 L 42 214"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-1.5s" repeatCount="indefinite"/></path>
+    <path d="M 1158 214 L 1182 214 L 1182 190"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-2.2s" repeatCount="indefinite"/></path>
+  </g>
+  <!-- Rotating Gyroscope Ring (Right) -->
+  <g transform="translate(1070 144)" opacity=".85">
+    <g>
+      <circle cx="0" cy="0" r="46" fill="none" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="8 6"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#e879f9" stroke-width="1.2" stroke-dasharray="4 6"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <circle cx="0" cy="0" r="6" fill="#f0abfc">
+      <animate attributeName="r" values="5;8;5" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".6;1;.6" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
   <text x="44" y="52" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">CURRENT FOCUS</text>
-  <text x="1156" y="50" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".85">PIPELINE • ARCHITECTURE • MLOPS</text>
+  <text x="1156" y="50" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88">PIPELINE • ARCHITECTURE • MLOPS</text>
   <line x1="44" y1="66" x2="1156" y2="66" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
+  <circle cx="1156" cy="66" r="2.4" fill="#e879f9">
+    <animate attributeName="cx" values="1156;44;1156" dur="6.5s" repeatCount="indefinite"/>
+  </circle>
   <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="16" fill="#ede9fe">
     <text x="46" y="102"><tspan fill="#e879f9" font-weight="700">◈</tspan> Strengthening <tspan font-weight="700" fill="#d8b4fe">Deep Learning &amp; ML fundamentals</tspan> (end-to-end pipeline)</text>
     <text x="46" y="138"><tspan fill="#e879f9" font-weight="700">◈</tspan> Practicing <tspan font-weight="700" fill="#d8b4fe">feature engineering</tspan>, neural architectures, and <tspan font-weight="700" fill="#d8b4fe">model evaluation</tspan></text>

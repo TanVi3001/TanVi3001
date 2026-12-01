@@ -11,11 +11,22 @@
       <stop offset="100%" stop-color="#7c3aed"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)" stroke="url(#hdrStroke)" stroke-width="1.8"/>
-  <path d="M 16 26 L 16 12 L 30 12" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
-  <path d="M 1170 12 L 1184 12 L 1184 26" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
-  <path d="M 16 32 L 16 46 L 30 46" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
-  <path d="M 1170 46 L 1184 46 L 1184 32" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".75"/>
-  <text x="42" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">TECH STACK &amp; TOOLS</text>
-  <text x="1158" y="34" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".85" letter-spacing="1.1">AI • SYSTEMS • SOLMEV</text>
+  <style>
+    .pulse-border{stroke-dasharray:120 2300;animation:trace 5.5s linear infinite}
+    @keyframes trace{to{stroke-dashoffset:-2420}}
+  </style>
+  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)" stroke="url(#hdrStroke)" stroke-width="1.6" stroke-opacity=".75"/>
+  <rect x="2" y="2" width="1196" height="54" rx="14" fill="none" stroke="#f5d0fe" stroke-width="2" class="pulse-border" opacity=".9"/>
+  <g stroke="#c4b5fd" stroke-width="1.5" fill="none">
+    <path d="M 16 26 L 16 12 L 30 12"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" repeatCount="indefinite"/></path>
+    <path d="M 1170 12 L 1184 12 L 1184 26"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-0.6s" repeatCount="indefinite"/></path>
+    <path d="M 16 32 L 16 46 L 30 46"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/></path>
+    <path d="M 1170 46 L 1184 46 L 1184 32"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-1.9s" repeatCount="indefinite"/></path>
+  </g>
+  <circle cx="32" cy="29" r="3" fill="#e879f9">
+    <animate attributeName="r" values="2.5;4;2.5" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">TECH STACK &amp; TOOLS</text>
+  <text x="1158" y="34" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88" letter-spacing="1.1">AI • SYSTEMS • SOLMEV</text>
 </svg>
