@@ -100,7 +100,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TanVi3001/TanVi3001/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub contribution graph for TanVi3001" />
+  <img src="assets/contribution-snake-3d.svg?v=1" width="100%" alt="3D Isometric Contribution Snake for TanVi3001" />
 </p>
 
 <p align="center">
