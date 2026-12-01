@@ -36,6 +36,71 @@ def fmt_vals(vals: list[float]) -> str:
     return ";".join(f"{v:.2f}" for v in vals)
 
 
+def ellipse_path(rx: float, ry: float) -> str:
+    """Return an SVG elliptical orbit path centered at (0, 0) for <animateMotion>."""
+    return (
+        f"M {rx:.1f} 0 "
+        f"A {rx:.1f} {ry:.1f} 0 1 0 {-rx:.1f} 0 "
+        f"A {rx:.1f} {ry:.1f} 0 1 0 {rx:.1f} 0 Z"
+    )
+
+
+def build_spiral_galaxy(
+    gx: float,
+    gy: float,
+    scale: float,
+    tilt_deg: float,
+    core_col: str,
+    arm_col: str,
+    spin_dur: float,
+    rng: random.Random,
+) -> str:
+    """Build a rotating spiral galaxy with glowing core, two logarithmic arms, and star clusters."""
+    arm_paths: list[str] = []
+    dust_dots: list[str] = []
+    for arm_idx in range(2):
+        base_angle = arm_idx * math.pi
+        pts: list[str] = []
+        steps = 22
+        for s in range(steps + 1):
+            t = s / steps
+            theta = base_angle + t * 2.55 * math.pi
+            r = 4.0 + 58.0 * (t ** 1.12)
+            px = r * math.cos(theta)
+            py = r * math.sin(theta)
+            pts.append(f"{px:.1f},{py:.1f}")
+            if s >= 2:
+                for _ in range(2):
+                    jx = px + rng.uniform(-5.5, 5.5) * (0.4 + t)
+                    jy = py + rng.uniform(-5.5, 5.5) * (0.4 + t)
+                    dr = rng.uniform(0.6, 1.8) * (1.15 - 0.55 * t)
+                    op = rng.uniform(0.35, 0.88) * (1.1 - 0.45 * t)
+                    col = "#fdf4ff" if rng.random() < 0.35 else arm_col
+                    dust_dots.append(
+                        f'<circle cx="{jx:.1f}" cy="{jy:.1f}" r="{dr:.2f}" fill="{col}" opacity="{op:.2f}"/>'
+                    )
+        arm_paths.append(
+            f'<polyline points="{" ".join(pts)}" fill="none" stroke="{arm_col}" '
+            f'stroke-width="2.4" stroke-opacity=".28" stroke-linecap="round"/>'
+        )
+        arm_paths.append(
+            f'<polyline points="{" ".join(pts)}" fill="none" stroke="#f5d0fe" '
+            f'stroke-width="0.9" stroke-opacity=".42" stroke-linecap="round"/>'
+        )
+
+    return (
+        f'<g transform="translate({gx:.1f} {gy:.1f}) rotate({tilt_deg:.1f}) scale({scale:.2f} {scale * 0.56:.2f})">'
+        f'<g>'
+        f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{spin_dur:.1f}s" repeatCount="indefinite"/>'
+        f'<circle cx="0" cy="0" r="34" fill="{arm_col}" opacity=".18" filter="url(#nebSoft)"/>'
+        f'{"".join(arm_paths)}'
+        f'{"".join(dust_dots)}'
+        f'<circle cx="0" cy="0" r="10" fill="{core_col}" opacity=".55" filter="url(#glow)"/>'
+        f'<circle cx="0" cy="0" r="4.5" fill="#ffffff" opacity=".95"/>'
+        f'</g></g>'
+    )
+
+
 def build_svg() -> str:
     rng = random.Random(3001)
     parts: list[str] = []
@@ -148,6 +213,15 @@ def build_svg() -> str:
         )
     parts.append("</g>")
 
+    # 1b. Rotating Spiral Galaxies (background deep-field)
+    galaxies = [
+        (195, 205, 1.35, -24, "#f5d0fe", "#c084fc", 78.0),
+        (1085, 235, 1.10, 18, "#e9d5ff", "#a855f7", 64.0),
+        (1070, 865, 1.45, -16, "#fae8ff", "#e879f9", 86.0),
+    ]
+    for gx, gy, gscale, gtilt, gcore, garm, gdur in galaxies:
+        parts.append(build_spiral_galaxy(gx, gy, gscale, gtilt, gcore, garm, gdur, rng))
+
     # 2. Procedural 180-Star Astronomical Field
     star_colors = ["#ffffff", "#e0f2fe", "#bae6fd", "#fef08a", "#fed7aa", "#e9d5ff"]
     parts.append("<g>")
@@ -233,40 +307,70 @@ def build_svg() -> str:
         parts.append(f'<polyline points="{" ".join(pts)}" stroke-opacity=".28"/>')
     parts.append("</g>")
 
-    # 4. Celestial Orbital Rings & Orbiting Planets
+    # 4. Celestial Orbital Rings & Living Moving Worlds
+    outer_orbit = ellipse_path(575, 235)
+    mid_orbit = ellipse_path(450, 170)
+    tilt_orbit = ellipse_path(615, 290)
+
     parts.append(f'<g transform="translate({CX:.0f} {CY:.0f}) rotate(-13)">')
     parts.append(
         '<ellipse cx="0" cy="0" rx="575" ry="235" fill="none" stroke="url(#orbitGrad)" '
         'stroke-width="1.6" stroke-dasharray="8 10" opacity=".62"/>'
     )
     parts.append(
-        '<ellipse cx="0" cy="0" rx="450" ry="170" fill="none" stroke="#38bdf8" '
+        '<ellipse cx="0" cy="0" rx="450" ry="170" fill="none" stroke="#c084fc" '
         'stroke-width="1.15" stroke-dasharray="3 12" opacity=".46"/>'
     )
-    # Orbiting Cyan Ice Giant (16-step smooth orbit)
-    orb_steps = 16
-    cx_vals = [575 * math.cos(2 * math.pi * k / orb_steps) for k in range(orb_steps + 1)]
-    cy_vals = [235 * math.sin(2 * math.pi * k / orb_steps) for k in range(orb_steps + 1)]
+    # Moving Violet Giant World along outer orbit
     parts.append(
-        f'<circle cx="{cx_vals[0]:.1f}" cy="{cy_vals[0]:.1f}" r="12" fill="url(#planetCyan)" filter="url(#glow)">'
-        f'<animate attributeName="cx" values="{fmt_vals(cx_vals)}" dur="28s" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{fmt_vals(cy_vals)}" dur="28s" repeatCount="indefinite"/></circle>'
+        '<g>'
+        f'<animateMotion dur="32s" repeatCount="indefinite" path="{outer_orbit}"/>'
+        '<circle cx="0" cy="0" r="18" fill="#a855f7" opacity=".20" filter="url(#glow)"/>'
+        '<circle cx="0" cy="0" r="12" fill="url(#planetCyan)" filter="url(#glow)"/>'
+        '</g>'
+    )
+    # Moving Exoplanet + Orbiting Moon along mid orbit
+    parts.append(
+        '<g>'
+        f'<animateMotion dur="22s" begin="-7s" repeatCount="indefinite" path="{mid_orbit}"/>'
+        '<circle cx="0" cy="0" r="8.5" fill="url(#planetGold)" filter="url(#glow)"/>'
+        '<g>'
+        '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite"/>'
+        '<circle cx="17" cy="0" r="2.8" fill="#f5f3ff" filter="url(#glow)"/>'
+        '</g></g>'
     )
     parts.append("</g>")
 
-    # Second tilted orbit with Saturn-like ringed planet
+    # Second tilted orbit with Moving Saturn-like Ringed World
     parts.append(f'<g transform="translate({CX:.0f} {CY:.0f}) rotate(12)">')
     parts.append(
         '<ellipse cx="0" cy="0" rx="615" ry="290" fill="none" stroke="#e879f9" '
-        'stroke-width="1.15" stroke-dasharray="4 14" opacity=".42"/>'
+        'stroke-width="1.15" stroke-dasharray="4 14" opacity=".44"/>'
     )
     parts.append(
-        '<g transform="translate(-520, -155) rotate(-20)">'
-        '<ellipse cx="0" cy="0" rx="30" ry="8.5" fill="none" stroke="#fde68a" stroke-width="2.1" opacity=".85"/>'
+        '<g>'
+        f'<animateMotion dur="42s" begin="-15s" repeatCount="indefinite" path="{tilt_orbit}"/>'
+        '<g transform="rotate(-20)">'
+        '<ellipse cx="0" cy="0" rx="31" ry="8.8" fill="none" stroke="#f5d0fe" stroke-width="2.1" opacity=".88"/>'
+        '<ellipse cx="0" cy="0" rx="23" ry="6.2" fill="none" stroke="#c084fc" stroke-width="1.2" opacity=".68"/>'
         '<circle cx="0" cy="0" r="13.5" fill="url(#planetGold)" filter="url(#glow)"/>'
-        '</g>'
+        '</g></g>'
     )
     parts.append("</g>")
+
+    # Subtle Drifting Asteroid Belt (outer cosmos)
+    parts.append(f'<g transform="translate({CX:.0f} {CY:.0f}) rotate(-6)">')
+    parts.append('<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="120s" repeatCount="indefinite"/>')
+    for _ in range(36):
+        ang = rng.uniform(0, 2 * math.pi)
+        arx = 600 + rng.uniform(-22, 22)
+        ary = 265 + rng.uniform(-14, 14)
+        ax = arx * math.cos(ang)
+        ay = ary * math.sin(ang)
+        ar = rng.uniform(1.0, 2.2)
+        aop = rng.uniform(0.32, 0.75)
+        parts.append(f'<circle cx="{ax:.1f}" cy="{ay:.1f}" r="{ar:.1f}" fill="#e9d5ff" opacity="{aop:.2f}"/>')
+    parts.append("</g></g>")
 
     # 5. 5-Layer 3D Rotating Neural Network
     layer_sizes = [6, 8, 9, 7, 5]
