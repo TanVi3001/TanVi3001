@@ -185,38 +185,37 @@ def build_prism(col: int, row: int, level: int, t_hit: float | None = None) -> s
 
 
 def build_cyber_snake_head() -> str:
-    """Sleek faceted 3D cyber-crystal serpent head with glowing cyan-white eyes and crest."""
+    """Sleek faceted 3D cyber-crystal serpent head pointing +X (0 deg) so rotate() aligns with velocity."""
     return (
         '<g filter="url(#snakeGlow)">'
         # Outer energy aura
-        '<polygon points="0,-13 13,-3 9,10 0,13 -9,10 -13,-3" fill="#a855f7" opacity=".28"/>'
-        # Main faceted cyber-armor shell (dark obsidian-violet + neon edge)
-        '<polygon points="0,-10 10,-2 6,8 0,10 -6,8 -10,-2" fill="#1b0938" stroke="#f0abfc" stroke-width="1.3"/>'
+        '<polygon points="15,0 3,-10 -10,-8 -13,0 -10,8 3,10" fill="#a855f7" opacity=".30"/>'
+        # Main faceted cyber-armor shell pointing right (+X)
+        '<polygon points="13,0 2,-8 -9,-6 -11,0 -9,6 2,8" fill="#1b0938" stroke="#f0abfc" stroke-width="1.35"/>'
         # Top crystal ridge
-        '<polygon points="0,-10 5,-1 0,6 -5,-1" fill="#9333ea" stroke="#fdf4ff" stroke-width=".8"/>'
-        # Twin glowing eyes
-        '<ellipse cx="-4.2" cy="-2.2" rx="2.1" ry="1.3" fill="#ffffff"/>'
-        '<ellipse cx="4.2" cy="-2.2" rx="2.1" ry="1.3" fill="#ffffff"/>'
-        '<circle cx="-4.2" cy="-2.2" r="1.1" fill="#38bdf8"/>'
-        '<circle cx="4.2" cy="-2.2" r="1.1" fill="#38bdf8"/>'
-        # Energy crest core
-        '<circle cx="0" cy="-6.2" r="1.6" fill="#fdf4ff"/>'
+        '<polygon points="11,0 0,-4.5 -7,0 0,4.5" fill="#9333ea" stroke="#fdf4ff" stroke-width=".8"/>'
+        # Twin glowing eyes near the front snout
+        '<ellipse cx="3.5" cy="-3.4" rx="2.2" ry="1.3" fill="#ffffff"/>'
+        '<ellipse cx="3.5" cy="3.4" rx="2.2" ry="1.3" fill="#ffffff"/>'
+        '<circle cx="4.0" cy="-3.4" r="1.1" fill="#38bdf8"/>'
+        '<circle cx="4.0" cy="3.4" r="1.1" fill="#38bdf8"/>'
+        # Energy snout core
+        '<circle cx="9.2" cy="0" r="1.6" fill="#fdf4ff"/>'
         '</g>'
     )
 
 
 def build_cyber_snake_segment(idx: int, total: int) -> str:
-    """Faceted 3D cyber-scale segment tapering toward the tail."""
+    """Overlapping faceted 3D cyber-scale segment tapering toward the tail."""
     t = idx / max(1, total - 1)
-    s = 1.0 - 0.62 * t
-    op = 0.96 - 0.56 * t
-    # Alternate armor-plate highlights for a sleek cyber-serpent spine
+    s = 1.15 - 0.58 * t
+    op = 0.98 - 0.48 * t
     fill = "#7c3aed" if idx % 2 == 1 else "#a855f7"
-    stroke = "#f5d0fe" if idx < 5 else "#c084fc"
+    stroke = "#f5d0fe" if idx < 7 else "#c084fc"
     return (
         f'<g transform="scale({s:.2f})" opacity="{op:.2f}">'
-        f'<polygon points="0,-7.5 8,0 0,7.5 -8,0" fill="#190833" stroke="{stroke}" stroke-width="1.1"/>'
-        f'<polygon points="0,-4.5 4.8,0 0,4.5 -4.8,0" fill="{fill}" stroke="#fdf4ff" stroke-opacity=".55" stroke-width=".6"/>'
+        f'<polygon points="0,-8.5 9.5,0 0,8.5 -9.5,0" fill="#190833" stroke="{stroke}" stroke-width="1.15"/>'
+        f'<polygon points="0,-5.2 5.8,0 0,5.2 -5.8,0" fill="{fill}" stroke="#fdf4ff" stroke-opacity=".62" stroke-width=".65"/>'
         f'</g>'
     )
 
@@ -269,7 +268,7 @@ def build_snake_svg(grid: list[list[int]]) -> str:
 
     # Precompute serpentine visit order so each cell knows its exact t_hit
     visit_order: dict[tuple[int, int], int] = {}
-    path_pts: list[str] = []
+    path_coords: list[tuple[float, float]] = []
     step = 0
     for col in range(cols):
         rows_iter = range(7) if col % 2 == 0 else range(6, -1, -1)
@@ -281,9 +280,24 @@ def build_snake_svg(grid: list[list[int]]) -> str:
             cx, cy = cell_origin(col, row)
             top_cx = cx + UX * 0.39 + VX * 0.38
             top_cy = cy + UY * 0.39 + VY * 0.38 - h - 7.0
-            path_pts.append(f"{top_cx:.1f},{top_cy:.1f}")
-    path_pts.append(path_pts[0])
+            path_coords.append((top_cx, top_cy))
+    path_coords.append(path_coords[0])
     total_steps = max(1, step)
+
+    # Compute heading angles (in degrees) at each step so the head always faces forward
+    import math as _math
+    angles: list[float] = []
+    for i in range(len(path_coords)):
+        x0, y0 = path_coords[i]
+        x1, y1 = path_coords[min(i + 1, len(path_coords) - 1)]
+        if i == len(path_coords) - 1:
+            x0, y0 = path_coords[-2]
+            x1, y1 = path_coords[-1]
+        deg = _math.degrees(_math.atan2(y1 - y0, x1 - x0))
+        angles.append(deg)
+
+    path_pts = [f"{px:.1f},{py:.1f}" for px, py in path_coords]
+    angle_vals = ";".join(f"{a:.1f}" for a in angles)
 
     # Painter's order: draw flat dark base sockets first, then active 3D prisms that get eaten!
     parts.append("<g>")
@@ -307,17 +321,27 @@ def build_snake_svg(grid: list[list[int]]) -> str:
         f"{(0.92 * i / (n_pts - 2)):.4f}" for i in range(n_pts - 1)
     ) + ";1"
 
-    # Render 14-segment 3D Cyber-Crystal Serpent (tail to head)
+    # Render 18-segment tight, continuous 3D Cyber-Crystal Serpent (tail to head)
     parts.append("<g>")
-    num_segs = 14
+    num_segs = 18
     for seg in range(num_segs - 1, -1, -1):
-        delay = -seg * 0.11
-        inner = build_cyber_snake_head() if seg == 0 else build_cyber_snake_segment(seg, num_segs)
+        delay = -seg * 0.042
+        if seg == 0:
+            inner = build_cyber_snake_head()
+            rot_anim = (
+                f'<animateTransform attributeName="transform" type="rotate" additive="sum" '
+                f'keyTimes="{key_times}" values="{angle_vals}" '
+                f'dur="{DUR:.1f}s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            )
+        else:
+            inner = build_cyber_snake_segment(seg, num_segs)
+            rot_anim = ""
         parts.append(
             f'<g>'
             f'<animateTransform attributeName="transform" type="translate" '
             f'keyTimes="{key_times}" values="{vals_str}" '
             f'dur="{DUR:.1f}s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            f'{rot_anim}'
             f'{inner}'
             f'</g>'
         )

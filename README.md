@@ -100,7 +100,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/contribution-snake-3d.svg?v=2" width="100%" alt="3D Isometric Contribution Snake for TanVi3001" />
+  <img src="assets/contribution-snake-3d.svg?v=3" width="100%" alt="3D Isometric Contribution Snake for TanVi3001" />
 </p>
 
 <p align="center">
