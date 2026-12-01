@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SolMEV">
+  <defs>
+    <linearGradient id="solmev-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#130D24" />
+      <stop offset="100%" stop-color="#090612" />
+    </linearGradient>
+    <linearGradient id="solmev-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9945FF" />
+      <stop offset="50%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#14F195" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#solmev-bg)" stroke="#382650" stroke-width="2" />
+  <!-- Top & bottom Solana-style parallel bars -->
+  <path d="M18 19 L42 19 L46 14 L22 14 Z" fill="url(#solmev-grad)" opacity="0.9" />
+  <path d="M18 50 L42 50 L46 45 L22 45 Z" fill="url(#solmev-grad)" opacity="0.9" />
+  <!-- Center MEV lightning bolt -->
+  <path d="M35 21 L23 34 L31 34 L29 43 L41 30 L33 30 Z" fill="url(#solmev-grad)" />
+</svg>
