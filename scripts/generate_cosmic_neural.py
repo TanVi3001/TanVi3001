@@ -36,13 +36,13 @@ def fmt_vals(vals: list[float]) -> str:
     return ";".join(f"{v:.2f}" for v in vals)
 
 
-def ellipse_path(rx: float, ry: float) -> str:
-    """Return an SVG elliptical orbit path centered at (0, 0) for <animateMotion>."""
-    return (
-        f"M {rx:.1f} 0 "
-        f"A {rx:.1f} {ry:.1f} 0 1 0 {-rx:.1f} 0 "
-        f"A {rx:.1f} {ry:.1f} 0 1 0 {rx:.1f} 0 Z"
-    )
+def ellipse_translate_values(rx: float, ry: float, steps: int = 24, phase: float = 0.0) -> str:
+    """Return semicolon-separated 'x,y' values around an ellipse for <animateTransform type='translate'>."""
+    pts = []
+    for k in range(steps + 1):
+        ang = phase + 2.0 * math.pi * k / steps
+        pts.append(f"{rx * math.cos(ang):.1f},{ry * math.sin(ang):.1f}")
+    return ";".join(pts)
 
 
 def build_spiral_galaxy(
@@ -308,9 +308,9 @@ def build_svg() -> str:
     parts.append("</g>")
 
     # 4. Celestial Orbital Rings & Living Moving Worlds
-    outer_orbit = ellipse_path(575, 235)
-    mid_orbit = ellipse_path(450, 170)
-    tilt_orbit = ellipse_path(615, 290)
+    outer_vals = ellipse_translate_values(575, 235, steps=24, phase=0.2)
+    mid_vals = ellipse_translate_values(450, 170, steps=24, phase=2.4)
+    tilt_vals = ellipse_translate_values(615, 290, steps=24, phase=3.7)
 
     parts.append(f'<g transform="translate({CX:.0f} {CY:.0f}) rotate(-13)">')
     parts.append(
@@ -324,18 +324,18 @@ def build_svg() -> str:
     # Moving Violet Giant World along outer orbit
     parts.append(
         '<g>'
-        f'<animateMotion dur="32s" repeatCount="indefinite" path="{outer_orbit}"/>'
-        '<circle cx="0" cy="0" r="18" fill="#a855f7" opacity=".20" filter="url(#glow)"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="{outer_vals}" dur="26s" repeatCount="indefinite"/>'
+        '<circle cx="0" cy="0" r="18" fill="#a855f7" opacity=".22" filter="url(#glow)"/>'
         '<circle cx="0" cy="0" r="12" fill="url(#planetCyan)" filter="url(#glow)"/>'
         '</g>'
     )
     # Moving Exoplanet + Orbiting Moon along mid orbit
     parts.append(
         '<g>'
-        f'<animateMotion dur="22s" begin="-7s" repeatCount="indefinite" path="{mid_orbit}"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="{mid_vals}" dur="19s" repeatCount="indefinite"/>'
         '<circle cx="0" cy="0" r="8.5" fill="url(#planetGold)" filter="url(#glow)"/>'
         '<g>'
-        '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite"/>'
+        '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.0s" repeatCount="indefinite"/>'
         '<circle cx="17" cy="0" r="2.8" fill="#f5f3ff" filter="url(#glow)"/>'
         '</g></g>'
     )
@@ -349,7 +349,7 @@ def build_svg() -> str:
     )
     parts.append(
         '<g>'
-        f'<animateMotion dur="42s" begin="-15s" repeatCount="indefinite" path="{tilt_orbit}"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="{tilt_vals}" dur="32s" repeatCount="indefinite"/>'
         '<g transform="rotate(-20)">'
         '<ellipse cx="0" cy="0" rx="31" ry="8.8" fill="none" stroke="#f5d0fe" stroke-width="2.1" opacity=".88"/>'
         '<ellipse cx="0" cy="0" rx="23" ry="6.2" fill="none" stroke="#c084fc" stroke-width="1.2" opacity=".68"/>'

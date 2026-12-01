@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://tanvi3001.github.io/">
-    <img src="assets/neural-hero-3d.svg" width="100%" alt="Cosmic 3D Neural Observatory — Lê Tấn Vĩ (@TanVi3001)" />
+    <img src="assets/neural-hero-3d.svg?v=2" width="100%" alt="Cosmic 3D Neural Observatory — Lê Tấn Vĩ (@TanVi3001)" />
   </a>
 </p>
 
