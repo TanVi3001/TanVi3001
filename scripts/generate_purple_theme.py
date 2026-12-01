@@ -13,14 +13,161 @@ def write_svg(name: str, content: str) -> None:
     print(f"Generated {path.name} ({path.stat().st_size:,} bytes)")
 
 
+def rounded_rect_path(x: float, y: float, w: float, h: float, r: float) -> str:
+    """Return an SVG path string for a rounded rectangle (for animateMotion)."""
+    return (
+        f"M {x + r:.1f} {y:.1f} "
+        f"L {x + w - r:.1f} {y:.1f} "
+        f"A {r:.1f} {r:.1f} 0 0 1 {x + w:.1f} {y + r:.1f} "
+        f"L {x + w:.1f} {y + h - r:.1f} "
+        f"A {r:.1f} {r:.1f} 0 0 1 {x + w - r:.1f} {y + h:.1f} "
+        f"L {x + r:.1f} {y + h:.1f} "
+        f"A {r:.1f} {r:.1f} 0 0 1 {x:.1f} {y + h - r:.1f} "
+        f"L {x:.1f} {y + r:.1f} "
+        f"A {r:.1f} {r:.1f} 0 0 1 {x + r:.1f} {y:.1f} Z"
+    )
+
+
+def _corner_ornament(cx: float, cy: float, sx: int, sy: int, scale: float, compact: bool) -> str:
+    """Build neural dendrites, cosmic crystals, and sci-fi clamps at one corner."""
+    s = scale
+    # Local coordinate space starts at corner (0, 0) and grows inward by (sx, sy)
+    dendrite_d1 = (
+        f"M 4 36 C 18 28, 32 18, 56 14 C 76 11, 92 18, 114 9"
+        if not compact
+        else f"M 4 22 C 16 14, 34 10, 62 7"
+    )
+    dendrite_d2 = (
+        f"M 36 4 C 28 20, 18 38, 13 66 C 9 86, 17 102, 8 124"
+        if not compact
+        else f"M 24 3 C 18 12, 12 20, 8 34"
+    )
+    dendrite_d3 = (
+        f"M 22 22 C 38 26, 54 32, 72 28"
+        if not compact
+        else ""
+    )
+
+    crystals = f"""
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>"""
+
+    clamp = f"""
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>"""
+
+    synapses = (
+        """
+      <circle cx="56" cy="14" r="2.6" fill="#f5d0fe"><animate attributeName="r" values="2;3.4;2" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="114" cy="9" r="2.2" fill="#c4b5fd"><animate attributeName="r" values="1.8;3.0;1.8" dur="2.8s" begin="-0.7s" repeatCount="indefinite"/></circle>
+      <circle cx="13" cy="66" r="2.5" fill="#e879f9"><animate attributeName="r" values="1.9;3.3;1.9" dur="2.6s" begin="-1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="124" r="2.1" fill="#c4b5fd"><animate attributeName="r" values="1.7;2.9;1.7" dur="3.0s" begin="-1.6s" repeatCount="indefinite"/></circle>
+      <circle cx="72" cy="28" r="2.0" fill="#f0abfc"><animate attributeName="opacity" values=".35;1;.35" dur="2.1s" repeatCount="indefinite"/></circle>"""
+        if not compact
+        else """
+      <circle cx="62" cy="7" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="1.6;2.8;1.6" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="34" r="2.0" fill="#e879f9"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle>"""
+    )
+
+    d3_el = (
+        f'<path d="{dendrite_d3}" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-dasharray="3 6" opacity=".75"/>'
+        if dendrite_d3
+        else ""
+    )
+
+    return f"""
+    <g transform="translate({cx:.1f} {cy:.1f}) scale({sx * s:.3f} {sy * s:.3f})">
+      <path d="{dendrite_d1}" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="{dendrite_d2}" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      {d3_el}
+      {synapses}
+      {crystals}
+      {clamp}
+    </g>"""
+
+
+def build_magical_border(
+    width: float,
+    height: float,
+    rx: float,
+    *,
+    corner_scale: float = 1.0,
+    compact: bool = False,
+    firefly_dur: float = 14.0,
+) -> str:
+    """Build an animated purple border with clamps, dendrites, crystals, and orbiting fireflies."""
+    pad = 1.5
+    bw = width - 2 * pad
+    bh = height - 2 * pad
+    orbit_path = rounded_rect_path(pad, pad, bw, bh, rx)
+    perim = 2 * (bw + bh)
+    dash_len = max(90, int(perim * 0.06))
+    gap_len = int(perim)
+
+    corners = "".join([
+        _corner_ornament(pad, pad, 1, 1, corner_scale, compact),
+        _corner_ornament(width - pad, pad, -1, 1, corner_scale, compact),
+        _corner_ornament(pad, height - pad, 1, -1, corner_scale, compact),
+        _corner_ornament(width - pad, height - pad, -1, -1, corner_scale, compact),
+    ])
+
+    # Top & bottom center sci-fi notches
+    mid_x = width / 2.0
+    notches = f"""
+    <g opacity=".85">
+      <path d="M {mid_x - 36:.1f} {pad} L {mid_x - 24:.1f} {pad + 7:.1f} L {mid_x + 24:.1f} {pad + 7:.1f} L {mid_x + 36:.1f} {pad}" fill="#14092b" stroke="#c084fc" stroke-width="1.2"/>
+      <circle cx="{mid_x:.1f}" cy="{pad + 3.5:.1f}" r="2.2" fill="#f5d0fe"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+      <path d="M {mid_x - 36:.1f} {height - pad:.1f} L {mid_x - 24:.1f} {height - pad - 7:.1f} L {mid_x + 24:.1f} {height - pad - 7:.1f} L {mid_x + 36:.1f} {height - pad:.1f}" fill="#14092b" stroke="#c084fc" stroke-width="1.2"/>
+      <circle cx="{mid_x:.1f}" cy="{height - pad - 3.5:.1f}" r="2.2" fill="#f5d0fe"><animate attributeName="opacity" values=".4;1;.4" dur="2s" begin="-1s" repeatCount="indefinite"/></circle>
+    </g>"""
+
+    # Orbiting cosmic fireflies along the border perimeter
+    fireflies = f"""
+    <g>
+      <circle r="3.4" fill="#fdf4ff" filter="url(#borderGlow)">
+        <animateMotion dur="{firefly_dur:.1f}s" repeatCount="indefinite" path="{orbit_path}"/>
+      </circle>
+      <circle r="2.6" fill="#e879f9" filter="url(#borderGlow)">
+        <animateMotion dur="{firefly_dur:.1f}s" begin="-{firefly_dur / 2:.1f}s" repeatCount="indefinite" path="{orbit_path}"/>
+      </circle>
+    </g>"""
+
+    return f"""
+  <defs>
+    <filter id="borderGlow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="{pad}" y="{pad}" width="{bw}" height="{bh}" rx="{rx}" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".75"/>
+  <rect x="{pad}" y="{pad}" width="{bw}" height="{bh}" rx="{rx}" fill="none" stroke="#f5d0fe" stroke-width="2.2" stroke-dasharray="{dash_len} {gap_len}" opacity=".92">
+    <animate attributeName="stroke-dashoffset" from="0" to="-{dash_len + gap_len}" dur="{firefly_dur:.1f}s" repeatCount="indefinite"/>
+  </rect>
+  {corners}
+  {notches}
+  {fireflies}"""
+
+
 def build_divider() -> str:
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="28" viewBox="0 0 1200 28" role="img" aria-label="Animated purple cosmic divider">
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="32" viewBox="0 0 1200 32" role="img" aria-label="Animated purple cosmic divider">
   <defs>
     <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#7c3aed" stop-opacity=".65"/>
+      <stop offset="20%" stop-color="#7c3aed" stop-opacity=".70"/>
       <stop offset="50%" stop-color="#e879f9" stop-opacity="1"/>
-      <stop offset="78%" stop-color="#7c3aed" stop-opacity=".65"/>
+      <stop offset="80%" stop-color="#7c3aed" stop-opacity=".70"/>
       <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
     </linearGradient>
     <filter id="divGlow" x="-20%" y="-200%" width="140%" height="500%">
@@ -28,104 +175,67 @@ def build_divider() -> str:
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divGrad)" stroke-width="1.8" filter="url(#divGlow)"/>
-  <!-- Traveling light pulses -->
-  <circle cx="600" cy="14" r="2.6" fill="#f5d0fe" filter="url(#divGlow)">
-    <animate attributeName="cx" values="600;1160" dur="3.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0" dur="3.6s" repeatCount="indefinite"/>
+  <line x1="20" y1="16" x2="1180" y2="16" stroke="url(#divGrad)" stroke-width="1.8" filter="url(#divGlow)"/>
+  <circle cx="600" cy="16" r="2.8" fill="#f5d0fe" filter="url(#divGlow)">
+    <animate attributeName="cx" values="600;1160" dur="3.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="3.4s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="600" cy="14" r="2.6" fill="#f5d0fe" filter="url(#divGlow)">
-    <animate attributeName="cx" values="600;40" dur="3.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0" dur="3.6s" repeatCount="indefinite"/>
+  <circle cx="600" cy="16" r="2.8" fill="#f5d0fe" filter="url(#divGlow)">
+    <animate attributeName="cx" values="600;40" dur="3.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="3.4s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="360" cy="14" r="2.2" fill="#c4b5fd">
-    <animate attributeName="opacity" values=".3;1;.3" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="840" cy="14" r="2.2" fill="#c4b5fd">
-    <animate attributeName="opacity" values=".3;1;.3" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
-  </circle>
-  <g transform="translate(600 14)">
-    <path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" fill="#f5d0fe" filter="url(#divGlow)">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".65;1;.65" dur="2.2s" repeatCount="indefinite"/>
+  <g transform="translate(600 16)">
+    <path d="M0 -11 L2.2 -2.2 L11 0 L2.2 2.2 L0 11 L-2.2 2.2 L-11 0 L-2.2 -2.2 Z" fill="#f5d0fe" filter="url(#divGlow)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
     </path>
   </g>
 </svg>"""
 
 
 def build_section_header(title: str, subtitle: str) -> str:
+    border = build_magical_border(1200, 58, 14, corner_scale=0.65, compact=True, firefly_dur=10.0)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="58" viewBox="0 0 1200 58" role="img" aria-label="{title}">
   <defs>
     <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#14092b"/>
+      <stop offset="0%" stop-color="#15092e"/>
       <stop offset="50%" stop-color="#0b0519"/>
-      <stop offset="100%" stop-color="#14092b"/>
-    </linearGradient>
-    <linearGradient id="hdrStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7c3aed"/>
-      <stop offset="50%" stop-color="#e879f9"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#15092e"/>
     </linearGradient>
   </defs>
-  <style>
-    .pulse-border{{stroke-dasharray:120 2300;animation:trace 5.5s linear infinite}}
-    @keyframes trace{{to{{stroke-dashoffset:-2420}}}}
-  </style>
-  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)" stroke="url(#hdrStroke)" stroke-width="1.6" stroke-opacity=".75"/>
-  <rect x="2" y="2" width="1196" height="54" rx="14" fill="none" stroke="#f5d0fe" stroke-width="2" class="pulse-border" opacity=".9"/>
-  <g stroke="#c4b5fd" stroke-width="1.5" fill="none">
-    <path d="M 16 26 L 16 12 L 30 12"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" repeatCount="indefinite"/></path>
-    <path d="M 1170 12 L 1184 12 L 1184 26"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-0.6s" repeatCount="indefinite"/></path>
-    <path d="M 16 32 L 16 46 L 30 46"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/></path>
-    <path d="M 1170 46 L 1184 46 L 1184 32"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-1.9s" repeatCount="indefinite"/></path>
-  </g>
-  <circle cx="32" cy="29" r="3" fill="#e879f9">
-    <animate attributeName="r" values="2.5;4;2.5" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/>
+  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)"/>
+  <circle cx="52" cy="29" r="3.2" fill="#e879f9">
+    <animate attributeName="r" values="2.6;4.2;2.6" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">{title}</text>
-  <text x="1158" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">{subtitle}</text>
+  <text x="68" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">{title}</text>
+  <text x="1142" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">{subtitle}</text>
+  {border}
 </svg>"""
 
 
 def build_about_card() -> str:
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-label="About Me — Lê Tấn Vĩ">
+    border = build_magical_border(1200, 316, 18, corner_scale=0.92, compact=False, firefly_dur=13.0)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-label="About Me — Lê Tấn Vĩ">
   <defs>
     <radialGradient id="cardBg" cx="25%" cy="30%" r="85%">
       <stop offset="0%" stop-color="#190b38"/>
       <stop offset="55%" stop-color="#0b0519"/>
       <stop offset="100%" stop-color="#060310"/>
     </radialGradient>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="50%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#e879f9"/>
-    </linearGradient>
     <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#a855f7" stop-opacity=".38"/>
       <stop offset="100%" stop-color="#060310" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
-    .border-flow{stroke-dasharray:180 2820;animation:cardTrace 7s linear infinite}
-    .syn-flow{stroke-dasharray:4 8;animation:syn 1.2s linear infinite}
-    @keyframes cardTrace{to{stroke-dashoffset:-3000}}
-    @keyframes syn{to{stroke-dashoffset:-24}}
+    .syn-flow{{stroke-dasharray:4 8;animation:syn 1.2s linear infinite}}
+    @keyframes syn{{to{{stroke-dashoffset:-24}}}}
   </style>
-  <rect x="2" y="2" width="1196" height="312" rx="18" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.8" stroke-opacity=".75"/>
-  <rect x="2" y="2" width="1196" height="312" rx="18" fill="none" stroke="#f5d0fe" stroke-width="2.2" class="border-flow" opacity=".9"/>
+  <rect x="2" y="2" width="1196" height="312" rx="18" fill="url(#cardBg)"/>
   <ellipse cx="1035" cy="162" rx="175" ry="130" fill="url(#orbGlow)">
     <animate attributeName="rx" values="165;190;165" dur="4.5s" repeatCount="indefinite"/>
   </ellipse>
-  <!-- Corner Reticles -->
-  <g stroke="#d8b4fe" stroke-width="1.6" fill="none">
-    <path d="M 18 42 L 18 18 L 42 18"><animate attributeName="opacity" values=".45;1;.45" dur="3s" repeatCount="indefinite"/></path>
-    <path d="M 1158 18 L 1182 18 L 1182 42"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-0.8s" repeatCount="indefinite"/></path>
-    <path d="M 18 274 L 18 298 L 42 298"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-1.5s" repeatCount="indefinite"/></path>
-    <path d="M 1158 298 L 1182 298 L 1182 274"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-2.2s" repeatCount="indefinite"/></path>
-  </g>
   <!-- Twinkling Decorative Stars -->
-  <circle cx="960" cy="64" r="1.8" fill="#e9d5ff"><animate attributeName="opacity" values=".25;1;.25" dur="2.8s" repeatCount="indefinite"/></circle>
+  <circle cx="955" cy="64" r="1.8" fill="#e9d5ff"><animate attributeName="opacity" values=".25;1;.25" dur="2.8s" repeatCount="indefinite"/></circle>
   <circle cx="1115" cy="92" r="1.6" fill="#f5d0fe"><animate attributeName="opacity" values=".25;1;.25" dur="3.4s" begin="-1.1s" repeatCount="indefinite"/></circle>
   <circle cx="910" cy="248" r="1.7" fill="#c4b5fd"><animate attributeName="opacity" values=".25;1;.25" dur="3.1s" begin="-0.6s" repeatCount="indefinite"/></circle>
   <circle cx="1130" cy="236" r="2.0" fill="#e9d5ff"><animate attributeName="opacity" values=".25;1;.25" dur="2.6s" begin="-1.8s" repeatCount="indefinite"/></circle>
@@ -141,14 +251,12 @@ def build_about_card() -> str:
       <circle cx="-56" cy="0" r="2.8" fill="#f0abfc"/>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
     </g>
-    <!-- Pulsing Synapses -->
     <line x1="-38" y1="-22" x2="0" y2="-40" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
     <line x1="-38" y1="-22" x2="0" y2="12" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
     <line x1="-38" y1="24" x2="0" y2="12" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
     <line x1="0" y1="-40" x2="38" y2="-10" stroke="#e879f9" stroke-width="1.5" class="syn-flow"/>
     <line x1="0" y1="12" x2="38" y2="-10" stroke="#e879f9" stroke-width="1.5" class="syn-flow"/>
     <line x1="0" y1="12" x2="34" y2="28" stroke="#e879f9" stroke-width="1.5" class="syn-flow"/>
-    <!-- Breathing Nodes -->
     <circle cx="-38" cy="-22" r="5.5" fill="#c4b5fd"><animate attributeName="r" values="5;6.6;5" dur="2.2s" repeatCount="indefinite"/></circle>
     <circle cx="-38" cy="24" r="5.5" fill="#a855f7"><animate attributeName="r" values="5;6.6;5" dur="2.2s" begin="-0.5s" repeatCount="indefinite"/></circle>
     <circle cx="0" cy="-40" r="6" fill="#e9d5ff"><animate attributeName="r" values="5.5;7.2;5.5" dur="2.2s" begin="-0.9s" repeatCount="indefinite"/></circle>
@@ -156,52 +264,35 @@ def build_about_card() -> str:
     <circle cx="38" cy="-10" r="6" fill="#c4b5fd"><animate attributeName="r" values="5.5;7.2;5.5" dur="2.2s" begin="-1.7s" repeatCount="indefinite"/></circle>
     <circle cx="34" cy="28" r="5" fill="#a855f7"><animate attributeName="r" values="4.5;6.2;4.5" dur="2.2s" begin="-2.0s" repeatCount="indefinite"/></circle>
   </g>
-  <!-- Header -->
-  <text x="44" y="54" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">ABOUT ME</text>
-  <line x1="44" y1="68" x2="860" y2="68" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
-  <circle cx="44" cy="68" r="2.4" fill="#f0abfc">
-    <animate attributeName="cx" values="44;860;44" dur="6s" repeatCount="indefinite"/>
+  <text x="56" y="54" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">ABOUT ME</text>
+  <line x1="56" y1="68" x2="860" y2="68" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
+  <circle cx="56" cy="68" r="2.4" fill="#f0abfc">
+    <animate attributeName="cx" values="56;860;56" dur="6s" repeatCount="indefinite"/>
   </circle>
-  <!-- Bullets -->
   <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17.5" fill="#ede9fe">
-    <text x="46" y="102"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> <tspan font-weight="700" fill="#ffffff">UIT Student</tspan> passionate about <tspan font-weight="700" fill="#d8b4fe">AI, Deep Learning, Data Science, and real-world ML</tspan></text>
-    <text x="46" y="138"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Main interests: <tspan font-weight="700" fill="#d8b4fe">Deep Learning, Computer Vision, Data Analytics</tspan></text>
-    <text x="46" y="174"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Exploring <tspan font-weight="700" fill="#d8b4fe">Large Language Models (LLMs)</tspan> and <tspan font-weight="700" fill="#d8b4fe">Fly Brain / Drosophila modeling</tspan></text>
-    <text x="46" y="210"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Building &amp; experimenting with <tspan font-weight="700" fill="#f0abfc">SolMEV</tspan> and high-performance systems</text>
-    <text x="46" y="246"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Strengths: <tspan font-weight="700" fill="#d8b4fe">Problem Solving, Logical Thinking, Team Collaboration</tspan></text>
-    <text x="46" y="282"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Mission: Build useful projects and grow into a strong <tspan font-weight="700" fill="#ffffff">AI Engineer</tspan></text>
+    <text x="56" y="102"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> <tspan font-weight="700" fill="#ffffff">UIT Student</tspan> passionate about <tspan font-weight="700" fill="#d8b4fe">AI, Deep Learning, Data Science, and real-world ML</tspan></text>
+    <text x="56" y="138"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Main interests: <tspan font-weight="700" fill="#d8b4fe">Deep Learning, Computer Vision, Data Analytics</tspan></text>
+    <text x="56" y="174"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Exploring <tspan font-weight="700" fill="#d8b4fe">Large Language Models (LLMs)</tspan> and <tspan font-weight="700" fill="#d8b4fe">Fly Brain / Drosophila modeling</tspan></text>
+    <text x="56" y="210"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Building &amp; experimenting with <tspan font-weight="700" fill="#f0abfc">SolMEV</tspan> and high-performance systems</text>
+    <text x="56" y="246"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Strengths: <tspan font-weight="700" fill="#d8b4fe">Problem Solving, Logical Thinking, Team Collaboration</tspan></text>
+    <text x="56" y="282"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Mission: Build useful projects and grow into a strong <tspan font-weight="700" fill="#ffffff">AI Engineer</tspan></text>
   </g>
+  {border}
 </svg>"""
 
 
 def build_focus_card() -> str:
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-label="Current Focus — TanVi3001">
+    border = build_magical_border(1200, 232, 18, corner_scale=0.88, compact=False, firefly_dur=12.0)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-label="Current Focus — TanVi3001">
   <defs>
     <radialGradient id="focusBg" cx="75%" cy="40%" r="85%">
       <stop offset="0%" stop-color="#190b38"/>
       <stop offset="55%" stop-color="#0b0519"/>
       <stop offset="100%" stop-color="#060310"/>
     </radialGradient>
-    <linearGradient id="focusBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e879f9"/>
-      <stop offset="50%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
   </defs>
-  <style>
-    .focus-flow{stroke-dasharray:160 2640;animation:focusTrace 6.5s linear infinite}
-    @keyframes focusTrace{to{stroke-dashoffset:-2800}}
-  </style>
-  <rect x="2" y="2" width="1196" height="228" rx="18" fill="url(#focusBg)" stroke="url(#focusBorder)" stroke-width="1.8" stroke-opacity=".75"/>
-  <rect x="2" y="2" width="1196" height="228" rx="18" fill="none" stroke="#f5d0fe" stroke-width="2.2" class="focus-flow" opacity=".9"/>
-  <g stroke="#d8b4fe" stroke-width="1.6" fill="none">
-    <path d="M 18 42 L 18 18 L 42 18"><animate attributeName="opacity" values=".45;1;.45" dur="3s" repeatCount="indefinite"/></path>
-    <path d="M 1158 18 L 1182 18 L 1182 42"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-0.8s" repeatCount="indefinite"/></path>
-    <path d="M 18 190 L 18 214 L 42 214"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-1.5s" repeatCount="indefinite"/></path>
-    <path d="M 1158 214 L 1182 214 L 1182 190"><animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="-2.2s" repeatCount="indefinite"/></path>
-  </g>
-  <!-- Rotating Gyroscope Ring (Right) -->
-  <g transform="translate(1070 144)" opacity=".85">
+  <rect x="2" y="2" width="1196" height="228" rx="18" fill="url(#focusBg)"/>
+  <g transform="translate(1065 144)" opacity=".88">
     <g>
       <circle cx="0" cy="0" r="46" fill="none" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="8 6"/>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
@@ -215,18 +306,19 @@ def build_focus_card() -> str:
       <animate attributeName="opacity" values=".6;1;.6" dur="2.2s" repeatCount="indefinite"/>
     </circle>
   </g>
-  <text x="44" y="52" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">CURRENT FOCUS</text>
-  <text x="1156" y="51" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92">PIPELINE • ARCHITECTURE • MLOPS</text>
-  <line x1="44" y1="66" x2="1156" y2="66" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
-  <circle cx="1156" cy="66" r="2.4" fill="#e879f9">
-    <animate attributeName="cx" values="1156;44;1156" dur="6.5s" repeatCount="indefinite"/>
+  <text x="56" y="52" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">CURRENT FOCUS</text>
+  <text x="1142" y="51" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92">PIPELINE • ARCHITECTURE • MLOPS</text>
+  <line x1="56" y1="66" x2="1142" y2="66" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
+  <circle cx="1142" cy="66" r="2.4" fill="#e879f9">
+    <animate attributeName="cx" values="1142;56;1142" dur="6.5s" repeatCount="indefinite"/>
   </circle>
   <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17.5" fill="#ede9fe">
-    <text x="46" y="102"><tspan fill="#e879f9" font-weight="700">◈</tspan> Strengthening <tspan font-weight="700" fill="#d8b4fe">Deep Learning &amp; ML fundamentals</tspan> (end-to-end pipeline)</text>
-    <text x="46" y="138"><tspan fill="#e879f9" font-weight="700">◈</tspan> Practicing <tspan font-weight="700" fill="#d8b4fe">feature engineering</tspan>, neural architectures, and <tspan font-weight="700" fill="#d8b4fe">model evaluation</tspan></text>
-    <text x="46" y="174"><tspan fill="#e879f9" font-weight="700">◈</tspan> Building portfolio projects with clean structure</text>
-    <text x="46" y="210"><tspan fill="#e879f9" font-weight="700">◈</tspan> Learning <tspan font-weight="700" fill="#d8b4fe">MLOps basics</tspan> and model deployment</text>
+    <text x="56" y="102"><tspan fill="#e879f9" font-weight="700">◈</tspan> Strengthening <tspan font-weight="700" fill="#d8b4fe">Deep Learning &amp; ML fundamentals</tspan> (end-to-end pipeline)</text>
+    <text x="56" y="138"><tspan fill="#e879f9" font-weight="700">◈</tspan> Practicing <tspan font-weight="700" fill="#d8b4fe">feature engineering</tspan>, neural architectures, and <tspan font-weight="700" fill="#d8b4fe">model evaluation</tspan></text>
+    <text x="56" y="174"><tspan fill="#e879f9" font-weight="700">◈</tspan> Building portfolio projects with clean structure</text>
+    <text x="56" y="210"><tspan fill="#e879f9" font-weight="700">◈</tspan> Learning <tspan font-weight="700" fill="#d8b4fe">MLOps basics</tspan> and model deployment</text>
   </g>
+  {border}
 </svg>"""
 
 

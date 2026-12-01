@@ -6,6 +6,8 @@ import math
 import random
 from pathlib import Path
 
+from generate_purple_theme import build_magical_border
+
 WIDTH = 1280
 HEIGHT = 1080
 CX = WIDTH / 2.0
@@ -359,24 +361,17 @@ def build_svg() -> str:
             )
     parts.append("</g>")
 
-    # 6. Astronomical Observatory HUD & Corner Reticles
-    parts.append("""<g stroke="#a78bfa" stroke-width="1.3" stroke-opacity=".55" fill="none">
-  <path d="M 22 46 L 22 22 L 46 22"/>
-  <path d="M 1234 22 L 1258 22 L 1258 46"/>
-  <path d="M 22 1034 L 22 1058 L 46 1058"/>
-  <path d="M 1234 1058 L 1258 1058 L 1258 1034"/>
-</g>
-<g class="mono" font-size="16" fill="#e9d5ff">
-  <text x="58" y="44">COSMIC NEURAL OBSERVATORY • 3D ORBIT</text>
-  <text x="1222" y="44" text-anchor="end" opacity=".92">DEEP FIELD TELEMETRY • TANVI3001</text>
+    # 6. Astronomical Observatory HUD & Magical Animated Border
+    parts.append("""<g class="mono" font-size="16" fill="#e9d5ff">
+  <text x="72" y="44">COSMIC NEURAL OBSERVATORY • 3D ORBIT</text>
+  <text x="1208" y="44" text-anchor="end" opacity=".92">DEEP FIELD TELEMETRY • TANVI3001</text>
 </g>
 <g class="mono" font-size="15" fill="#e9d5ff">
-  <text x="58" y="1044" opacity=".92">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
-  <text x="1222" y="1044" text-anchor="end" opacity=".92">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
-</g>
-<rect x="1.5" y="1.5" width="1277" height="1077" rx="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".68"/>
-</g>
-</svg>""")
+  <text x="72" y="1044" opacity=".92">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
+  <text x="1208" y="1044" text-anchor="end" opacity=".92">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
+</g>""")
+    parts.append(build_magical_border(WIDTH, HEIGHT, 24, corner_scale=1.18, compact=False, firefly_dur=16.0))
+    parts.append("</g>\n</svg>")
 
     return "\n".join(parts)
 

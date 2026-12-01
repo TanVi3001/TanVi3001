@@ -1,32 +1,147 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="58" viewBox="0 0 1200 58" role="img" aria-label="CONTRIBUTION SNAKE">
   <defs>
     <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#14092b"/>
+      <stop offset="0%" stop-color="#15092e"/>
       <stop offset="50%" stop-color="#0b0519"/>
-      <stop offset="100%" stop-color="#14092b"/>
-    </linearGradient>
-    <linearGradient id="hdrStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7c3aed"/>
-      <stop offset="50%" stop-color="#e879f9"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#15092e"/>
     </linearGradient>
   </defs>
-  <style>
-    .pulse-border{stroke-dasharray:120 2300;animation:trace 5.5s linear infinite}
-    @keyframes trace{to{stroke-dashoffset:-2420}}
-  </style>
-  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)" stroke="url(#hdrStroke)" stroke-width="1.6" stroke-opacity=".75"/>
-  <rect x="2" y="2" width="1196" height="54" rx="14" fill="none" stroke="#f5d0fe" stroke-width="2" class="pulse-border" opacity=".9"/>
-  <g stroke="#c4b5fd" stroke-width="1.5" fill="none">
-    <path d="M 16 26 L 16 12 L 30 12"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" repeatCount="indefinite"/></path>
-    <path d="M 1170 12 L 1184 12 L 1184 26"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-0.6s" repeatCount="indefinite"/></path>
-    <path d="M 16 32 L 16 46 L 30 46"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/></path>
-    <path d="M 1170 46 L 1184 46 L 1184 32"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" begin="-1.9s" repeatCount="indefinite"/></path>
-  </g>
-  <circle cx="32" cy="29" r="3" fill="#e879f9">
-    <animate attributeName="r" values="2.5;4;2.5" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/>
+  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)"/>
+  <circle cx="52" cy="29" r="3.2" fill="#e879f9">
+    <animate attributeName="r" values="2.6;4.2;2.6" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">CONTRIBUTION SNAKE</text>
-  <text x="1158" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">COMMIT ACTIVITY GRID</text>
+  <text x="68" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">CONTRIBUTION SNAKE</text>
+  <text x="1142" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">COMMIT ACTIVITY GRID</text>
+  
+  <defs>
+    <filter id="borderGlow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="1197.0" height="55.0" rx="14" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".75"/>
+  <rect x="1.5" y="1.5" width="1197.0" height="55.0" rx="14" fill="none" stroke="#f5d0fe" stroke-width="2.2" stroke-dasharray="150 2504" opacity=".92">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2654" dur="10.0s" repeatCount="indefinite"/>
+  </rect>
+  
+    <g transform="translate(1.5 1.5) scale(0.650 0.650)">
+      <path d="M 4 22 C 16 14, 34 10, 62 7" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 24 3 C 18 12, 12 20, 8 34" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      
+      
+      <circle cx="62" cy="7" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="1.6;2.8;1.6" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="34" r="2.0" fill="#e879f9"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(1198.5 1.5) scale(-0.650 0.650)">
+      <path d="M 4 22 C 16 14, 34 10, 62 7" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 24 3 C 18 12, 12 20, 8 34" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      
+      
+      <circle cx="62" cy="7" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="1.6;2.8;1.6" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="34" r="2.0" fill="#e879f9"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(1.5 56.5) scale(0.650 -0.650)">
+      <path d="M 4 22 C 16 14, 34 10, 62 7" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 24 3 C 18 12, 12 20, 8 34" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      
+      
+      <circle cx="62" cy="7" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="1.6;2.8;1.6" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="34" r="2.0" fill="#e879f9"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(1198.5 56.5) scale(-0.650 -0.650)">
+      <path d="M 4 22 C 16 14, 34 10, 62 7" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 24 3 C 18 12, 12 20, 8 34" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      
+      
+      <circle cx="62" cy="7" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="1.6;2.8;1.6" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="34" r="2.0" fill="#e879f9"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  
+    <g opacity=".85">
+      <path d="M 564.0 1.5 L 576.0 8.5 L 624.0 8.5 L 636.0 1.5" fill="#14092b" stroke="#c084fc" stroke-width="1.2"/>
+      <circle cx="600.0" cy="5.0" r="2.2" fill="#f5d0fe"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+      <path d="M 564.0 56.5 L 576.0 49.5 L 624.0 49.5 L 636.0 56.5" fill="#14092b" stroke="#c084fc" stroke-width="1.2"/>
+      <circle cx="600.0" cy="53.0" r="2.2" fill="#f5d0fe"><animate attributeName="opacity" values=".4;1;.4" dur="2s" begin="-1s" repeatCount="indefinite"/></circle>
+    </g>
+  
+    <g>
+      <circle r="3.4" fill="#fdf4ff" filter="url(#borderGlow)">
+        <animateMotion dur="10.0s" repeatCount="indefinite" path="M 15.5 1.5 L 1184.5 1.5 A 14.0 14.0 0 0 1 1198.5 15.5 L 1198.5 42.5 A 14.0 14.0 0 0 1 1184.5 56.5 L 15.5 56.5 A 14.0 14.0 0 0 1 1.5 42.5 L 1.5 15.5 A 14.0 14.0 0 0 1 15.5 1.5 Z"/>
+      </circle>
+      <circle r="2.6" fill="#e879f9" filter="url(#borderGlow)">
+        <animateMotion dur="10.0s" begin="-5.0s" repeatCount="indefinite" path="M 15.5 1.5 L 1184.5 1.5 A 14.0 14.0 0 0 1 1198.5 15.5 L 1198.5 42.5 A 14.0 14.0 0 0 1 1184.5 56.5 L 15.5 56.5 A 14.0 14.0 0 0 1 1.5 42.5 L 1.5 15.5 A 14.0 14.0 0 0 1 15.5 1.5 Z"/>
+      </circle>
+    </g>
 </svg>

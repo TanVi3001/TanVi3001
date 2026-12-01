@@ -592,20 +592,157 @@
 <circle cx="1050.5" cy="708.5" r="15.3" fill="#38bdf8" opacity=".14" filter="url(#glow)"><animate attributeName="cx" values="1050.54;1081.95;1097.63;1092.60;1063.79;1025.10;1004.65;1016.99;1050.54" dur="9.0s" repeatCount="indefinite"/><animate attributeName="cy" values="708.52;727.48;735.87;732.37;726.40;716.90;703.44;697.44;708.52" dur="9.0s" repeatCount="indefinite"/><animate attributeName="r" values="15.35;16.33;16.95;16.72;15.84;14.93;14.46;14.61;15.35" dur="9.0s" repeatCount="indefinite"/></circle>
 <circle cx="1050.5" cy="708.5" r="7.6" fill="url(#nodeCyan)" stroke="#38bdf8" stroke-width="1" filter="url(#glow)"><animate attributeName="cx" values="1050.54;1081.95;1097.63;1092.60;1063.79;1025.10;1004.65;1016.99;1050.54" dur="9.0s" repeatCount="indefinite"/><animate attributeName="cy" values="708.52;727.48;735.87;732.37;726.40;716.90;703.44;697.44;708.52" dur="9.0s" repeatCount="indefinite"/><animate attributeName="r" values="7.63;8.12;8.42;8.31;7.87;7.42;7.19;7.26;7.63" dur="9.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".78;1;.78" dur="1.5s" begin="-0.56s" repeatCount="indefinite"/></circle>
 </g>
-<g stroke="#a78bfa" stroke-width="1.3" stroke-opacity=".55" fill="none">
-  <path d="M 22 46 L 22 22 L 46 22"/>
-  <path d="M 1234 22 L 1258 22 L 1258 46"/>
-  <path d="M 22 1034 L 22 1058 L 46 1058"/>
-  <path d="M 1234 1058 L 1258 1058 L 1258 1034"/>
-</g>
 <g class="mono" font-size="16" fill="#e9d5ff">
-  <text x="58" y="44">COSMIC NEURAL OBSERVATORY • 3D ORBIT</text>
-  <text x="1222" y="44" text-anchor="end" opacity=".92">DEEP FIELD TELEMETRY • TANVI3001</text>
+  <text x="72" y="44">COSMIC NEURAL OBSERVATORY • 3D ORBIT</text>
+  <text x="1208" y="44" text-anchor="end" opacity=".92">DEEP FIELD TELEMETRY • TANVI3001</text>
 </g>
 <g class="mono" font-size="15" fill="#e9d5ff">
-  <text x="58" y="1044" opacity=".92">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
-  <text x="1222" y="1044" text-anchor="end" opacity=".92">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
+  <text x="72" y="1044" opacity=".92">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
+  <text x="1208" y="1044" text-anchor="end" opacity=".92">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
 </g>
-<rect x="1.5" y="1.5" width="1277" height="1077" rx="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".68"/>
+
+  <defs>
+    <filter id="borderGlow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="1277.0" height="1077.0" rx="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".75"/>
+  <rect x="1.5" y="1.5" width="1277.0" height="1077.0" rx="24" fill="none" stroke="#f5d0fe" stroke-width="2.2" stroke-dasharray="282 4708" opacity=".92">
+    <animate attributeName="stroke-dashoffset" from="0" to="-4990" dur="16.0s" repeatCount="indefinite"/>
+  </rect>
+  
+    <g transform="translate(1.5 1.5) scale(1.180 1.180)">
+      <path d="M 4 36 C 18 28, 32 18, 56 14 C 76 11, 92 18, 114 9" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 36 4 C 28 20, 18 38, 13 66 C 9 86, 17 102, 8 124" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 22 22 C 38 26, 54 32, 72 28" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-dasharray="3 6" opacity=".75"/>
+      
+      <circle cx="56" cy="14" r="2.6" fill="#f5d0fe"><animate attributeName="r" values="2;3.4;2" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="114" cy="9" r="2.2" fill="#c4b5fd"><animate attributeName="r" values="1.8;3.0;1.8" dur="2.8s" begin="-0.7s" repeatCount="indefinite"/></circle>
+      <circle cx="13" cy="66" r="2.5" fill="#e879f9"><animate attributeName="r" values="1.9;3.3;1.9" dur="2.6s" begin="-1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="124" r="2.1" fill="#c4b5fd"><animate attributeName="r" values="1.7;2.9;1.7" dur="3.0s" begin="-1.6s" repeatCount="indefinite"/></circle>
+      <circle cx="72" cy="28" r="2.0" fill="#f0abfc"><animate attributeName="opacity" values=".35;1;.35" dur="2.1s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(1278.5 1.5) scale(-1.180 1.180)">
+      <path d="M 4 36 C 18 28, 32 18, 56 14 C 76 11, 92 18, 114 9" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 36 4 C 28 20, 18 38, 13 66 C 9 86, 17 102, 8 124" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 22 22 C 38 26, 54 32, 72 28" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-dasharray="3 6" opacity=".75"/>
+      
+      <circle cx="56" cy="14" r="2.6" fill="#f5d0fe"><animate attributeName="r" values="2;3.4;2" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="114" cy="9" r="2.2" fill="#c4b5fd"><animate attributeName="r" values="1.8;3.0;1.8" dur="2.8s" begin="-0.7s" repeatCount="indefinite"/></circle>
+      <circle cx="13" cy="66" r="2.5" fill="#e879f9"><animate attributeName="r" values="1.9;3.3;1.9" dur="2.6s" begin="-1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="124" r="2.1" fill="#c4b5fd"><animate attributeName="r" values="1.7;2.9;1.7" dur="3.0s" begin="-1.6s" repeatCount="indefinite"/></circle>
+      <circle cx="72" cy="28" r="2.0" fill="#f0abfc"><animate attributeName="opacity" values=".35;1;.35" dur="2.1s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(1.5 1078.5) scale(1.180 -1.180)">
+      <path d="M 4 36 C 18 28, 32 18, 56 14 C 76 11, 92 18, 114 9" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 36 4 C 28 20, 18 38, 13 66 C 9 86, 17 102, 8 124" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 22 22 C 38 26, 54 32, 72 28" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-dasharray="3 6" opacity=".75"/>
+      
+      <circle cx="56" cy="14" r="2.6" fill="#f5d0fe"><animate attributeName="r" values="2;3.4;2" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="114" cy="9" r="2.2" fill="#c4b5fd"><animate attributeName="r" values="1.8;3.0;1.8" dur="2.8s" begin="-0.7s" repeatCount="indefinite"/></circle>
+      <circle cx="13" cy="66" r="2.5" fill="#e879f9"><animate attributeName="r" values="1.9;3.3;1.9" dur="2.6s" begin="-1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="124" r="2.1" fill="#c4b5fd"><animate attributeName="r" values="1.7;2.9;1.7" dur="3.0s" begin="-1.6s" repeatCount="indefinite"/></circle>
+      <circle cx="72" cy="28" r="2.0" fill="#f0abfc"><animate attributeName="opacity" values=".35;1;.35" dur="2.1s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(1278.5 1078.5) scale(-1.180 -1.180)">
+      <path d="M 4 36 C 18 28, 32 18, 56 14 C 76 11, 92 18, 114 9" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 36 4 C 28 20, 18 38, 13 66 C 9 86, 17 102, 8 124" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-linecap="round" opacity=".82"/>
+      <path d="M 22 22 C 38 26, 54 32, 72 28" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-dasharray="3 6" opacity=".75"/>
+      
+      <circle cx="56" cy="14" r="2.6" fill="#f5d0fe"><animate attributeName="r" values="2;3.4;2" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="114" cy="9" r="2.2" fill="#c4b5fd"><animate attributeName="r" values="1.8;3.0;1.8" dur="2.8s" begin="-0.7s" repeatCount="indefinite"/></circle>
+      <circle cx="13" cy="66" r="2.5" fill="#e879f9"><animate attributeName="r" values="1.9;3.3;1.9" dur="2.6s" begin="-1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="8" cy="124" r="2.1" fill="#c4b5fd"><animate attributeName="r" values="1.7;2.9;1.7" dur="3.0s" begin="-1.6s" repeatCount="indefinite"/></circle>
+      <circle cx="72" cy="28" r="2.0" fill="#f0abfc"><animate attributeName="opacity" values=".35;1;.35" dur="2.1s" repeatCount="indefinite"/></circle>
+      
+      <!-- Cosmic Crystals -->
+      <polygon points="3,18 11,4 19,14 9,25" fill="#a855f7" fill-opacity=".68" stroke="#f5d0fe" stroke-width=".7">
+        <animate attributeName="fill-opacity" values=".45;.88;.45" dur="3.4s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="14,6 24,2 22,15 12,13" fill="#e879f9" fill-opacity=".62" stroke="#fae8ff" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".4;.85;.4" dur="2.9s" begin="-0.8s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="4,28 13,22 15,34 6,36" fill="#7c3aed" fill-opacity=".70" stroke="#d8b4fe" stroke-width=".6">
+        <animate attributeName="fill-opacity" values=".45;.85;.45" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/>
+      </polygon>
+      
+      <!-- Sci-Fi Observatory Clamp -->
+      <path d="M 6 38 L 6 6 L 38 6" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 13 28 L 13 13 L 28 13" fill="none" stroke="#c084fc" stroke-width="1.1" opacity=".70"/>
+      <circle cx="6" cy="6" r="2.6" fill="#f5d0fe">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  
+    <g opacity=".85">
+      <path d="M 604.0 1.5 L 616.0 8.5 L 664.0 8.5 L 676.0 1.5" fill="#14092b" stroke="#c084fc" stroke-width="1.2"/>
+      <circle cx="640.0" cy="5.0" r="2.2" fill="#f5d0fe"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+      <path d="M 604.0 1078.5 L 616.0 1071.5 L 664.0 1071.5 L 676.0 1078.5" fill="#14092b" stroke="#c084fc" stroke-width="1.2"/>
+      <circle cx="640.0" cy="1075.0" r="2.2" fill="#f5d0fe"><animate attributeName="opacity" values=".4;1;.4" dur="2s" begin="-1s" repeatCount="indefinite"/></circle>
+    </g>
+  
+    <g>
+      <circle r="3.4" fill="#fdf4ff" filter="url(#borderGlow)">
+        <animateMotion dur="16.0s" repeatCount="indefinite" path="M 25.5 1.5 L 1254.5 1.5 A 24.0 24.0 0 0 1 1278.5 25.5 L 1278.5 1054.5 A 24.0 24.0 0 0 1 1254.5 1078.5 L 25.5 1078.5 A 24.0 24.0 0 0 1 1.5 1054.5 L 1.5 25.5 A 24.0 24.0 0 0 1 25.5 1.5 Z"/>
+      </circle>
+      <circle r="2.6" fill="#e879f9" filter="url(#borderGlow)">
+        <animateMotion dur="16.0s" begin="-8.0s" repeatCount="indefinite" path="M 25.5 1.5 L 1254.5 1.5 A 24.0 24.0 0 0 1 1278.5 25.5 L 1278.5 1054.5 A 24.0 24.0 0 0 1 1254.5 1078.5 L 25.5 1078.5 A 24.0 24.0 0 0 1 1.5 1054.5 L 1.5 25.5 A 24.0 24.0 0 0 1 25.5 1.5 Z"/>
+      </circle>
+    </g>
 </g>
 </svg>
