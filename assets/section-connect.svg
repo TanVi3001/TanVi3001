@@ -27,6 +27,6 @@
     <animate attributeName="r" values="2.5;4;2.5" dur="2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">CONNECT &amp; LINKS</text>
-  <text x="1158" y="34" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88" letter-spacing="1.1">TANVI3001 • UIT</text>
+  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">CONNECT &amp; LINKS</text>
+  <text x="1158" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">TANVI3001 • UIT</text>
 </svg>

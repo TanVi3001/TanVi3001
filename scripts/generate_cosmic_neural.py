@@ -366,13 +366,13 @@ def build_svg() -> str:
   <path d="M 22 1034 L 22 1058 L 46 1058"/>
   <path d="M 1234 1058 L 1258 1058 L 1258 1034"/>
 </g>
-<g class="mono" font-size="13" fill="#e9d5ff">
-  <text x="58" y="42">COSMIC NEURAL OBSERVATORY • 3D ORBIT</text>
-  <text x="1222" y="42" text-anchor="end" opacity=".88">DEEP FIELD TELEMETRY • TANVI3001</text>
+<g class="mono" font-size="16" fill="#e9d5ff">
+  <text x="58" y="44">COSMIC NEURAL OBSERVATORY • 3D ORBIT</text>
+  <text x="1222" y="44" text-anchor="end" opacity=".92">DEEP FIELD TELEMETRY • TANVI3001</text>
 </g>
-<g class="mono" font-size="12" fill="#e9d5ff">
-  <text x="58" y="1044" opacity=".90">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
-  <text x="1222" y="1044" text-anchor="end" opacity=".90">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
+<g class="mono" font-size="15" fill="#e9d5ff">
+  <text x="58" y="1044" opacity=".92">INPUT → HIDDEN CONSTELLATIONS → OUTPUT</text>
+  <text x="1222" y="1044" text-anchor="end" opacity=".92">VIOLET = FORWARD • MAGENTA = BACKPROP</text>
 </g>
 <rect x="1.5" y="1.5" width="1277" height="1077" rx="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity=".68"/>
 </g>

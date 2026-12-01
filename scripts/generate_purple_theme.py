@@ -83,8 +83,8 @@ def build_section_header(title: str, subtitle: str) -> str:
     <animate attributeName="r" values="2.5;4;2.5" dur="2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">{title}</text>
-  <text x="1158" y="34" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88" letter-spacing="1.1">{subtitle}</text>
+  <text x="48" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">{title}</text>
+  <text x="1158" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">{subtitle}</text>
 </svg>"""
 
 
@@ -163,7 +163,7 @@ def build_about_card() -> str:
     <animate attributeName="cx" values="44;860;44" dur="6s" repeatCount="indefinite"/>
   </circle>
   <!-- Bullets -->
-  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="16" fill="#ede9fe">
+  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17.5" fill="#ede9fe">
     <text x="46" y="102"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> <tspan font-weight="700" fill="#ffffff">UIT Student</tspan> passionate about <tspan font-weight="700" fill="#d8b4fe">AI, Deep Learning, Data Science, and real-world ML</tspan></text>
     <text x="46" y="138"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Main interests: <tspan font-weight="700" fill="#d8b4fe">Deep Learning, Computer Vision, Data Analytics</tspan></text>
     <text x="46" y="174"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Exploring <tspan font-weight="700" fill="#d8b4fe">Large Language Models (LLMs)</tspan> and <tspan font-weight="700" fill="#d8b4fe">Fly Brain / Drosophila modeling</tspan></text>
@@ -216,12 +216,12 @@ def build_focus_card() -> str:
     </circle>
   </g>
   <text x="44" y="52" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">CURRENT FOCUS</text>
-  <text x="1156" y="50" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88">PIPELINE • ARCHITECTURE • MLOPS</text>
+  <text x="1156" y="51" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92">PIPELINE • ARCHITECTURE • MLOPS</text>
   <line x1="44" y1="66" x2="1156" y2="66" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
   <circle cx="1156" cy="66" r="2.4" fill="#e879f9">
     <animate attributeName="cx" values="1156;44;1156" dur="6.5s" repeatCount="indefinite"/>
   </circle>
-  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="16" fill="#ede9fe">
+  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17.5" fill="#ede9fe">
     <text x="46" y="102"><tspan fill="#e879f9" font-weight="700">◈</tspan> Strengthening <tspan font-weight="700" fill="#d8b4fe">Deep Learning &amp; ML fundamentals</tspan> (end-to-end pipeline)</text>
     <text x="46" y="138"><tspan fill="#e879f9" font-weight="700">◈</tspan> Practicing <tspan font-weight="700" fill="#d8b4fe">feature engineering</tspan>, neural architectures, and <tspan font-weight="700" fill="#d8b4fe">model evaluation</tspan></text>
     <text x="46" y="174"><tspan fill="#e879f9" font-weight="700">◈</tspan> Building portfolio projects with clean structure</text>
