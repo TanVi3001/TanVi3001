@@ -101,6 +101,51 @@ def build_spiral_galaxy(
     )
 
 
+def build_solar_system(sx: float, sy: float) -> str:
+    """Build a tilted 3D-perspective animated Solar System with Sun, orbits, planets, and Earth's Moon."""
+    planets = [
+        # (rx, ry, radius, color, dur, phase, extra)
+        (28, 11, 2.4, "#cbd5e1", 6.5, 0.4, "none"),
+        (45, 17.5, 3.3, "#fde68a", 10.0, 2.1, "none"),
+        (65, 25.5, 4.2, "#38bdf8", 14.5, 4.0, "moon"),
+        (86, 34, 3.2, "#f87171", 20.0, 1.2, "none"),
+        (114, 45, 5.4, "#fcd34d", 28.0, 5.1, "ring"),
+    ]
+    elems: list[str] = [
+        f'<g transform="translate({sx:.1f} {sy:.1f}) rotate(-14)">',
+        # Sun corona + core
+        '<circle cx="0" cy="0" r="22" fill="#f59e0b" opacity=".22" filter="url(#glow)">'
+        '<animate attributeName="r" values="19;25;19" dur="3.6s" repeatCount="indefinite"/></circle>',
+        '<circle cx="0" cy="0" r="11.5" fill="url(#sunCore)" filter="url(#glow)"/>',
+    ]
+    for rx, ry, r, col, dur, phase, extra in planets:
+        elems.append(
+            f'<ellipse cx="0" cy="0" rx="{rx}" ry="{ry}" fill="none" stroke="#c4b5fd" '
+            f'stroke-width=".85" stroke-dasharray="2 5" stroke-opacity=".42"/>'
+        )
+        vals = ellipse_translate_values(rx, ry, steps=24, phase=phase)
+        extra_svg = ""
+        if extra == "moon":
+            extra_svg = (
+                '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.2s" repeatCount="indefinite"/>'
+                '<circle cx="8.5" cy="0" r="1.4" fill="#f8fafc"/></g>'
+            )
+        elif extra == "ring":
+            extra_svg = (
+                '<ellipse cx="0" cy="0" rx="11.5" ry="3.4" fill="none" stroke="#fef08a" '
+                'stroke-width="1.3" opacity=".82" transform="rotate(-18)"/>'
+            )
+        elems.append(
+            f'<g>'
+            f'<animateTransform attributeName="transform" type="translate" values="{vals}" dur="{dur:.1f}s" repeatCount="indefinite"/>'
+            f'{extra_svg}'
+            f'<circle cx="0" cy="0" r="{r}" fill="{col}" filter="url(#glow)"/>'
+            f'</g>'
+        )
+    elems.append("</g>")
+    return "".join(elems)
+
+
 def build_svg() -> str:
     rng = random.Random(3001)
     parts: list[str] = []
@@ -154,6 +199,10 @@ def build_svg() -> str:
   <radialGradient id="nodeMagenta">
     <stop offset="0" stop-color="#fdf4ff"/><stop offset=".28" stop-color="#f5d0fe"/>
     <stop offset=".68" stop-color="#e879f9"/><stop offset="1" stop-color="#86198f"/>
+  </radialGradient>
+  <radialGradient id="sunCore" cx="40%" cy="40%" r="60%">
+    <stop offset="0" stop-color="#fffbeb"/><stop offset=".35" stop-color="#fde047"/>
+    <stop offset=".75" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/>
   </radialGradient>
   <radialGradient id="planetCyan" cx="32%" cy="30%" r="68%">
     <stop offset="0" stop-color="#f3e8ff"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#2e1065"/>
@@ -221,6 +270,9 @@ def build_svg() -> str:
     ]
     for gx, gy, gscale, gtilt, gcore, garm, gdur in galaxies:
         parts.append(build_spiral_galaxy(gx, gy, gscale, gtilt, gcore, garm, gdur, rng))
+
+    # 1c. Animated Solar System (lower-left deep-space)
+    parts.append(build_solar_system(228, 862))
 
     # 2. Procedural 180-Star Astronomical Field
     star_colors = ["#ffffff", "#e0f2fe", "#bae6fd", "#fef08a", "#fed7aa", "#e9d5ff"]
