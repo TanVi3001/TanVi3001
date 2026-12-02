@@ -262,17 +262,18 @@ def build_svg() -> str:
         )
     parts.append("</g>")
 
-    # 1b. Rotating Spiral Galaxies (background deep-field)
+    # 1b. Rotating Spiral Galaxies (4 corners for balanced deep-field)
     galaxies = [
         (195, 205, 1.35, -24, "#f5d0fe", "#c084fc", 78.0),
-        (1085, 235, 1.10, 18, "#e9d5ff", "#a855f7", 64.0),
+        (1085, 235, 1.15, 18, "#e9d5ff", "#a855f7", 64.0),
+        (205, 865, 1.30, 19, "#f3e8ff", "#c084fc", 72.0),
         (1070, 865, 1.45, -16, "#fae8ff", "#e879f9", 86.0),
     ]
     for gx, gy, gscale, gtilt, gcore, garm, gdur in galaxies:
         parts.append(build_spiral_galaxy(gx, gy, gscale, gtilt, gcore, garm, gdur, rng))
 
-    # 1c. Animated Solar System centered at the heart of the 3D Neural Network
-    parts.append(build_solar_system(CX, CY, scale=1.22))
+    # 1c. Animated Solar System centered at the heart of the 3D Neural Network (enlarged)
+    parts.append(build_solar_system(CX, CY, scale=2.05))
 
     # 2. Procedural 180-Star Astronomical Field
     star_colors = ["#ffffff", "#e0f2fe", "#bae6fd", "#fef08a", "#fed7aa", "#e9d5ff"]
