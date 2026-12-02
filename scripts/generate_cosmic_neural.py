@@ -101,7 +101,7 @@ def build_spiral_galaxy(
     )
 
 
-def build_solar_system(sx: float, sy: float) -> str:
+def build_solar_system(sx: float, sy: float, scale: float = 1.0) -> str:
     """Build a tilted 3D-perspective animated Solar System with Sun, orbits, planets, and Earth's Moon."""
     planets = [
         # (rx, ry, radius, color, dur, phase, extra)
@@ -112,7 +112,7 @@ def build_solar_system(sx: float, sy: float) -> str:
         (114, 45, 5.4, "#fcd34d", 28.0, 5.1, "ring"),
     ]
     elems: list[str] = [
-        f'<g transform="translate({sx:.1f} {sy:.1f}) rotate(-14)">',
+        f'<g transform="translate({sx:.1f} {sy:.1f}) rotate(-14) scale({scale:.2f})">',
         # Sun corona + core
         '<circle cx="0" cy="0" r="22" fill="#f59e0b" opacity=".22" filter="url(#glow)">'
         '<animate attributeName="r" values="19;25;19" dur="3.6s" repeatCount="indefinite"/></circle>',
@@ -271,8 +271,8 @@ def build_svg() -> str:
     for gx, gy, gscale, gtilt, gcore, garm, gdur in galaxies:
         parts.append(build_spiral_galaxy(gx, gy, gscale, gtilt, gcore, garm, gdur, rng))
 
-    # 1c. Animated Solar System (lower-left deep-space)
-    parts.append(build_solar_system(228, 862))
+    # 1c. Animated Solar System centered at the heart of the 3D Neural Network
+    parts.append(build_solar_system(CX, CY, scale=1.22))
 
     # 2. Procedural 180-Star Astronomical Field
     star_colors = ["#ffffff", "#e0f2fe", "#bae6fd", "#fef08a", "#fed7aa", "#e9d5ff"]
