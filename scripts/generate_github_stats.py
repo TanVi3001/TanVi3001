@@ -174,11 +174,156 @@ def build_stats_svg(summary: dict) -> str:
 </svg>"""
 
 
+def fetch_streak_stats() -> dict:
+    """Fetch Total Contributions, Current Streak, and Longest Streak (GraphQL or demolab fallback)."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        try:
+            query = """
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks {
+                      contributionDays {
+                        date
+                        contributionCount
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            """
+            req = urllib.request.Request(
+                "https://api.github.com/graphql",
+                data=json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "TanVi3001-Profile-Stats",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+            days = [d for w in cal["weeks"] for d in w["contributionDays"]]
+            total = int(cal["totalContributions"])
+
+            # Compute longest streak
+            longest = 0
+            cur = 0
+            long_start = long_end = cur_start = ""
+            for d in days:
+                if int(d["contributionCount"]) > 0:
+                    if cur == 0:
+                        cur_start = d["date"]
+                    cur += 1
+                    if cur >= longest:
+                        longest = cur
+                        long_start = cur_start
+                        long_end = d["date"]
+                else:
+                    cur = 0
+
+            # Compute current streak (ending today or yesterday)
+            curr_streak = 0
+            curr_date = days[-1]["date"] if days else ""
+            idx = len(days) - 1
+            if idx >= 0 and int(days[idx]["contributionCount"]) == 0:
+                idx -= 1
+            while idx >= 0 and int(days[idx]["contributionCount"]) > 0:
+                curr_streak += 1
+                idx -= 1
+
+            first_date = days[0]["date"] if days else ""
+            return {
+                "total": f"{total:,}",
+                "total_range": f"{first_date} → Present" if first_date else "Last 12 Months",
+                "current": str(curr_streak),
+                "current_date": curr_date,
+                "longest": str(longest),
+                "longest_range": f"{long_start} → {long_end}" if long_start else "",
+            }
+        except Exception:
+            pass
+
+    # Fallback: parse live numbers from streak-stats.demolab.com SVG
+    import re
+    req = urllib.request.Request(
+        f"https://streak-stats.demolab.com/?user={USERNAME}",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        svg_text = resp.read().decode("utf-8", errors="ignore")
+    nums = re.findall(r">\s*([\d,]+)\s*</text>", svg_text)
+    dates = re.findall(r">\s*([A-Z][a-z]{2}\s+\d+(?:,\s+\d{4})?(?:\s*-\s*(?:Present|[A-Z][a-z]{2}\s+\d+(?:,\s+\d{4})?))?)\s*</text>", svg_text)
+    return {
+        "total": nums[0] if len(nums) > 0 else "0",
+        "total_range": dates[0] if len(dates) > 0 else "Present",
+        "current": nums[1] if len(nums) > 1 else "0",
+        "current_date": dates[1] if len(dates) > 1 else "",
+        "longest": nums[2] if len(nums) > 2 else "0",
+        "longest_range": dates[2] if len(dates) > 2 else "",
+    }
+
+
+def build_streak_svg(streak: dict) -> str:
+    w, h = 580, 260
+    border = build_magical_border(w, h, 16, corner_scale=0.72, compact=False, firefly_dur=11.5)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Contribution Streak — {USERNAME}">
+  <defs>
+    <radialGradient id="skBg" cx="30%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#190b38"/>
+      <stop offset="55%" stop-color="#0b0519"/>
+      <stop offset="100%" stop-color="#060310"/>
+    </radialGradient>
+    <filter id="skGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="16" fill="url(#skBg)"/>
+  <text x="40" y="46" font-family="'Segoe UI', Inter, sans-serif" font-size="19" font-weight="800" fill="#f5f3ff" letter-spacing="0.8">CONTRIBUTION STREAK</text>
+  <text x="540" y="45" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88">DAILY PULSE</text>
+  <line x1="40" y1="62" x2="540" y2="62" stroke="#7c3aed" stroke-width="1.2" opacity=".55"/>
+
+  <!-- Column 1: Total Contributions -->
+  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">{streak["total"]}</text>
+  <text x="115" y="172" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#d8b4fe">Total Contributions</text>
+  <text x="115" y="198" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">{streak["total_range"]}</text>
+
+  <line x1="205" y1="88" x2="205" y2="218" stroke="#7c3aed" stroke-width="1.2" opacity=".45"/>
+
+  <!-- Column 2: Current Streak Ring -->
+  <circle cx="290" cy="128" r="36" fill="none" stroke="#2e1065" stroke-width="5"/>
+  <circle cx="290" cy="128" r="36" fill="none" stroke="#a855f7" stroke-width="5" stroke-dasharray="190 40" stroke-linecap="round" filter="url(#skGlow)">
+    <animateTransform attributeName="transform" type="rotate" from="0 290 128" to="360 290 128" dur="12s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M290 82 C294 87, 295 92, 290 96 C285 92, 286 87, 290 82 Z" fill="#f0abfc" filter="url(#skGlow)"/>
+  <text x="290" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="28" font-weight="800" fill="#ffffff">{streak["current"]}</text>
+  <text x="290" y="186" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#f0abfc">Current Streak</text>
+  <text x="290" y="210" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">{streak["current_date"]}</text>
+
+  <line x1="375" y1="88" x2="375" y2="218" stroke="#7c3aed" stroke-width="1.2" opacity=".45"/>
+
+  <!-- Column 3: Longest Streak -->
+  <text x="465" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">{streak["longest"]}</text>
+  <text x="465" y="172" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#d8b4fe">Longest Streak</text>
+  <text x="465" y="198" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">{streak["longest_range"]}</text>
+
+  {border}
+</svg>"""
+
+
 def main() -> None:
     summary, top_langs = fetch_profile_and_langs()
+    streak = fetch_streak_stats()
     (ASSETS_DIR / "top-langs.svg").write_text(build_top_langs_svg(top_langs), encoding="utf-8")
     (ASSETS_DIR / "github-stats.svg").write_text(build_stats_svg(summary), encoding="utf-8")
-    print(f"Generated top-langs.svg & github-stats.svg: {summary}, langs={[l[0] for l in top_langs]}")
+    (ASSETS_DIR / "streak-stats.svg").write_text(build_streak_svg(streak), encoding="utf-8")
+    print(f"Generated top-langs.svg, github-stats.svg & streak-stats.svg: {summary}, streak={streak}")
 
 
 if __name__ == "__main__":

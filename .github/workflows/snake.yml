@@ -11,6 +11,7 @@ on:
       - "assets/contribution-snake-3d.svg"
       - "assets/top-langs.svg"
       - "assets/github-stats.svg"
+      - "assets/streak-stats.svg"
 
 jobs:
   generate:
@@ -40,5 +41,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contribution-snake-3d.svg assets/top-langs.svg assets/github-stats.svg
+          git add assets/contribution-snake-3d.svg assets/top-langs.svg assets/github-stats.svg assets/streak-stats.svg
           git diff --cached --quiet || (git commit -m "Update 3D snake and GitHub stats" && git push)
