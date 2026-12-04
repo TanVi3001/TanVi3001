@@ -212,8 +212,137 @@ def build_section_header(title: str, subtitle: str) -> str:
 </svg>"""
 
 
+def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
+    """Build a NeurIPS-inspired 3D Loss Landscape + Floating 3D Transformer Attention Tensor Cube in cosmic purple."""
+    import math
+
+    # 1. 3D Non-Convex Loss Landscape Surface (10x10 isometric wireframe + facets)
+    ux, uy = 11.5, -4.4
+    vx, vy = 11.5, 4.4
+    ox, oy = cx - 103.0, cy + 44.0
+
+    def loss_z(i: int, j: int) -> float:
+        # Normalized [-1, 1] with central basin + non-convex ripples
+        x = (i - 4.5) / 4.5
+        y = (j - 4.5) / 4.5
+        basin = 24.0 * (x * x + y * y)
+        ripple = 8.5 * math.sin(x * 3.1) * math.cos(y * 3.1)
+        return basin + ripple - 16.0
+
+    def proj(i: float, j: float, z: float) -> tuple[float, float]:
+        return ox + i * ux + j * vx, oy + i * uy + j * vy - z
+
+    mesh_lines: list[str] = []
+    # Draw wireframe rows & cols back-to-front
+    for i in range(10):
+        pts = [f"{proj(i, j, loss_z(i, j))[0]:.1f},{proj(i, j, loss_z(i, j))[1]:.1f}" for j in range(10)]
+        col = "#a855f7" if i % 2 == 0 else "#7c3aed"
+        mesh_lines.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="1.0" stroke-opacity=".68"/>')
+    for j in range(10):
+        pts = [f"{proj(i, j, loss_z(i, j))[0]:.1f},{proj(i, j, loss_z(i, j))[1]:.1f}" for i in range(10)]
+        col = "#e879f9" if j % 2 == 0 else "#8b5cf6"
+        mesh_lines.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="1.0" stroke-opacity=".62"/>')
+
+    # Optimizer (Adam) trajectory descending into the global minimum (4.5, 4.5)
+    traj_coords = [
+        (0.5, 1.0), (1.4, 2.2), (2.3, 1.8), (3.1, 3.0), (3.8, 3.6), (4.3, 4.2), (4.5, 4.5)
+    ]
+    traj_pts = [proj(ti, tj, loss_z(ti, tj) + 3.0) for ti, tj in traj_coords]
+    traj_str = " ".join(f"{px:.1f},{py:.1f}" for px, py in traj_pts)
+    cx_vals = ";".join(f"{px:.1f}" for px, _ in traj_pts)
+    cy_vals = ";".join(f"{py:.1f}" for _, py in traj_pts)
+    min_x, min_y = traj_pts[-1]
+
+    # 2. Floating 3D Transformer Attention Tensor Cube (hovering above the basin)
+    def cube_pt(dx: float, dy: float, dz: float) -> tuple[float, float]:
+        # Isometric cube centered at (cx, cy - 52)
+        return cx + (dx - dy) * 0.88, (cy - 52.0) + (dx + dy) * 0.42 - dz
+
+    s = 40.0
+    h = 46.0
+    # Top & Bottom corners
+    t_n = cube_pt(-s, -s, h * 0.5)
+    t_e = cube_pt(s, -s, h * 0.5)
+    t_s = cube_pt(s, s, h * 0.5)
+    t_w = cube_pt(-s, s, h * 0.5)
+    b_n = cube_pt(-s, -s, -h * 0.5)
+    b_e = cube_pt(s, -s, -h * 0.5)
+    b_s = cube_pt(s, s, -h * 0.5)
+    b_w = cube_pt(-s, s, -h * 0.5)
+
+    def pstr(pts: list[tuple[float, float]]) -> str:
+        return " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+
+    # 3 internal attention heatmap slices
+    slices_svg: list[str] = []
+    slice_cols = [("#7c3aed", "#c4b5fd"), ("#a855f7", "#f0abfc"), ("#38bdf8", "#bae6fd")]
+    for idx, z_off in enumerate([-12.0, 0.0, 12.0]):
+        sn = cube_pt(-s * 0.82, -s * 0.82, z_off)
+        se = cube_pt(s * 0.82, -s * 0.82, z_off)
+        ss = cube_pt(s * 0.82, s * 0.82, z_off)
+        sw = cube_pt(-s * 0.82, s * 0.82, z_off)
+        fcol, scol = slice_cols[idx]
+        slices_svg.append(
+            f'<polygon points="{pstr([sn, se, ss, sw])}" fill="{fcol}" fill-opacity=".34" '
+            f'stroke="{scol}" stroke-width="1.0" stroke-opacity=".85">'
+            f'<animate attributeName="fill-opacity" values=".22;.52;.22" dur="2.8s" begin="{-idx * 0.8:.1f}s" repeatCount="indefinite"/>'
+            f'</polygon>'
+        )
+
+    return f"""
+  <!-- Top-Tier 3D ML Visualization: Loss Landscape + Transformer Tensor Cube -->
+  <g>
+    <!-- Tilted Astronomical Halo Ring -->
+    <g transform="translate({cx:.1f} {cy - 10:.1f}) rotate(-16)">
+      <ellipse cx="0" cy="0" rx="126" ry="42" fill="none" stroke="#8b5cf6" stroke-width="1.1" stroke-dasharray="5 8" opacity=".52"/>
+      <circle cx="126" cy="0" r="3" fill="#bae6fd" filter="url(#emblemGlow)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 3D Loss Landscape Mesh -->
+    <g filter="url(#emblemGlow)">
+      {"".join(mesh_lines)}
+      <!-- Global Minimum Star -->
+      <circle cx="{min_x:.1f}" cy="{min_y:.1f}" r="5.5" fill="#f0abfc" opacity=".45">
+        <animate attributeName="r" values="4;11;4" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".65;0;.65" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="{min_x:.1f}" cy="{min_y:.1f}" r="3.0" fill="#ffffff"/>
+      <!-- Adam/SGD Optimizer Trajectory -->
+      <polyline points="{traj_str}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 4" opacity=".88"/>
+      <circle r="4.0" fill="#38bdf8" stroke="#ffffff" stroke-width="1">
+        <animate attributeName="cx" values="{cx_vals}" dur="4.2s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="{cy_vals}" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Floating 3D Transformer Attention Tensor Cube -->
+    <g filter="url(#emblemGlow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="4.5s" repeatCount="indefinite"/>
+      <!-- Back wireframe edges -->
+      <line x1="{b_n[0]:.1f}" y1="{b_n[1]:.1f}" x2="{b_e[0]:.1f}" y2="{b_e[1]:.1f}" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+      <line x1="{b_n[0]:.1f}" y1="{b_n[1]:.1f}" x2="{b_w[0]:.1f}" y2="{b_w[1]:.1f}" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+      <line x1="{t_n[0]:.1f}" y1="{t_n[1]:.1f}" x2="{b_n[0]:.1f}" y2="{b_n[1]:.1f}" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+      <!-- Internal Multi-Head Attention Slices -->
+      {"".join(slices_svg)}
+      <!-- Front Cube Faces (Translucent Glass) -->
+      <polygon points="{pstr([t_n, t_e, t_s, t_w])}" fill="#a855f7" fill-opacity=".14" stroke="#e9d5ff" stroke-width="1.3"/>
+      <polygon points="{pstr([t_w, t_s, b_s, b_w])}" fill="#7c3aed" fill-opacity=".16" stroke="#c084fc" stroke-width="1.2"/>
+      <polygon points="{pstr([t_s, t_e, b_e, b_s])}" fill="#6d28d9" fill-opacity=".20" stroke="#f0abfc" stroke-width="1.2"/>
+      <!-- Glowing Tensor Vertex Stars -->
+      <circle cx="{t_s[0]:.1f}" cy="{t_s[1]:.1f}" r="2.6" fill="#ffffff"/>
+      <circle cx="{t_n[0]:.1f}" cy="{t_n[1]:.1f}" r="2.2" fill="#bae6fd"/>
+      <circle cx="{b_s[0]:.1f}" cy="{b_s[1]:.1f}" r="2.2" fill="#f0abfc"/>
+    </g>
+
+    <text x="{cx:.1f}" y="274" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
+  </g>"""
+
+
 def build_about_card() -> str:
     border = build_magical_border(1200, 316, 18, corner_scale=0.92, compact=False, firefly_dur=13.0)
+    emblem_3d = build_3d_ml_emblem(1020.0, 166.0)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-label="About Me — Lê Tấn Vĩ">
   <defs>
     <radialGradient id="cardBg" cx="25%" cy="30%" r="85%">
@@ -256,77 +385,7 @@ def build_about_card() -> str:
   <circle cx="894" cy="252" r="1.9" fill="#bae6fd"><animate attributeName="opacity" values=".2;1;.2" dur="3.0s" begin="-0.6s" repeatCount="indefinite"/></circle>
   <circle cx="1142" cy="248" r="2.1" fill="#e9d5ff"><animate attributeName="opacity" values=".2;1;.2" dur="2.5s" begin="-1.8s" repeatCount="indefinite"/></circle>
   <circle cx="965" cy="272" r="1.4" fill="#f0abfc"><animate attributeName="opacity" values=".25;1;.25" dur="3.6s" begin="-0.9s" repeatCount="indefinite"/></circle>
-  <!-- Cosmic ML Model: Encoder-Decoder / Attention Constellation + 3D Loss Manifold (Right) -->
-  <g transform="translate(1024 162)">
-    <!-- Outer Astronomical Astrolabe Ring -->
-    <g>
-      <circle cx="0" cy="0" r="106" fill="none" stroke="#8b5cf6" stroke-width="1.15" stroke-dasharray="6 9" opacity=".55"/>
-      <circle cx="106" cy="0" r="3" fill="#bae6fd" filter="url(#emblemGlow)"/>
-      <circle cx="-106" cy="0" r="2.6" fill="#f0abfc" filter="url(#emblemGlow)"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- 3D Gradient Descent Loss Manifold (Bottom) -->
-    <g transform="translate(0, 62)" opacity=".78">
-      <ellipse cx="0" cy="0" rx="88" ry="20" fill="none" stroke="#7c3aed" stroke-width="1.0" stroke-opacity=".55"/>
-      <ellipse cx="0" cy="6" rx="64" ry="14" fill="none" stroke="#a855f7" stroke-width="1.0" stroke-opacity=".65"/>
-      <ellipse cx="0" cy="11" rx="38" ry="8" fill="none" stroke="#e879f9" stroke-width="1.1" stroke-opacity=".80"/>
-      <ellipse cx="0" cy="14" rx="14" ry="3.5" fill="none" stroke="#fdf4ff" stroke-width="1.1" stroke-opacity=".9"/>
-      <!-- Gradient Descent Orb spiraling to global minimum -->
-      <circle r="3.8" fill="#38bdf8" filter="url(#emblemGlow)">
-        <animate attributeName="cx" values="-76;52;-38;22;-10;0;-76" dur="5.2s" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="-2;5;8;12;14;14;-2" dur="5.2s" repeatCount="indefinite"/>
-      </circle>
-    </g>
-
-    <!-- Multi-Layer ML Model: Input (3) -> Hidden (4) -> Latent/Attention (2) -> Output (3) -->
-    <g transform="translate(0, -14)" filter="url(#emblemGlow)">
-      <!-- Forward Connections (Input -> Hidden) -->
-      <line x1="-82" y1="-34" x2="-32" y2="-46" stroke="#c4b5fd" stroke-width="1.15" class="syn-flow"/>
-      <line x1="-82" y1="-34" x2="-32" y2="-16" stroke="#c4b5fd" stroke-width="1.15" class="syn-flow"/>
-      <line x1="-82" y1="0" x2="-32" y2="-46" stroke="#a855f7" stroke-width="1.0" class="syn-flow"/>
-      <line x1="-82" y1="0" x2="-32" y2="-16" stroke="#c4b5fd" stroke-width="1.2" class="syn-flow"/>
-      <line x1="-82" y1="0" x2="-32" y2="16" stroke="#c4b5fd" stroke-width="1.2" class="syn-flow"/>
-      <line x1="-82" y1="34" x2="-32" y2="16" stroke="#c4b5fd" stroke-width="1.15" class="syn-flow"/>
-      <line x1="-82" y1="34" x2="-32" y2="46" stroke="#a855f7" stroke-width="1.15" class="syn-flow"/>
-
-      <!-- Hidden -> Attention Bottleneck -->
-      <line x1="-32" y1="-46" x2="18" y2="-22" stroke="#e9d5ff" stroke-width="1.25" class="syn-flow"/>
-      <line x1="-32" y1="-16" x2="18" y2="-22" stroke="#f0abfc" stroke-width="1.3" class="syn-flow"/>
-      <line x1="-32" y1="-16" x2="18" y2="22" stroke="#c084fc" stroke-width="1.15" class="syn-rev"/>
-      <line x1="-32" y1="16" x2="18" y2="-22" stroke="#c084fc" stroke-width="1.15" class="syn-rev"/>
-      <line x1="-32" y1="16" x2="18" y2="22" stroke="#f0abfc" stroke-width="1.3" class="syn-flow"/>
-      <line x1="-32" y1="46" x2="18" y2="22" stroke="#e9d5ff" stroke-width="1.25" class="syn-flow"/>
-
-      <!-- Attention Bottleneck -> Output -->
-      <line x1="18" y1="-22" x2="78" y2="-32" stroke="#e879f9" stroke-width="1.3" class="syn-flow"/>
-      <line x1="18" y1="-22" x2="78" y2="0" stroke="#f5d0fe" stroke-width="1.35" class="syn-flow"/>
-      <line x1="18" y1="22" x2="78" y2="0" stroke="#f5d0fe" stroke-width="1.35" class="syn-rev"/>
-      <line x1="18" y1="22" x2="78" y2="32" stroke="#e879f9" stroke-width="1.3" class="syn-flow"/>
-
-      <!-- Input Layer (Cyan-Violet Stars) -->
-      <circle cx="-82" cy="-34" r="5" fill="#bae6fd" stroke="#7c3aed" stroke-width="1"><animate attributeName="r" values="4.4;5.8;4.4" dur="2.4s" repeatCount="indefinite"/></circle>
-      <circle cx="-82" cy="0" r="5.4" fill="#bae6fd" stroke="#7c3aed" stroke-width="1"><animate attributeName="r" values="4.8;6.2;4.8" dur="2.4s" begin="-0.5s" repeatCount="indefinite"/></circle>
-      <circle cx="-82" cy="34" r="5" fill="#bae6fd" stroke="#7c3aed" stroke-width="1"><animate attributeName="r" values="4.4;5.8;4.4" dur="2.4s" begin="-1.0s" repeatCount="indefinite"/></circle>
-
-      <!-- Hidden Layer -->
-      <circle cx="-32" cy="-46" r="5.2" fill="url(#coreStar)"><animate attributeName="r" values="4.6;6.2;4.6" dur="2.2s" begin="-0.3s" repeatCount="indefinite"/></circle>
-      <circle cx="-32" cy="-16" r="5.8" fill="url(#coreStar)"><animate attributeName="r" values="5.2;6.8;5.2" dur="2.2s" begin="-0.8s" repeatCount="indefinite"/></circle>
-      <circle cx="-32" cy="16" r="5.8" fill="url(#coreStar)"><animate attributeName="r" values="5.2;6.8;5.2" dur="2.2s" begin="-1.3s" repeatCount="indefinite"/></circle>
-      <circle cx="-32" cy="46" r="5.2" fill="url(#coreStar)"><animate attributeName="r" values="4.6;6.2;4.6" dur="2.2s" begin="-1.8s" repeatCount="indefinite"/></circle>
-
-      <!-- Latent / Attention Core (Glowing Star Nodes) -->
-      <circle cx="18" cy="-22" r="7" fill="url(#coreStar)"><animate attributeName="r" values="6.2;8.2;6.2" dur="2.0s" repeatCount="indefinite"/></circle>
-      <circle cx="18" cy="22" r="7" fill="url(#coreStar)"><animate attributeName="r" values="6.2;8.2;6.2" dur="2.0s" begin="-1.0s" repeatCount="indefinite"/></circle>
-
-      <!-- Output Layer (Magenta Stars) -->
-      <circle cx="78" cy="-32" r="5.2" fill="#f0abfc" stroke="#ffffff" stroke-width=".9"><animate attributeName="r" values="4.6;6.2;4.6" dur="2.5s" begin="-0.4s" repeatCount="indefinite"/></circle>
-      <circle cx="78" cy="0" r="6" fill="#e879f9" stroke="#ffffff" stroke-width="1"><animate attributeName="r" values="5.2;7.0;5.2" dur="2.5s" begin="-0.9s" repeatCount="indefinite"/></circle>
-      <circle cx="78" cy="32" r="5.2" fill="#f0abfc" stroke="#ffffff" stroke-width=".9"><animate attributeName="r" values="4.6;6.2;4.6" dur="2.5s" begin="-1.4s" repeatCount="indefinite"/></circle>
-    </g>
-
-    <text x="0" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d8b4fe" opacity=".88" letter-spacing="1.2">DEEP ML MODEL • LOSS → 0</text>
-  </g>
+  {emblem_3d}
   <text x="56" y="54" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">ABOUT ME</text>
   <line x1="56" y1="68" x2="860" y2="68" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
   <circle cx="56" cy="68" r="2.4" fill="#f0abfc">
