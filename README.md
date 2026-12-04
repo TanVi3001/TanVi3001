@@ -47,12 +47,12 @@
 </p>
 
 <p align="center">
-  <img width="49%" src="assets/github-stats.svg?v=1" alt="GitHub statistics for TanVi3001" />
-  <img width="49%" src="assets/top-langs.svg?v=1" alt="Most used languages in public repositories" />
+  <img width="49%" src="assets/github-stats.svg?v=2" alt="GitHub statistics for TanVi3001" />
+  <img width="49%" src="https://streak-stats.demolab.com/?user=TanVi3001&amp;theme=tokyonight&amp;hide_border=false&amp;background=090414&amp;ring=A855F7&amp;fire=E879F9&amp;currStreakLabel=C4B5FD&amp;sideNums=F5F3FF&amp;currStreakNum=F5F3FF&amp;sideLabels=C4B5FD&amp;dates=9484A8&amp;stroke=8B5CF6" alt="GitHub contribution streak for TanVi3001" />
 </p>
 
 <p align="center">
-  <img width="54%" src="https://streak-stats.demolab.com/?user=TanVi3001&amp;theme=tokyonight&amp;hide_border=false&amp;background=090414&amp;ring=A855F7&amp;fire=E879F9&amp;currStreakLabel=C4B5FD&amp;sideNums=F5F3FF&amp;currStreakNum=F5F3FF&amp;sideLabels=C4B5FD&amp;dates=9484A8&amp;stroke=8B5CF6" alt="GitHub contribution streak for TanVi3001" />
+  <img width="100%" src="assets/top-langs.svg?v=2" alt="Top 10 most used languages in public repositories" />
 </p>
 
 <p align="center">
