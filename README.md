@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/focus-card.svg" width="100%" alt="Current Focus — TanVi3001" />
+  <img src="assets/focus-card.svg?v=2" width="100%" alt="Current Focus — TanVi3001" />
 </p>
 
 <p align="center">

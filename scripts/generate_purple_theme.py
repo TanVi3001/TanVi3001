@@ -403,8 +403,121 @@ def build_about_card() -> str:
 </svg>"""
 
 
+def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str:
+    """Build a 3D Isometric Data Analytics Bar Matrix + Floating Trend Curve + 3D Donut Ring."""
+    ux, uy = 24.0, -7.5
+    vx, vy = 16.0, 10.5
+    ox, oy = cx - 78.0, cy + 32.0
+
+    def iso_pt(col: float, row: float, h: float = 0.0) -> tuple[float, float]:
+        return ox + col * ux + row * vx, oy + col * uy + row * vy - h
+
+    def pstr(pts: list[tuple[float, float]]) -> str:
+        return " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+
+    # Isometric base platform
+    p_tl = iso_pt(-0.3, -0.3)
+    p_tr = iso_pt(4.1, -0.3)
+    p_br = iso_pt(4.1, 2.9)
+    p_bl = iso_pt(-0.3, 2.9)
+
+    # 3 rows x 4 cols of 3D analytical bars
+    heights = [
+        [22, 34, 28, 48],
+        [30, 44, 58, 40],
+        [18, 38, 50, 68],
+    ]
+    palettes = [
+        ("#8b5cf6", "#6d28d9", "#4c1d95"),
+        ("#c084fc", "#9333ea", "#6b21a8"),
+        ("#f0abfc", "#c026d3", "#86198f"),
+        ("#bae6fd", "#38bdf8", "#1d4ed8"),
+    ]
+
+    bars_svg: list[str] = []
+    fu, fv = 0.62, 0.62
+    for r in range(3):
+        for c in range(3, -1, -1):
+            h = heights[r][c]
+            b0 = iso_pt(c, r, 0)
+            b1 = iso_pt(c + fu, r, 0)
+            b2 = iso_pt(c + fu, r + fv, 0)
+            b3 = iso_pt(c, r + fv, 0)
+            t0 = iso_pt(c, r, h)
+            t1 = iso_pt(c + fu, r, h)
+            t2 = iso_pt(c + fu, r + fv, h)
+            t3 = iso_pt(c, r + fv, h)
+            top_c, front_c, side_c = palettes[(c + r) % len(palettes)]
+            delay = -(c * 0.4 + r * 0.3)
+            bars_svg.append(
+                f'<g>'
+                f'<animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="{delay:.1f}s" repeatCount="indefinite"/>'
+                f'<polygon points="{pstr([b0, b3, t3, t0])}" fill="{side_c}" stroke="#2e1065" stroke-width=".5"/>'
+                f'<polygon points="{pstr([b3, b2, t2, t3])}" fill="{front_c}" stroke="#3b0764" stroke-width=".5"/>'
+                f'<polygon points="{pstr([t0, t1, t2, t3])}" fill="{top_c}" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/>'
+                f'</g>'
+            )
+
+    # 3D Regression / Trend Spline floating above the bars
+    trend_pts = [
+        iso_pt(0.3, 2.2, 34),
+        iso_pt(1.3, 1.8, 54),
+        iso_pt(2.3, 1.3, 72),
+        iso_pt(3.3, 0.8, 86),
+    ]
+    trend_str = " ".join(f"{px:.1f},{py:.1f}" for px, py in trend_pts)
+    tx_vals = ";".join(f"{px:.1f}" for px, _ in trend_pts)
+    ty_vals = ";".join(f"{py:.1f}" for _, py in trend_pts)
+
+    nodes_svg = "".join(
+        f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.4" fill="#ffffff" stroke="#38bdf8" stroke-width="1.3"/>'
+        for px, py in trend_pts
+    )
+
+    return f"""
+  <!-- 3D Isometric Data Analytics Visualization (Right) -->
+  <g>
+    <defs>
+      <filter id="daGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Tilted 3D Donut / KPI Ring (upper-left accent) -->
+    <g transform="translate({cx - 66:.1f} {cy - 44:.1f}) rotate(-18)" opacity=".88">
+      <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="#2e1065" stroke-width="4.5"/>
+      <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="36 60" stroke-linecap="round">
+        <animate attributeName="stroke-dashoffset" from="0" to="-96" dur="6s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="#e879f9" stroke-width="4.5" stroke-dasharray="22 74" stroke-dashoffset="-40" stroke-linecap="round"/>
+    </g>
+
+    <!-- Isometric Platform -->
+    <polygon points="{pstr([p_tl, p_tr, p_br, p_bl])}" fill="#120729" fill-opacity=".85" stroke="#8b5cf6" stroke-width="1.1" stroke-opacity=".55"/>
+
+    <!-- 3D Analytical Bars -->
+    <g filter="url(#daGlow)">
+      {"".join(bars_svg)}
+    </g>
+
+    <!-- Floating 3D Trend Line + Traveling Signal -->
+    <g filter="url(#daGlow)">
+      <polyline points="{trend_str}" fill="none" stroke="#38bdf8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+      {nodes_svg}
+      <circle r="4.2" fill="#f0abfc" stroke="#ffffff" stroke-width="1.1">
+        <animate attributeName="cx" values="{tx_vals}" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="{ty_vals}" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <text x="{cx + 8:.1f}" y="216" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
+  </g>"""
+
+
 def build_focus_card() -> str:
     border = build_magical_border(1200, 232, 18, corner_scale=0.88, compact=False, firefly_dur=12.0)
+    emblem_3d = build_3d_data_analytics_emblem(1042.0, 152.0)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-label="Current Focus — TanVi3001">
   <defs>
     <radialGradient id="focusBg" cx="75%" cy="40%" r="85%">
@@ -414,20 +527,7 @@ def build_focus_card() -> str:
     </radialGradient>
   </defs>
   <rect x="2" y="2" width="1196" height="228" rx="18" fill="url(#focusBg)"/>
-  <g transform="translate(1065 144)" opacity=".88">
-    <g>
-      <circle cx="0" cy="0" r="46" fill="none" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="8 6"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
-    </g>
-    <g>
-      <circle cx="0" cy="0" r="30" fill="none" stroke="#e879f9" stroke-width="1.2" stroke-dasharray="4 6"/>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
-    </g>
-    <circle cx="0" cy="0" r="6" fill="#f0abfc">
-      <animate attributeName="r" values="5;8;5" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".6;1;.6" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
+  {emblem_3d}
   <text x="56" y="52" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">CURRENT FOCUS</text>
   <text x="1142" y="51" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92">PIPELINE • ARCHITECTURE • MLOPS</text>
   <line x1="56" y1="66" x2="1142" y2="66" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
