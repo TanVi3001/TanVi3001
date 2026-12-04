@@ -222,47 +222,109 @@ def build_about_card() -> str:
       <stop offset="100%" stop-color="#060310"/>
     </radialGradient>
     <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity=".38"/>
+      <stop offset="0%" stop-color="#e879f9" stop-opacity=".48"/>
+      <stop offset="45%" stop-color="#7c3aed" stop-opacity=".22"/>
       <stop offset="100%" stop-color="#060310" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="coreStar" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f5d0fe"/>
+      <stop offset="75%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </radialGradient>
+    <filter id="orbBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="emblemGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
   <style>
-    .syn-flow{{stroke-dasharray:4 8;animation:syn 1.2s linear infinite}}
-    @keyframes syn{{to{{stroke-dashoffset:-24}}}}
+    .syn-flow{{stroke-dasharray:4 7;animation:syn 1.05s linear infinite}}
+    .syn-rev{{stroke-dasharray:3 9;animation:synr 1.45s linear infinite}}
+    @keyframes syn{{to{{stroke-dashoffset:-22}}}}
+    @keyframes synr{{to{{stroke-dashoffset:24}}}}
   </style>
   <rect x="2" y="2" width="1196" height="312" rx="18" fill="url(#cardBg)"/>
-  <ellipse cx="1035" cy="162" rx="175" ry="130" fill="url(#orbGlow)">
-    <animate attributeName="rx" values="165;190;165" dur="4.5s" repeatCount="indefinite"/>
+  <ellipse cx="1028" cy="160" rx="145" ry="125" fill="url(#orbGlow)" filter="url(#orbBlur)">
+    <animate attributeName="rx" values="135;160;135" dur="4.2s" repeatCount="indefinite"/>
   </ellipse>
-  <!-- Twinkling Decorative Stars -->
-  <circle cx="955" cy="64" r="1.8" fill="#e9d5ff"><animate attributeName="opacity" values=".25;1;.25" dur="2.8s" repeatCount="indefinite"/></circle>
-  <circle cx="1115" cy="92" r="1.6" fill="#f5d0fe"><animate attributeName="opacity" values=".25;1;.25" dur="3.4s" begin="-1.1s" repeatCount="indefinite"/></circle>
-  <circle cx="910" cy="248" r="1.7" fill="#c4b5fd"><animate attributeName="opacity" values=".25;1;.25" dur="3.1s" begin="-0.6s" repeatCount="indefinite"/></circle>
-  <circle cx="1130" cy="236" r="2.0" fill="#e9d5ff"><animate attributeName="opacity" values=".25;1;.25" dur="2.6s" begin="-1.8s" repeatCount="indefinite"/></circle>
-  <!-- Animated Cosmic Neural Emblem (Right) -->
-  <g transform="translate(1035 162)">
+  <!-- Twinkling Stardust -->
+  <circle cx="912" cy="58" r="1.8" fill="#e9d5ff"><animate attributeName="opacity" values=".2;1;.2" dur="2.6s" repeatCount="indefinite"/></circle>
+  <circle cx="1138" cy="76" r="2.0" fill="#f5d0fe"><animate attributeName="opacity" values=".2;1;.2" dur="3.3s" begin="-1.1s" repeatCount="indefinite"/></circle>
+  <circle cx="894" cy="252" r="1.9" fill="#bae6fd"><animate attributeName="opacity" values=".2;1;.2" dur="3.0s" begin="-0.6s" repeatCount="indefinite"/></circle>
+  <circle cx="1142" cy="248" r="2.1" fill="#e9d5ff"><animate attributeName="opacity" values=".2;1;.2" dur="2.5s" begin="-1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="965" cy="272" r="1.4" fill="#f0abfc"><animate attributeName="opacity" values=".25;1;.25" dur="3.6s" begin="-0.9s" repeatCount="indefinite"/></circle>
+  <!-- Mystical Cosmic Neural Astrolabe (Right) -->
+  <g transform="translate(1028 160)">
+    <!-- Pulsing Energy Ripples -->
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#e879f9" stroke-width="1.4">
+      <animate attributeName="r" values="16;96" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".75;0" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#c084fc" stroke-width="1.2">
+      <animate attributeName="r" values="16;96" dur="3.8s" begin="-1.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".65;0" dur="3.8s" begin="-1.9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Tilted 3D Orbital Rings -->
+    <g transform="rotate(-24)">
+      <ellipse cx="0" cy="0" rx="108" ry="38" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="5 8" opacity=".68"/>
+      <circle cx="108" cy="0" r="3.4" fill="#bae6fd" filter="url(#emblemGlow)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="rotate(28)">
+      <ellipse cx="0" cy="0" rx="104" ry="34" fill="none" stroke="#e879f9" stroke-width="1.15" stroke-dasharray="3 9" opacity=".62"/>
+    </g>
+
+    <!-- Counter-rotating Sacred Geometry Rings -->
     <g>
-      <circle cx="0" cy="0" r="82" fill="none" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="6 9" opacity=".75"/>
-      <circle cx="82" cy="0" r="3.2" fill="#e9d5ff"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="92" fill="none" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="10 6 2 6" opacity=".78"/>
+      <polygon points="0,-92 4,-84 0,-76 -4,-84" fill="#f5d0fe" filter="url(#emblemGlow)"/>
+      <polygon points="0,92 4,84 0,76 -4,84" fill="#f5d0fe" filter="url(#emblemGlow)"/>
+      <circle cx="92" cy="0" r="3.5" fill="#e9d5ff" filter="url(#emblemGlow)"/>
+      <circle cx="-92" cy="0" r="3.5" fill="#bae6fd" filter="url(#emblemGlow)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
     </g>
     <g>
-      <circle cx="0" cy="0" r="56" fill="none" stroke="#e879f9" stroke-width="1.2" stroke-dasharray="3 8" opacity=".68"/>
-      <circle cx="-56" cy="0" r="2.8" fill="#f0abfc"/>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="68" fill="none" stroke="#f0abfc" stroke-width="1.2" stroke-dasharray="4 7" opacity=".72"/>
+      <!-- Rotating Hexagram Constellation -->
+      <polygon points="0,-68 58.9,34 -58.9,34" fill="none" stroke="#7c3aed" stroke-width=".95" opacity=".55"/>
+      <polygon points="0,68 58.9,-34 -58.9,-34" fill="none" stroke="#c084fc" stroke-width=".95" opacity=".55"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="15s" repeatCount="indefinite"/>
     </g>
-    <line x1="-38" y1="-22" x2="0" y2="-40" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
-    <line x1="-38" y1="-22" x2="0" y2="12" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
-    <line x1="-38" y1="24" x2="0" y2="12" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
-    <line x1="0" y1="-40" x2="38" y2="-10" stroke="#e879f9" stroke-width="1.5" class="syn-flow"/>
-    <line x1="0" y1="12" x2="38" y2="-10" stroke="#e879f9" stroke-width="1.5" class="syn-flow"/>
-    <line x1="0" y1="12" x2="34" y2="28" stroke="#e879f9" stroke-width="1.5" class="syn-flow"/>
-    <circle cx="-38" cy="-22" r="5.5" fill="#c4b5fd"><animate attributeName="r" values="5;6.6;5" dur="2.2s" repeatCount="indefinite"/></circle>
-    <circle cx="-38" cy="24" r="5.5" fill="#a855f7"><animate attributeName="r" values="5;6.6;5" dur="2.2s" begin="-0.5s" repeatCount="indefinite"/></circle>
-    <circle cx="0" cy="-40" r="6" fill="#e9d5ff"><animate attributeName="r" values="5.5;7.2;5.5" dur="2.2s" begin="-0.9s" repeatCount="indefinite"/></circle>
-    <circle cx="0" cy="12" r="7" fill="#e879f9"><animate attributeName="r" values="6.2;8.2;6.2" dur="2.2s" begin="-1.3s" repeatCount="indefinite"/></circle>
-    <circle cx="38" cy="-10" r="6" fill="#c4b5fd"><animate attributeName="r" values="5.5;7.2;5.5" dur="2.2s" begin="-1.7s" repeatCount="indefinite"/></circle>
-    <circle cx="34" cy="28" r="5" fill="#a855f7"><animate attributeName="r" values="4.5;6.2;4.5" dur="2.2s" begin="-2.0s" repeatCount="indefinite"/></circle>
+
+    <!-- Multi-Layer Synaptic Constellation -->
+    <g filter="url(#emblemGlow)">
+      <line x1="-50" y1="-26" x2="0" y2="-48" stroke="#c4b5fd" stroke-width="1.4" class="syn-flow"/>
+      <line x1="-50" y1="-26" x2="0" y2="0" stroke="#e9d5ff" stroke-width="1.5" class="syn-flow"/>
+      <line x1="-46" y1="30" x2="0" y2="0" stroke="#c084fc" stroke-width="1.5" class="syn-rev"/>
+      <line x1="-46" y1="30" x2="6" y2="48" stroke="#a855f7" stroke-width="1.3" class="syn-flow"/>
+      <line x1="0" y1="-48" x2="48" y2="-22" stroke="#f0abfc" stroke-width="1.4" class="syn-flow"/>
+      <line x1="0" y1="0" x2="48" y2="-22" stroke="#e879f9" stroke-width="1.5" class="syn-rev"/>
+      <line x1="0" y1="0" x2="44" y2="30" stroke="#c4b5fd" stroke-width="1.5" class="syn-flow"/>
+      <line x1="6" y1="48" x2="44" y2="30" stroke="#f0abfc" stroke-width="1.3" class="syn-rev"/>
+      <line x1="0" y1="-48" x2="0" y2="0" stroke="#fdf4ff" stroke-width="1.4" class="syn-flow"/>
+      <line x1="0" y1="0" x2="6" y2="48" stroke="#e879f9" stroke-width="1.4" class="syn-flow"/>
+
+      <!-- Outer Nodes -->
+      <circle cx="-50" cy="-26" r="5.5" fill="url(#coreStar)"><animate attributeName="r" values="4.8;6.6;4.8" dur="2.3s" repeatCount="indefinite"/></circle>
+      <circle cx="-46" cy="30" r="5.2" fill="#a855f7" stroke="#f5d0fe" stroke-width="1"><animate attributeName="r" values="4.6;6.2;4.6" dur="2.5s" begin="-0.6s" repeatCount="indefinite"/></circle>
+      <circle cx="0" cy="-48" r="6.2" fill="url(#coreStar)"><animate attributeName="r" values="5.4;7.4;5.4" dur="2.1s" begin="-1.0s" repeatCount="indefinite"/></circle>
+      <circle cx="48" cy="-22" r="5.8" fill="url(#coreStar)"><animate attributeName="r" values="5.0;6.8;5.0" dur="2.4s" begin="-1.4s" repeatCount="indefinite"/></circle>
+      <circle cx="44" cy="30" r="5.2" fill="#c084fc" stroke="#fdf4ff" stroke-width="1"><animate attributeName="r" values="4.6;6.2;4.6" dur="2.6s" begin="-1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="6" cy="48" r="4.8" fill="#e879f9" stroke="#ffffff" stroke-width=".9"><animate attributeName="r" values="4.2;5.8;4.2" dur="2.2s" begin="-0.3s" repeatCount="indefinite"/></circle>
+
+      <!-- Central Singularity Star Core -->
+      <path d="M0 -18 L3.2 -3.2 L18 0 L3.2 3.2 L0 18 L-3.2 3.2 L-18 0 L-3.2 -3.2 Z" fill="#fdf4ff" opacity=".9">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="0" cy="0" r="9.5" fill="url(#coreStar)">
+        <animate attributeName="r" values="8.5;11.5;8.5" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
   </g>
   <text x="56" y="54" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">ABOUT ME</text>
   <line x1="56" y1="68" x2="860" y2="68" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
