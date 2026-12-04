@@ -52,7 +52,7 @@
 </p>
 
 <p align="center">
-  <img width="100%" src="assets/top-langs.svg?v=2" alt="Top 10 most used languages in public repositories" />
+  <img width="100%" src="assets/top-langs.svg?v=3" alt="Top 10 most used languages in public repositories" />
 </p>
 
 <p align="center">
