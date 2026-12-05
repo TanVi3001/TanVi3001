@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=1" width="100%" alt="Cosmic 3D Decision Tree Observatory — Live Inference Simulation" />
+  <img src="assets/decision-tree-3d.svg?v=2" width="100%" alt="Cosmic 3D XGBoost Ensemble — 3 Boosted Decision Trees" />
 </p>
 
 <p align="center">
