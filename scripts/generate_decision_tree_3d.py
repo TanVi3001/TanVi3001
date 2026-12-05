@@ -32,40 +32,43 @@ def fmt_vals(vals: list[float]) -> str:
     return ";".join(f"{v:.2f}" for v in vals)
 
 
-def build_tree_nodes(offset_x: float, offset_z: float, tree_idx: int) -> list[dict]:
-    """Build a 4-level (15-node: 1->2->4->8) volumetric 3D tree."""
-    y_levels = [-255.0, -125.0, 15.0, 155.0]
-    spans_x = [0.0, 96.0, 148.0, 174.0]
-    z_offsets = [
-        [0.0],
-        [52.0, -52.0],
-        [72.0, -40.0, 44.0, -68.0],
-        [82.0, 16.0, -58.0, -12.0, 62.0, 10.0, -64.0, -22.0],
-    ]
+def build_tree_nodes(
+    offset_x: float,
+    offset_y: float,
+    offset_z: float,
+    tree_idx: int,
+    yaw_phase: float,
+) -> list[dict]:
+    """Build a true 3D conical 4-level (15-node) tree staggered in (x, y, z) depth."""
+    y_levels = [-225.0, -105.0, 20.0, 148.0]
+    radii = [0.0, 88.0, 138.0, 178.0]
     nodes: list[dict] = []
     nid = 0
     for lvl in range(4):
         cnt = 1 << lvl
-        span = spans_x[lvl]
+        rad = radii[lvl]
         for k in range(cnt):
-            dx = 0.0 if cnt == 1 else -span + (2.0 * span * k) / (cnt - 1)
-            dz = z_offsets[lvl][k]
+            if cnt == 1:
+                dx, dz = 0.0, 0.0
+            else:
+                # True 3D circular/conical spread in XZ plane so branches wrap in 3D depth
+                ang = yaw_phase + (2.0 * math.pi * k) / cnt + lvl * 0.38
+                dx = rad * math.cos(ang)
+                dz = rad * math.sin(ang) * 0.85
             if lvl == 0:
-                grad = "nodeRoot"
-                col = "#e9d5ff"
-                r = 10.5
+                grad, col, r = "nodeRoot", "#e9d5ff", 10.5
             elif lvl < 3:
                 grad = "nodeViolet" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
                 col = "#c4b5fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = 8.2 if lvl == 1 else 7.2
+                r = 8.0 if lvl == 1 else 7.0
             else:
                 grad = "nodeCyan" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
                 col = "#bae6fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = 6.6
+                r = 6.4
             nodes.append({
                 "id": nid,
                 "lvl": lvl,
-                "pos": (offset_x + dx, y_levels[lvl], offset_z + dz),
+                "pos": (offset_x + dx, offset_y + y_levels[lvl], offset_z + dz),
                 "grad": grad,
                 "col": col,
                 "r": r,
@@ -254,27 +257,28 @@ def build_svg() -> str:
     parts.append('<ellipse cx="0" cy="0" rx="455" ry="165" fill="none" stroke="#c084fc" stroke-width="1.0" stroke-dasharray="3 12" opacity=".34"/>')
     parts.append("</g>")
 
-    # 5. Volumetric 3D Orbiting XGBoost Ensemble (3 Trees x 15 Star-Nodes = 45 Nodes)
+    # 5. Volumetric 3D Orbiting XGBoost Ensemble (3 Staggered Conical Trees in True Depth)
     frame_angles = [
-        (0.22 * math.sin(2 * math.pi * f / FRAMES), 0.14 + 0.05 * math.cos(2 * math.pi * f / FRAMES))
+        (0.32 * math.sin(2 * math.pi * f / FRAMES), 0.16 + 0.06 * math.cos(2 * math.pi * f / FRAMES))
         for f in range(FRAMES)
     ]
     frame_angles.append(frame_angles[0])
 
+    # Staggered in X, Y, and Z (Foreground-Left -> Mid-High-Center -> Deep-Background-Right)
     tree_specs = [
-        {"idx": 0, "ox": -385.0, "oz": 55.0, "title": "f₁(x)"},
-        {"idx": 1, "ox": 0.0, "oz": -55.0, "title": "η·f₂(x)"},
-        {"idx": 2, "ox": 385.0, "oz": 55.0, "title": "η·f₃(x)"},
+        {"idx": 0, "ox": -340.0, "oy": 42.0, "oz": -210.0, "phase": 0.2, "title": "f₁(x)"},
+        {"idx": 1, "ox": 18.0, "oy": -68.0, "oz": 25.0, "phase": 1.1, "title": "η·f₂(x)"},
+        {"idx": 2, "ox": 385.0, "oy": -12.0, "oz": 240.0, "phase": 2.0, "title": "η·f₃(x)"},
     ]
 
-    ens_pos = (0.0, 305.0, 0.0)
+    ens_pos = (0.0, 315.0, -30.0)
     ens_x = [project(*ens_pos, yw, pt)[0] for yw, pt in frame_angles]
     ens_y = [project(*ens_pos, yw, pt)[1] for yw, pt in frame_angles]
     ens_s = [project(*ens_pos, yw, pt)[2] for yw, pt in frame_angles]
 
     projected_trees = []
     for spec in tree_specs:
-        nodes = build_tree_nodes(spec["ox"], spec["oz"], spec["idx"])
+        nodes = build_tree_nodes(spec["ox"], spec["oy"], spec["oz"], spec["idx"], spec["phase"])
         px_m, py_m, ps_m = {}, {}, {}
         for n in nodes:
             xs, ys, ss = [], [], []

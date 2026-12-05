@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=8" width="100%" alt="Cosmic 3D XGBoost Observatory — 3 Volumetric Boosted Trees" />
+  <img src="assets/decision-tree-3d.svg?v=9" width="100%" alt="Cosmic 3D XGBoost Observatory — 3 Staggered 3D Conical Trees" />
 </p>
 
 <p align="center">
