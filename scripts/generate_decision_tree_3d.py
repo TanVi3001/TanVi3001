@@ -11,10 +11,10 @@ from generate_purple_theme import build_magical_border
 WIDTH = 1280
 HEIGHT = 960
 CX = WIDTH / 2.0
-CY = 460.0
-FOCAL = 1160.0
+CY = 465.0
+FOCAL = 840.0
 FRAMES = 8
-DURATION = 7.2
+DURATION = 6.4
 
 
 def project(x: float, y: float, z: float, yaw: float, pitch: float) -> tuple[float, float, float]:
@@ -39,32 +39,32 @@ def build_tree_nodes(
     tree_idx: int,
     yaw_phase: float,
 ) -> list[dict]:
-    """Build a true 3D conical 4-level (15-node) tree staggered in (x, y, z) depth."""
-    y_levels = [-225.0, -105.0, 20.0, 148.0]
-    radii = [0.0, 88.0, 138.0, 178.0]
+    """Build a dense 5-level (31-node: 1->2->4->8->16) true 3D conical tree."""
+    y_levels = [-245.0, -140.0, -30.0, 82.0, 195.0]
+    radii = [0.0, 62.0, 112.0, 158.0, 196.0]
     nodes: list[dict] = []
     nid = 0
-    for lvl in range(4):
+    for lvl in range(5):
         cnt = 1 << lvl
         rad = radii[lvl]
         for k in range(cnt):
             if cnt == 1:
                 dx, dz = 0.0, 0.0
             else:
-                # True 3D circular/conical spread in XZ plane so branches wrap in 3D depth
-                ang = yaw_phase + (2.0 * math.pi * k) / cnt + lvl * 0.38
+                # Full 3D circular cone in XZ plane with strong depth radius
+                ang = yaw_phase + (2.0 * math.pi * k) / cnt + lvl * 0.42
                 dx = rad * math.cos(ang)
-                dz = rad * math.sin(ang) * 0.85
+                dz = rad * math.sin(ang)
             if lvl == 0:
-                grad, col, r = "nodeRoot", "#e9d5ff", 10.5
-            elif lvl < 3:
+                grad, col, r = "nodeRoot", "#e9d5ff", 9.6
+            elif lvl < 4:
                 grad = "nodeViolet" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
                 col = "#c4b5fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = 8.0 if lvl == 1 else 7.0
+                r = max(5.2, 7.6 - lvl * 0.7)
             else:
                 grad = "nodeCyan" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
                 col = "#bae6fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = 6.4
+                r = 5.0
             nodes.append({
                 "id": nid,
                 "lvl": lvl,
@@ -257,18 +257,18 @@ def build_svg() -> str:
     parts.append('<ellipse cx="0" cy="0" rx="455" ry="165" fill="none" stroke="#c084fc" stroke-width="1.0" stroke-dasharray="3 12" opacity=".34"/>')
     parts.append("</g>")
 
-    # 5. Volumetric 3D Orbiting XGBoost Ensemble (3 Staggered Conical Trees in True Depth)
+    # 5. Volumetric 3D Orbiting XGBoost Ensemble (3 Staggered 5-Level Conical Trees = 93 Nodes)
     frame_angles = [
-        (0.32 * math.sin(2 * math.pi * f / FRAMES), 0.16 + 0.06 * math.cos(2 * math.pi * f / FRAMES))
+        (0.42 * math.sin(2 * math.pi * f / FRAMES), 0.24 + 0.08 * math.cos(2 * math.pi * f / FRAMES))
         for f in range(FRAMES)
     ]
     frame_angles.append(frame_angles[0])
 
-    # Staggered in X, Y, and Z (Foreground-Left -> Mid-High-Center -> Deep-Background-Right)
+    # Strongly staggered in X, Y, and Z for dramatic 3D foreground/midground/background parallax
     tree_specs = [
-        {"idx": 0, "ox": -340.0, "oy": 42.0, "oz": -210.0, "phase": 0.2, "title": "f₁(x)"},
-        {"idx": 1, "ox": 18.0, "oy": -68.0, "oz": 25.0, "phase": 1.1, "title": "η·f₂(x)"},
-        {"idx": 2, "ox": 385.0, "oy": -12.0, "oz": 240.0, "phase": 2.0, "title": "η·f₃(x)"},
+        {"idx": 0, "ox": -340.0, "oy": 48.0, "oz": -230.0, "phase": 0.2, "title": "f₁(x)"},
+        {"idx": 1, "ox": 15.0, "oy": -72.0, "oz": 35.0, "phase": 1.1, "title": "η·f₂(x)"},
+        {"idx": 2, "ox": 385.0, "oy": -10.0, "oz": 255.0, "phase": 2.0, "title": "η·f₃(x)"},
     ]
 
     ens_pos = (0.0, 315.0, -30.0)
@@ -307,9 +307,27 @@ def build_svg() -> str:
                 f'<animate attributeName="y2" values="{fmt_vals(py2[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
             )
 
-    # Tree internal branches & leaf-to-ensemble hairlines
-    edges = [(i, 2 * i + 1, True) for i in range(7)] + [(i, 2 * i + 2, False) for i in range(7)]
+    # Tree 3D conical depth-rings + internal branches (30 branches/tree) + leaf-to-ensemble hairlines
+    edges = [(i, 2 * i + 1, True) for i in range(15)] + [(i, 2 * i + 2, False) for i in range(15)]
+    y_lvls = [-245.0, -140.0, -30.0, 82.0, 195.0]
+    r_lvls = [0.0, 62.0, 112.0, 158.0, 196.0]
     for spec, nodes, px_m, py_m, ps_m in projected_trees:
+        # Projected 3D circular level hoops around each tree cone (makes 3D volume unmistakable!)
+        for lvl_i in (2, 3, 4):
+            rad = r_lvls[lvl_i]
+            ring_frames = []
+            for yw, pt in frame_angles:
+                rpts = []
+                for k in range(21):
+                    a = 2.0 * math.pi * k / 20.0
+                    rx, ry, _ = project(spec["ox"] + rad * math.cos(a), spec["oy"] + y_lvls[lvl_i], spec["oz"] + rad * math.sin(a), yw, pt)
+                    rpts.append(f"{rx:.1f},{ry:.1f}")
+                ring_frames.append(" ".join(rpts))
+            parts.append(
+                f'<polyline points="{ring_frames[0]}" fill="none" stroke="#a855f7" stroke-width=".9" stroke-dasharray="3 6" stroke-opacity=".30">'
+                f'<animate attributeName="points" values="{";".join(ring_frames)}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></polyline>'
+            )
+
         for u, v, is_true in edges:
             cls = "flow-t" if is_true else "flow-f"
             for sc in ("edge", cls):
@@ -320,9 +338,9 @@ def build_svg() -> str:
                     f'<animate attributeName="x2" values="{fmt_vals(px_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
                     f'<animate attributeName="y2" values="{fmt_vals(py_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
                 )
-        # Fine convergence hairlines from all 8 leaves -> Ensemble Star Core
-        for leaf_id in range(7, 15):
-            sc = "flow-t" if leaf_id % 3 == 0 else "edge"
+        # Fine convergence hairlines from 16 leaves -> Ensemble Star Core
+        for leaf_id in range(15, 31):
+            sc = "flow-t" if leaf_id % 4 == 0 else "edge"
             parts.append(
                 f'<line x1="{px_m[leaf_id][0]:.1f}" y1="{py_m[leaf_id][0]:.1f}" x2="{ens_x[0]:.1f}" y2="{ens_y[0]:.1f}" class="{sc}">'
                 f'<animate attributeName="x1" values="{fmt_vals(px_m[leaf_id])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
@@ -381,7 +399,7 @@ def build_svg() -> str:
     # 6. Minimal Cosmic Observatory HUD & Magical Animated Border (zero boxes!)
     parts.append("""<g class="mono" font-size="15.5" fill="#e9d5ff">
   <text x="72" y="44">COSMIC 3D XGBOOST OBSERVATORY • 3D ORBIT</text>
-  <text x="1208" y="44" text-anchor="end" opacity=".90">3 BOOSTED TREES • 45 NODES • TANVI3001</text>
+  <text x="1208" y="44" text-anchor="end" opacity=".90">3 BOOSTED TREES • 93 NODES • TANVI3001</text>
 </g>
 <g class="mono" font-size="13.5" fill="#e9d5ff">
   <text x="72" y="924" opacity=".90">ŷᵢ = f₁(xᵢ) + η·f₂(xᵢ) + … + η·fₖ(xᵢ)  ·  L(φ) = Σ l(yᵢ,ŷᵢ) + Σ Ω(fₖ)</text>
