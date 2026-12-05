@@ -5,6 +5,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/decision-tree-3d.svg?v=1" width="100%" alt="Cosmic 3D Decision Tree Observatory — Live Inference Simulation" />
+</p>
+
+<p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=23&amp;duration=2800&amp;pause=900&amp;color=C4B5FD&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=Deep+Learning+%7C+Computer+Vision+%7C+LLMs;Exploring+Fly+Brain+%2F+Drosophila+Neural+Modeling;Building+SolMEV+%26+Real-World+AI+Systems" alt="Typing animation" />
 </p>
 
