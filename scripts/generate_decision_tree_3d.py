@@ -1,359 +1,331 @@
-"""Generate a fast, multi-branch animated 3D Cosmic XGBoost Ensemble (3 Boosted Trees) SVG."""
+"""Generate an intuitive, engineering-grade animated 3D XGBoost Pipeline SVG (no generic glow balls)."""
 
 from __future__ import annotations
 
-import math
-import random
 from pathlib import Path
+import html
 
 from generate_purple_theme import build_magical_border
 
 WIDTH = 1280
-HEIGHT = 960
-CX = WIDTH / 2.0
-CY = 455.0
-FOCAL = 1200.0
-FRAMES = 8
-DURATION = 5.2  # Faster, snappier 3D orbit
+HEIGHT = 860
+LOOP_DUR = 6.0  # Snappy, intuitive 6s boosting cycle
 
 
-def project(x: float, y: float, z: float, yaw: float, pitch: float) -> tuple[float, float, float]:
-    cy, sy = math.cos(yaw), math.sin(yaw)
-    cp, sp = math.cos(pitch), math.sin(pitch)
-    x1 = x * cy + z * sy
-    z1 = -x * sy + z * cy
-    y2 = y * cp - z1 * sp
-    z2 = y * sp + z1 * cp
-    scale = FOCAL / (FOCAL + z2)
-    return CX + x1 * scale, CY + y2 * scale, scale
+def build_bevel_box(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    label: str,
+    *,
+    is_leaf: bool = False,
+    active_times: tuple[float, float] | None = None,
+    accent: str = "#a855f7",
+) -> str:
+    """Render a crisp 3D extruded isometric-style node box (split condition or leaf weight)."""
+    depth = 6.0
+    bg = "#160a30" if not is_leaf else "#1d0c3f"
+    stroke = "#7c3aed" if not is_leaf else "#c084fc"
+    text_col = "#f5f3ff" if not is_leaf else "#e9d5ff"
+    rx = 7
+
+    # 3D bottom-right extruded shadow slab
+    slab = (
+        f'<rect x="{x - w/2 + depth:.1f}" y="{y - h/2 + depth:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        f'rx="{rx}" fill="#070214" stroke="#3b0764" stroke-width="1"/>'
+    )
+    # Main crisp front face
+    face = (
+        f'<rect x="{x - w/2:.1f}" y="{y - h/2:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        f'rx="{rx}" fill="{bg}" stroke="{stroke}" stroke-width="1.4"/>'
+    )
+
+    # Active path highlight overlay (lights up crisply when sample passes through!)
+    highlight = ""
+    if active_times is not None:
+        t0, t1 = active_times
+        t_on = max(0.01, t0)
+        t_peak = min(0.96, t0 + 0.04)
+        t_off = min(0.98, t1)
+        highlight = (
+            f'<rect x="{x - w/2:.1f}" y="{y - h/2:.1f}" width="{w:.1f}" height="{h:.1f}" '
+            f'rx="{rx}" fill="{accent}" fill-opacity="0" stroke="{accent}" stroke-width="2.4" opacity="0">'
+            f'<animate attributeName="opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" '
+            f'values="0;0;1;0.85;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="fill-opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" '
+            f'values="0;0;.24;.16;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
+            f'</rect>'
+        )
+
+    txt = (
+        f'<text x="{x:.1f}" y="{y + 4.5:.1f}" text-anchor="middle" '
+        f'font-family="ui-monospace, Consolas, monospace" font-size="{11.5 if not is_leaf else 11}" '
+        f'font-weight="700" fill="{text_col}">{html.escape(label)}</text>'
+    )
+    return f"<g>{slab}{face}{highlight}{txt}</g>"
 
 
-def fmt_vals(vals: list[float]) -> str:
-    return ";".join(f"{v:.2f}" for v in vals)
+def build_edge(
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    *,
+    tag: str = "",
+    active_times: tuple[float, float] | None = None,
+    accent: str = "#38bdf8",
+) -> str:
+    """Crisp orthogonal/curved decision branch with optional animated active-path trace."""
+    mid_y = (y1 + y2) / 2.0
+    d = f"M {x1:.1f} {y1:.1f} C {x1:.1f} {mid_y:.1f}, {x2:.1f} {mid_y:.1f}, {x2:.1f} {y2:.1f}"
+    base = f'<path d="{d}" fill="none" stroke="#4c1d95" stroke-width="1.6" opacity=".75"/>'
+
+    active_el = ""
+    if active_times is not None:
+        t0, t1 = active_times
+        t_on = max(0.01, t0)
+        t_peak = min(0.96, t0 + 0.04)
+        t_off = min(0.98, t1)
+        active_el = (
+            f'<path d="{d}" fill="none" stroke="{accent}" stroke-width="2.8" opacity="0" '
+            f'stroke-dasharray="8 6">'
+            f'<animate attributeName="opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" '
+            f'values="0;0;1;0.9;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="stroke-dashoffset" from="0" to="-28" dur="0.6s" repeatCount="indefinite"/>'
+            f'</path>'
+        )
+
+    tag_el = ""
+    if tag:
+        tx = x1 * 0.42 + x2 * 0.58
+        ty = y1 * 0.45 + y2 * 0.55 - 4
+        tag_el = (
+            f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" '
+            f'font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" '
+            f'fill="{"#7dd3fc" if tag == "YES" else "#f0abfc"}" opacity=".82">{tag}</text>'
+        )
+    return f"<g>{base}{active_el}{tag_el}</g>"
 
 
-def build_tree_nodes(offset_x: float, offset_z: float, tree_idx: int) -> list[dict]:
-    """Build a 4-level (15-node: 1->2->4->8) 3D decision tree centered at (offset_x, offset_z)."""
-    y_levels = [-265.0, -135.0, 5.0, 145.0]
-    spans_x = [0.0, 92.0, 142.0, 166.0]
-    z_jitter = [
-        [0.0],
-        [42.0, -42.0],
-        [58.0, -34.0, 38.0, -56.0],
-        [64.0, 12.0, -48.0, -10.0, 52.0, 8.0, -54.0, -18.0],
+def build_tree_panel(
+    cx: float,
+    title: str,
+    subtitle: str,
+    splits: list[str],
+    leaves: list[str],
+    active_path: tuple[int, int],  # (mid_idx 0|1, leaf_idx 0..3)
+    t_start: float,
+    accent: str,
+    leaf_weight_str: str,
+) -> str:
+    """Build one clean 3D-framed Decision Tree card (3 levels: 1 -> 2 -> 4 leaves) with active path."""
+    pw, ph = 356.0, 445.0
+    px, py = cx - pw / 2.0, 118.0
+    t_end = 0.92
+
+    # Node coordinates inside the panel
+    r0 = (cx, py + 96)
+    l1 = [(cx - 88, py + 216), (cx + 88, py + 216)]
+    l2 = [
+        (cx - 132, py + 344),
+        (cx - 44, py + 344),
+        (cx + 44, py + 344),
+        (cx + 132, py + 344),
     ]
-    nodes: list[dict] = []
-    nid = 0
-    for lvl in range(4):
-        count = 1 << lvl
-        span = spans_x[lvl]
-        for k in range(count):
-            if count == 1:
-                dx = 0.0
-            else:
-                dx = -span + (2.0 * span * k) / (count - 1)
-            dz = z_jitter[lvl][k]
-            kind = "root" if lvl == 0 else ("split" if lvl < 3 else ("leaf_c" if (k + tree_idx) % 2 == 0 else "leaf_p"))
-            nodes.append({
-                "local_id": nid,
-                "lvl": lvl,
-                "pos": (offset_x + dx, y_levels[lvl], offset_z + dz),
-                "kind": kind,
-            })
-            nid += 1
-    return nodes
+
+    mid_act, leaf_act = active_path
+    t_mid = t_start + 0.08
+    t_leaf = t_start + 0.16
+
+    elems: list[str] = [
+        # 3D extruded card shadow
+        f'<rect x="{px + 8:.1f}" y="{py + 8:.1f}" width="{pw}" height="{ph}" rx="16" fill="#060212" stroke="#3b0764" stroke-width="1"/>',
+        # Main tree glass stage
+        f'<rect x="{px:.1f}" y="{py:.1f}" width="{pw}" height="{ph}" rx="16" fill="#0e0622" fill-opacity=".92" stroke="#6d28d9" stroke-width="1.4"/>',
+        # Header strip
+        f'<rect x="{px + 12:.1f}" y="{py + 12:.1f}" width="{pw - 24:.1f}" height="38" rx="9" fill="#180a36" stroke="#7c3aed" stroke-opacity=".5"/>',
+        f'<text x="{px + 26:.1f}" y="{py + 35:.1f}" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="800" fill="#f5f3ff">{title}</text>',
+        f'<text x="{px + pw - 26:.1f}" y="{py + 35:.1f}" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="{accent}">{subtitle}</text>',
+    ]
+
+    # Branches Level 0 -> Level 1
+    for i in range(2):
+        act = (t_start + 0.03, t_end) if i == mid_act else None
+        elems.append(
+            build_edge(
+                r0[0], r0[1] + 17, l1[i][0], l1[i][1] - 17,
+                tag="YES" if i == 0 else "NO",
+                active_times=act,
+                accent=accent,
+            )
+        )
+
+    # Branches Level 1 -> Level 2
+    for i in range(2):
+        for j in range(2):
+            leaf_i = i * 2 + j
+            act = (t_mid + 0.03, t_end) if (i == mid_act and leaf_i == leaf_act) else None
+            elems.append(
+                build_edge(
+                    l1[i][0], l1[i][1] + 17, l2[leaf_i][0], l2[leaf_i][1] - 16,
+                    tag="YES" if j == 0 else "NO",
+                    active_times=act,
+                    accent=accent,
+                )
+            )
+
+    # Root Split Box
+    elems.append(build_bevel_box(r0[0], r0[1], 124, 34, splits[0], active_times=(t_start, t_end), accent=accent))
+    # Level 1 Split Boxes
+    for i in range(2):
+        act = (t_mid, t_end) if i == mid_act else None
+        elems.append(build_bevel_box(l1[i][0], l1[i][1], 116, 34, splits[1 + i], active_times=act, accent=accent))
+    # Level 2 Leaf Weight Boxes
+    for i in range(4):
+        act = (t_leaf, t_end) if i == leaf_act else None
+        elems.append(build_bevel_box(l2[i][0], l2[i][1], 74, 32, leaves[i], is_leaf=True, active_times=act, accent=accent))
+
+    # Output Weight Footer inside panel
+    elems.append(
+        f'<rect x="{px + 20:.1f}" y="{py + ph - 46:.1f}" width="{pw - 40:.1f}" height="30" rx="7" fill="#14082d" stroke="#5b21b6" stroke-width="1"/>'
+        f'<text x="{cx:.1f}" y="{py + ph - 27:.1f}" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="{accent}">{leaf_weight_str}</text>'
+    )
+    return "\n".join(elems)
 
 
 def build_svg() -> str:
-    rng = random.Random(2026)
     parts: list[str] = []
-
     parts.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="xgb-title xgb-desc">'
     )
-    parts.append('<title id="xgb-title">Cosmic 3D XGBoost Ensemble Observatory — TanVi3001</title>')
+    parts.append('<title id="xgb-title">XGBoost 3D Gradient Boosting Pipeline — TanVi3001</title>')
     parts.append(
-        '<desc id="xgb-desc">Fast animated 3D XGBoost gradient boosting ensemble with 3 multi-branch '
-        'decision trees (45 nodes), residual boosting streams, and ensemble prediction core.</desc>'
+        '<desc id="xgb-desc">Intuitive animated 3D XGBoost ensemble showing 3 sequential decision trees, '
+        'active split path routing, residual error reduction, and additive final prediction.</desc>'
     )
-
     parts.append("""<defs>
-  <radialGradient id="xgbBg" cx="50%" cy="46%" r="85%">
+  <radialGradient id="xgbBg" cx="50%" cy="42%" r="85%">
     <stop offset="0" stop-color="#170b36"/>
-    <stop offset=".45" stop-color="#0a051d"/>
-    <stop offset=".80" stop-color="#040310"/>
-    <stop offset="1" stop-color="#020107"/>
+    <stop offset=".52" stop-color="#09051a"/>
+    <stop offset="1" stop-color="#04020c"/>
   </radialGradient>
-  <radialGradient id="nebA" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".34"/>
-    <stop offset=".55" stop-color="#4c1d95" stop-opacity=".12"/>
-    <stop offset="1" stop-color="#020107" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="nebB" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#e879f9" stop-opacity=".28"/>
-    <stop offset=".55" stop-color="#86198f" stop-opacity=".09"/>
-    <stop offset="1" stop-color="#020107" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="nebC" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#38bdf8" stop-opacity=".22"/>
-    <stop offset=".55" stop-color="#312e81" stop-opacity=".08"/>
-    <stop offset="1" stop-color="#020107" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="nodeRoot">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".30" stop-color="#f5d0fe"/>
-    <stop offset=".70" stop-color="#a855f7"/><stop offset="1" stop-color="#581c87"/>
-  </radialGradient>
-  <radialGradient id="nodeSplit">
-    <stop offset="0" stop-color="#f5f3ff"/><stop offset=".28" stop-color="#c4b5fd"/>
-    <stop offset=".68" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/>
-  </radialGradient>
-  <radialGradient id="nodeLeafCyan">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".30" stop-color="#bae6fd"/>
-    <stop offset=".70" stop-color="#38bdf8"/><stop offset="1" stop-color="#1e3a8a"/>
-  </radialGradient>
-  <radialGradient id="nodeLeafPink">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".30" stop-color="#fbcfe8"/>
-    <stop offset=".70" stop-color="#e879f9"/><stop offset="1" stop-color="#86198f"/>
-  </radialGradient>
-  <radialGradient id="ensCore">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".30" stop-color="#bae6fd"/>
-    <stop offset=".65" stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d95"/>
-  </radialGradient>
-  <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
-    <feGaussianBlur stdDeviation="3.0" result="b"/>
-    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <filter id="nebSoft" x="-150%" y="-150%" width="400%" height="400%">
-    <feGaussianBlur stdDeviation="36"/>
-  </filter>
-  <clipPath id="xgbClip"><rect width="1280" height="960" rx="24"/></clipPath>
+  <linearGradient id="lossGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#e879f9"/>
+    <stop offset="50%" stop-color="#a855f7"/>
+    <stop offset="100%" stop-color="#38bdf8"/>
+  </linearGradient>
+  <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#261347" stroke-width="0.7" opacity=".45"/>
+  </pattern>
+  <clipPath id="xgbClip"><rect width="1280" height="860" rx="24"/></clipPath>
 </defs>""")
-
-    parts.append("""<style>
-  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;letter-spacing:1.25px}
-  .branch-true{stroke:#38bdf8;stroke-width:1.8;stroke-opacity:.78;fill:none;stroke-dasharray:5 8;animation:flowFast .52s linear infinite}
-  .branch-false{stroke:#e879f9;stroke-width:1.8;stroke-opacity:.78;fill:none;stroke-dasharray:5 8;animation:flowFast .58s linear infinite}
-  .branch-base{stroke:#7c3aed;stroke-width:1.0;stroke-opacity:.36;fill:none}
-  .boost-link{stroke:#facc15;stroke-width:2.2;stroke-opacity:.82;fill:none;stroke-dasharray:7 9;animation:flowFast .48s linear infinite}
-  .agg-beam{stroke:#c084fc;stroke-width:1.3;stroke-opacity:.52;fill:none;stroke-dasharray:4 8;animation:flowFast .62s linear infinite}
-  @keyframes flowFast{to{stroke-dashoffset:-26}}
-</style>""")
 
     parts.append('<g clip-path="url(#xgbClip)">')
     parts.append(f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#xgbBg)"/>')
+    parts.append(f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bgGrid)"/>')
 
-    # 1. Cosmic Nebula Clouds
-    parts.append('<g filter="url(#nebSoft)">')
-    neb_ids = ["nebA", "nebB", "nebC"]
-    for i in range(16):
-        nx = rng.uniform(120, WIDTH - 120)
-        ny = rng.uniform(120, HEIGHT - 120)
-        rx = rng.uniform(170, 310)
-        ry = rng.uniform(110, 200)
-        rot = rng.uniform(-30, 30)
-        parts.append(
-            f'<ellipse cx="{nx:.1f}" cy="{ny:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
-            f'transform="rotate({rot:.1f} {nx:.1f} {ny:.1f})" fill="url(#{neb_ids[i % 3]})"/>'
-        )
-    parts.append("</g>")
+    # Top HUD
+    parts.append("""<g font-family="ui-monospace, Consolas, monospace" letter-spacing="1.2">
+  <text x="68" y="44" font-size="16" font-weight="700" fill="#f5f3ff">XGBOOST · SEQUENTIAL GRADIENT BOOSTING</text>
+  <text x="1212" y="44" text-anchor="end" font-size="14" fill="#c4b5fd" opacity=".92">3 BOOSTED TREES • LIVE PATH ROUTING • TANVI3001</text>
+  <text x="68" y="88" font-size="12.5" fill="#b9abc9">INPUT SAMPLE x = [f₁: 0.31, f₂: 1.45, f₃: 0.82]  →  ROUTING THROUGH 3 SEQUENTIAL TREES</text>
+</g>""")
 
-    # 2. Starfield & 4-Point Diffraction Stars
-    star_cols = ["#ffffff", "#e0f2fe", "#bae6fd", "#e9d5ff", "#f5d0fe", "#fef08a"]
-    parts.append("<g>")
-    for _ in range(135):
-        sx = rng.uniform(28, WIDTH - 28)
-        sy = rng.uniform(28, HEIGHT - 28)
-        sr = rng.choice([0.7, 0.9, 1.1, 1.4, 1.7])
-        col = rng.choice(star_cols)
-        dur = rng.uniform(1.8, 4.0)
-        beg = -rng.uniform(0, 3.5)
-        parts.append(
-            f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.1f}" fill="{col}">'
-            f'<animate attributeName="opacity" values=".2;.95;.2" dur="{dur:.1f}s" begin="{beg:.1f}s" repeatCount="indefinite"/></circle>'
-        )
-    for bx, by, br, bcol in [(145, 130, 14, "#e0f2fe"), (1135, 140, 15, "#fae8ff"), (155, 815, 13, "#f5d0fe"), (1125, 815, 14, "#bae6fd")]:
-        inn = br * 0.16
-        d = (
-            f"M{bx} {by-br} L{bx+inn:.1f} {by-inn:.1f} L{bx+br} {by} L{bx+inn:.1f} {by+inn:.1f} "
-            f"L{bx} {by+br} L{bx-inn:.1f} {by+inn:.1f} L{bx-br} {by} L{bx-inn:.1f} {by-inn:.1f} Z"
-        )
-        parts.append(
-            f'<path d="{d}" fill="{bcol}" filter="url(#glow)">'
-            f'<animate attributeName="opacity" values=".4;1;.4" dur="2.6s" repeatCount="indefinite"/></path>'
-        )
-    parts.append("</g>")
-
-    # 3. 3 Boosted 3D Decision Trees (Left, Center, Right)
-    tree_specs = [
-        {"idx": 0, "ox": -385.0, "oz": 45.0, "title": "TREE 1 · f₁(x)", "sub": "BASE LEARNER"},
-        {"idx": 1, "ox": 0.0, "oz": -35.0, "title": "TREE 2 · +η·f₂(x)", "sub": "RESIDUAL r₁"},
-        {"idx": 2, "ox": 385.0, "oz": 45.0, "title": "TREE 3 · +η·f₃(x)", "sub": "RESIDUAL r₂"},
-    ]
-
-    frame_angles = [
-        (0.18 * math.sin(2 * math.pi * f / FRAMES), 0.12 + 0.04 * math.cos(2 * math.pi * f / FRAMES))
-        for f in range(FRAMES)
-    ]
-    frame_angles.append(frame_angles[0])
-
-    # Ensemble Prediction Core position (bottom center)
-    ens_pos = (0.0, 320.0, 0.0)
-    ens_x = [project(*ens_pos, yw, pt)[0] for yw, pt in frame_angles]
-    ens_y = [project(*ens_pos, yw, pt)[1] for yw, pt in frame_angles]
-
-    all_trees_proj: list[tuple[dict, list[dict], dict[int, list[float]], dict[int, list[float]], dict[int, list[float]]]] = []
-    for spec in tree_specs:
-        nodes = build_tree_nodes(spec["ox"], spec["oz"], spec["idx"])
-        px_map, py_map, ps_map = {}, {}, {}
-        for n in nodes:
-            xs, ys, ss = [], [], []
-            for yaw, pitch in frame_angles:
-                px, py, sc = project(*n["pos"], yaw, pitch)
-                xs.append(px)
-                ys.append(py)
-                ss.append(sc)
-            px_map[n["local_id"]] = xs
-            py_map[n["local_id"]] = ys
-            ps_map[n["local_id"]] = ss
-        all_trees_proj.append((spec, nodes, px_map, py_map, ps_map))
-
-    # 4. Sequential Residual Boosting Streams (Tree 1 -> Tree 2 -> Tree 3)
-    parts.append('<g filter="url(#glow)">')
-    for t_i in range(2):
-        _, _, px1, py1, _ = all_trees_proj[t_i]
-        _, _, px2, py2, _ = all_trees_proj[t_i + 1]
-        # Connect right-most mid node of tree i to root of tree i+1
-        x1v, y1v = fmt_vals(px1[2]), fmt_vals(py1[2])
-        x2v, y2v = fmt_vals(px2[0]), fmt_vals(py2[0])
-        parts.append(
-            f'<line x1="{px1[2][0]:.1f}" y1="{py1[2][0]:.1f}" x2="{px2[0][0]:.1f}" y2="{py2[0][0]:.1f}" class="boost-link">'
-            f'<animate attributeName="x1" values="{x1v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y1" values="{y1v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="x2" values="{x2v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y2" values="{y2v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-            f'</line>'
-        )
-        # Fast residual packet orb shooting between trees
-        parts.append(
-            f'<circle r="5.2" fill="#fde047">'
-            f'<animate attributeName="cx" values="{px1[2][0]:.1f};{px2[0][0]:.1f}" dur="1.4s" begin="{-t_i * 0.6:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="cy" values="{py1[2][0]:.1f};{py2[0][0]:.1f}" dur="1.4s" begin="{-t_i * 0.6:.1f}s" repeatCount="indefinite"/>'
-            f'</circle>'
-        )
-    parts.append("</g>")
-
-    # 5. Render All 3 Trees (42 branches + 45 nodes + aggregation beams to Ensemble Core)
-    for spec, nodes, px_map, py_map, ps_map in all_trees_proj:
-        # Tree Title Header Pill hovering above Root
-        rx0, ry0 = px_map[0][0], py_map[0][0]
-        r_vals = ";".join(f"{x:.1f},{y - 44:.1f}" for x, y in zip(px_map[0], py_map[0]))
-        parts.append(
-            f'<g><animateTransform attributeName="transform" type="translate" values="{r_vals}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-            f'<rect x="-86" y="-20" width="172" height="34" rx="9" fill="#120729" fill-opacity=".88" stroke="#a855f7" stroke-width="1.1"/>'
-            f'<text x="0" y="-4" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f5f3ff">{spec["title"]}</text>'
-            f'<text x="0" y="9" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#c4b5fd">{spec["sub"]}</text>'
-            f'</g>'
-        )
-
-        # Branches (parent -> left/right)
-        edges = [(i, 2 * i + 1, True) for i in range(7)] + [(i, 2 * i + 2, False) for i in range(7)]
-        parts.append("<g>")
-        for u, v, is_true in edges:
-            cls = "branch-true" if is_true else "branch-false"
-            x1v, y1v = fmt_vals(px_map[u]), fmt_vals(py_map[u])
-            x2v, y2v = fmt_vals(px_map[v]), fmt_vals(py_map[v])
-            for style_cls in ("branch-base", cls):
-                parts.append(
-                    f'<line x1="{px_map[u][0]:.2f}" y1="{py_map[u][0]:.2f}" '
-                    f'x2="{px_map[v][0]:.2f}" y2="{py_map[v][0]:.2f}" class="{style_cls}">'
-                    f'<animate attributeName="x1" values="{x1v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y1" values="{y1v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="x2" values="{x2v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y2" values="{y2v}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'</line>'
-                )
-        parts.append("</g>")
-
-        # Aggregation beams from selected leaves -> Ensemble Core
-        parts.append("<g>")
-        for leaf_id in (7, 10, 12, 14):
-            parts.append(
-                f'<line x1="{px_map[leaf_id][0]:.1f}" y1="{py_map[leaf_id][0]:.1f}" '
-                f'x2="{ens_x[0]:.1f}" y2="{ens_y[0]:.1f}" class="agg-beam">'
-                f'<animate attributeName="x1" values="{fmt_vals(px_map[leaf_id])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y1" values="{fmt_vals(py_map[leaf_id])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="x2" values="{fmt_vals(ens_x)}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y2" values="{fmt_vals(ens_y)}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'</line>'
-            )
-        parts.append("</g>")
-
-        # Fast Data-Sample Pulses zipping down this tree (2 per tree = 6 total!)
-        tree_paths = [
-            ([0, 1, 3, 7], "#38bdf8", 1.55, -spec["idx"] * 0.45),
-            ([0, 2, 5, 12], "#f0abfc", 1.75, -spec["idx"] * 0.45 - 0.75),
-        ]
-        parts.append('<g filter="url(#glow)">')
-        for p_ids, pcol, pdur, pbeg in tree_paths:
-            t_vals = ";".join(f"{px_map[pid][0]:.1f},{py_map[pid][0]:.1f}" for pid in p_ids) + f";{ens_x[0]:.1f},{ens_y[0]:.1f}"
-            parts.append(
-                f'<g><animateTransform attributeName="transform" type="translate" values="{t_vals}" '
-                f'dur="{pdur:.2f}s" begin="{pbeg:.2f}s" repeatCount="indefinite"/>'
-                f'<circle cx="0" cy="0" r="5.2" fill="{pcol}"/></g>'
-            )
-        parts.append("</g>")
-
-        # Nodes
-        parts.append("<g>")
-        for n in nodes:
-            lid = n["local_id"]
-            kind = n["kind"]
-            if kind == "root":
-                fill, stroke, base_r = "url(#nodeRoot)", "#fdf4ff", 12.5
-            elif kind == "split":
-                fill, stroke, base_r = "url(#nodeSplit)", "#e9d5ff", 9.0
-            elif kind == "leaf_c":
-                fill, stroke, base_r = "url(#nodeLeafCyan)", "#bae6fd", 7.8
-            else:
-                fill, stroke, base_r = "url(#nodeLeafPink)", "#fbcfe8", 7.8
-
-            xv, yv = fmt_vals(px_map[lid]), fmt_vals(py_map[lid])
-            rv = fmt_vals([base_r * s for s in ps_map[lid]])
-            parts.append(
-                f'<circle cx="{px_map[lid][0]:.2f}" cy="{py_map[lid][0]:.2f}" r="{base_r:.2f}" '
-                f'fill="{fill}" stroke="{stroke}" stroke-width="1.2" filter="url(#glow)">'
-                f'<animate attributeName="cx" values="{xv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{yv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="r" values="{rv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></circle>'
-            )
-        parts.append("</g>")
-
-    # 6. Ensemble Prediction Core (Bottom Center: Σ ŷ = f₁ + ηf₂ + ηf₃)
-    ens_vals = ";".join(f"{x:.1f},{y:.1f}" for x, y in zip(ens_x, ens_y))
+    # 3 Sequential Decision Trees (Left -> Center -> Right)
     parts.append(
-        f'<g filter="url(#glow)">'
-        f'<animateTransform attributeName="transform" type="translate" values="{ens_vals}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-        f'<circle cx="0" cy="0" r="24" fill="none" stroke="#38bdf8" stroke-width="1.4">'
-        f'<animate attributeName="r" values="20;56" dur="1.8s" repeatCount="indefinite"/>'
-        f'<animate attributeName="opacity" values=".8;0" dur="1.8s" repeatCount="indefinite"/></circle>'
-        f'<circle cx="0" cy="0" r="26" fill="url(#ensCore)" stroke="#ffffff" stroke-width="1.6"/>'
-        f'<text x="0" y="6" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="800" fill="#ffffff">Σ ŷ</text>'
-        f'<rect x="-148" y="34" width="296" height="24" rx="7" fill="#0d0521" fill-opacity=".9" stroke="#c084fc" stroke-width="1.0"/>'
-        f'<text x="0" y="50" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f5f3ff">ŷ = f₁(x) + η·f₂(x) + η·f₃(x) · LOSS ↓</text>'
-        f'</g>'
+        build_tree_panel(
+            cx=240.0,
+            title="TREE 1 · f₁(x)",
+            subtitle="BASE LEARNER",
+            splits=["f₁ < 0.50", "f₂ < 1.80", "f₃ < 0.60"],
+            leaves=["+0.42", "+0.18", "-0.25", "-0.40"],
+            active_path=(0, 0),
+            t_start=0.05,
+            accent="#38bdf8",
+            leaf_weight_str="ACTIVE LEAF: w₁ = +0.42  →  r₁ = 0.30",
+        )
+    )
+    parts.append(
+        build_tree_panel(
+            cx=640.0,
+            title="TREE 2 · η·f₂(x)",
+            subtitle="FIT RESIDUAL r₁",
+            splits=["f₃ < 0.70", "f₁ < 0.20", "f₂ < 2.10"],
+            leaves=["-0.12", "+0.08", "+0.21", "-0.09"],
+            active_path=(1, 2),
+            t_start=0.30,
+            accent="#c084fc",
+            leaf_weight_str="ACTIVE LEAF: η·w₂ = +0.21  →  r₂ = 0.09",
+        )
+    )
+    parts.append(
+        build_tree_panel(
+            cx=1040.0,
+            title="TREE 3 · η·f₃(x)",
+            subtitle="FIT RESIDUAL r₂",
+            splits=["f₂ < 1.60", "f₃ < 0.90", "f₁ < 0.40"],
+            leaves=["+0.09", "+0.02", "-0.04", "+0.05"],
+            active_path=(0, 0),
+            t_start=0.55,
+            accent="#f0abfc",
+            leaf_weight_str="ACTIVE LEAF: η·w₃ = +0.09  →  r₃ ≈ 0.00",
+        )
     )
 
-    # 7. HUD & Magical Animated Border
-    parts.append("""<g class="mono" font-size="16" fill="#e9d5ff">
-  <text x="72" y="44">COSMIC 3D XGBOOST ENSEMBLE • GRADIENT BOOSTING</text>
-  <text x="1208" y="44" text-anchor="end" opacity=".92">3 BOOSTED TREES • 45 NODES • TANVI3001</text>
-</g>
-<g class="mono" font-size="15" fill="#e9d5ff">
-  <text x="72" y="924" opacity=".92">RESIDUAL BOOSTING (GOLD) → ENSEMBLE SUMMATION (Σ ŷ)</text>
-  <text x="1208" y="924" text-anchor="end" opacity=".92">CYAN = TRUE • MAGENTA = FALSE</text>
-</g>""")
-    parts.append(build_magical_border(WIDTH, HEIGHT, 24, corner_scale=1.18, compact=False, firefly_dur=12.0))
+    # Residual Arrows connecting Tree 1 -> Tree 2 -> Tree 3
+    for ax, r_lbl, t_arr in [(420, "r₁", 0.25), (820, "r₂", 0.50)]:
+        parts.append(f"""
+  <g>
+    <line x1="{ax}" y1="340" x2="{ax + 40}" y2="340" stroke="#facc15" stroke-width="2.4" stroke-dasharray="5 4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <polygon points="{ax + 42},340 {ax + 33},334 {ax + 33},346" fill="#facc15"/>
+    <rect x="{ax + 6}" y="308" width="28" height="20" rx="5" fill="#180a36" stroke="#facc15" stroke-width="1"/>
+    <text x="{ax + 20}" y="322" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fde047">{r_lbl}</text>
+  </g>""")
+
+    # Bottom Additive Ensemble & Live Residual Reduction Panel
+    parts.append(f"""
+  <g>
+    <!-- 3D Extruded Bottom Panel -->
+    <rect x="70" y="608" width="1152" height="192" rx="16" fill="#060212" stroke="#3b0764" stroke-width="1"/>
+    <rect x="62" y="600" width="1152" height="192" rx="16" fill="#0e0622" fill-opacity=".94" stroke="#8b5cf6" stroke-width="1.5"/>
+
+    <!-- Converging Connectors from 3 Trees to Ensemble Formula -->
+    <path d="M 240 563 L 240 600" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5">
+      <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.55s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 640 563 L 640 600" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 5">
+      <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.55s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 1040 563 L 1040 600" stroke="#f0abfc" stroke-width="2" stroke-dasharray="5 5">
+      <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="0.55s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Left: Additive Prediction Equation -->
+    <text x="96" y="640" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">ADDITIVE ENSEMBLE OUTPUT (LIVE SUMMATION)</text>
+    <text x="96" y="686" font-family="ui-monospace, Consolas, monospace" font-size="24" font-weight="800" fill="#ffffff">
+      ŷ = <tspan fill="#38bdf8">0.42</tspan> + <tspan fill="#c084fc">0.21</tspan> + <tspan fill="#f0abfc">0.09</tspan> = <tspan fill="#fde047">0.72</tspan>
+    </text>
+    <text x="96" y="720" font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#b9abc9">Objective:  L(φ) = Σ l(yᵢ, ŷᵢ) + Σ Ω(fₖ)   ·   Regularized 2nd-Order Gradient Boosting</text>
+
+    <!-- Right: Live Animated Residual Error Shrink Bar -->
+    <text x="770" y="640" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#f0abfc" letter-spacing="1.1">RESIDUAL ERROR REDUCTION (r₁ → r₂ → r₃)</text>
+    <rect x="770" y="658" width="404" height="22" rx="11" fill="#1b0c3b" stroke="#5b21b6" stroke-width="1"/>
+    <rect x="770" y="658" width="404" height="22" rx="11" fill="url(#lossGrad)">
+      <animate attributeName="width" keyTimes="0;0.24;0.50;0.76;0.94;1" values="380;190;76;18;18;380" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>
+    </rect>
+    <text x="770" y="704" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#b9abc9">Tree 1: 0.30 err   →   Tree 2: 0.09 err   →   Tree 3: ~0.00 err</text>
+    <text x="770" y="732" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#38bdf8">CONVERGENCE: 97.8% ACCURACY · DEPTH = 3</text>
+
+    <!-- Bottom Caption inside Panel -->
+    <line x1="96" y1="752" x2="1174" y2="752" stroke="#3b0764" stroke-width="1"/>
+    <text x="96" y="776" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#c4b5fd" opacity=".88">YES / NO SPLIT ROUTING • EXTRUDED 3D DECISION CARDS • LIVE RESIDUAL CORRECTION</text>
+  </g>""")
+
+    parts.append(build_magical_border(WIDTH, HEIGHT, 24, corner_scale=1.12, compact=False, firefly_dur=11.0))
     parts.append("</g>\n</svg>")
     return "\n".join(parts)
 

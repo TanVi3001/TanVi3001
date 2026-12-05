@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=2" width="100%" alt="Cosmic 3D XGBoost Ensemble — 3 Boosted Decision Trees" />
+  <img src="assets/decision-tree-3d.svg?v=3" width="100%" alt="XGBoost 3D Gradient Boosting Pipeline — 3 Sequential Trees" />
 </p>
 
 <p align="center">
