@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=7" width="100%" alt="3D XGBoost Sequential Gradient Boosting — 3D Spherical Nodes & Starfield" />
+  <img src="assets/decision-tree-3d.svg?v=8" width="100%" alt="Cosmic 3D XGBoost Observatory — 3 Volumetric Boosted Trees" />
 </p>
 
 <p align="center">
