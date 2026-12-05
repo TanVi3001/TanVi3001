@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=6" width="100%" alt="3D XGBoost Sequential Gradient Boosting — 3D Spherical Nodes" />
+  <img src="assets/decision-tree-3d.svg?v=7" width="100%" alt="3D XGBoost Sequential Gradient Boosting — 3D Spherical Nodes & Starfield" />
 </p>
 
 <p align="center">

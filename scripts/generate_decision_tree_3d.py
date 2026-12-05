@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import math
+import random
 from pathlib import Path
 
 from generate_purple_theme import build_magical_border
@@ -71,10 +72,9 @@ def build_3d_sphere_node(
     return (
         f'<g>'
         f'<animateTransform attributeName="transform" type="translate" values="{tx_vals}" dur="{ORBIT_DUR:.1f}s" repeatCount="indefinite"/>'
-        f'<circle cx="0" cy="0" r="{r * 1.45:.1f}" fill="{accent}" opacity=".10" filter="url(#nodeGlow)"/>'
-        f'<circle cx="0" cy="0" r="{r:.1f}" fill="url(#{grad_id})" stroke="{ring_col}" stroke-width="1.2" filter="url(#nodeGlow)"/>'
-        f'<ellipse cx="0" cy="0" rx="{r * 0.92:.1f}" ry="{r * 0.34:.1f}" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width=".8"/>'
-        f'<circle cx="{-r * 0.32:.1f}" cy="{-r * 0.32:.1f}" r="{r * 0.22:.1f}" fill="#ffffff" opacity=".75"/>'
+        f'<circle cx="0" cy="0" r="{r * 1.9:.1f}" fill="{ring_col}" opacity=".13" filter="url(#nodeGlow)"/>'
+        f'<circle cx="0" cy="0" r="{r:.1f}" fill="url(#{grad_id})" stroke="{ring_col}" stroke-width="1.1" filter="url(#nodeGlow)"/>'
+        f'<circle cx="{-r * 0.25:.1f}" cy="{-r * 0.25:.1f}" r="{r * 0.24:.1f}" fill="#ffffff" opacity=".82"/>'
         f'{active_ring}'
         f'<text x="0" y="{lbl_y:.1f}" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" '
         f'font-size="{11 if not is_leaf else 10.5}" font-weight="700" fill="{lbl_col}">{html.escape(label)}</text>'
@@ -125,6 +125,33 @@ def build_svg() -> str:
 
     parts.append('<g clip-path="url(#xgbClip)">')
     parts.append(f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#xgbBg)"/>')
+
+    # Subtle twinkling starfield + 4-point cosmic stars (matching neural-hero-3d.svg)
+    rng = random.Random(3009)
+    star_cols = ["#ffffff", "#e0f2fe", "#bae6fd", "#e9d5ff", "#f5d0fe", "#fef08a"]
+    parts.append("<g>")
+    for _ in range(130):
+        sx = rng.uniform(32, WIDTH - 32)
+        sy = rng.uniform(32, HEIGHT - 32)
+        sr = rng.choice([0.6, 0.8, 1.0, 1.2, 1.5])
+        col = rng.choice(star_cols)
+        dur = rng.uniform(2.4, 5.2)
+        beg = -rng.uniform(0, 4.5)
+        parts.append(
+            f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.1f}" fill="{col}">'
+            f'<animate attributeName="opacity" values=".18;.92;.18" dur="{dur:.1f}s" begin="{beg:.1f}s" repeatCount="indefinite"/></circle>'
+        )
+    for bx, by, br, bcol in [(130, 130, 12, "#e0f2fe"), (1150, 140, 13, "#fae8ff"), (115, 595, 11, "#f5d0fe"), (1165, 585, 12, "#bae6fd")]:
+        inn = br * 0.16
+        d = (
+            f"M{bx} {by-br} L{bx+inn:.1f} {by-inn:.1f} L{bx+br} {by} L{bx+inn:.1f} {by+inn:.1f} "
+            f"L{bx} {by+br} L{bx-inn:.1f} {by+inn:.1f} L{bx-br} {by} L{bx-inn:.1f} {by-inn:.1f} Z"
+        )
+        parts.append(
+            f'<path d="{d}" fill="{bcol}" filter="url(#nodeGlow)">'
+            f'<animate attributeName="opacity" values=".35;1;.35" dur="3.4s" repeatCount="indefinite"/></path>'
+        )
+    parts.append("</g>")
 
     # Smooth 3D orbital camera keyframes
     frame_angles = [
