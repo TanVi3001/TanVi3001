@@ -12,7 +12,7 @@ WIDTH = 1280
 HEIGHT = 960
 CX = WIDTH / 2.0
 CY = 465.0
-FOCAL = 840.0
+FOCAL = 940.0
 FRAMES = 8
 DURATION = 6.4
 
@@ -39,9 +39,9 @@ def build_tree_nodes(
     tree_idx: int,
     yaw_phase: float,
 ) -> list[dict]:
-    """Build a dense 5-level (31-node: 1->2->4->8->16) true 3D conical tree."""
-    y_levels = [-245.0, -140.0, -30.0, 82.0, 195.0]
-    radii = [0.0, 62.0, 112.0, 158.0, 196.0]
+    """Build a compact 5-level (31-node: 1->2->4->8->16) true 3D conical tree that fits cleanly inside the frame."""
+    y_levels = [-182.0, -102.0, -18.0, 66.0, 148.0]
+    radii = [0.0, 44.0, 82.0, 115.0, 142.0]
     nodes: list[dict] = []
     nid = 0
     for lvl in range(5):
@@ -51,20 +51,19 @@ def build_tree_nodes(
             if cnt == 1:
                 dx, dz = 0.0, 0.0
             else:
-                # Full 3D circular cone in XZ plane with strong depth radius
                 ang = yaw_phase + (2.0 * math.pi * k) / cnt + lvl * 0.42
                 dx = rad * math.cos(ang)
                 dz = rad * math.sin(ang)
             if lvl == 0:
-                grad, col, r = "nodeRoot", "#e9d5ff", 9.6
+                grad, col, r = "nodeRoot", "#e9d5ff", 8.8
             elif lvl < 4:
                 grad = "nodeViolet" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
                 col = "#c4b5fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = max(5.2, 7.6 - lvl * 0.7)
+                r = max(4.6, 6.8 - lvl * 0.65)
             else:
                 grad = "nodeCyan" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
                 col = "#bae6fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = 5.0
+                r = 4.4
             nodes.append({
                 "id": nid,
                 "lvl": lvl,
@@ -259,19 +258,19 @@ def build_svg() -> str:
 
     # 5. Volumetric 3D Orbiting XGBoost Ensemble (3 Staggered 5-Level Conical Trees = 93 Nodes)
     frame_angles = [
-        (0.42 * math.sin(2 * math.pi * f / FRAMES), 0.24 + 0.08 * math.cos(2 * math.pi * f / FRAMES))
+        (0.32 * math.sin(2 * math.pi * f / FRAMES), 0.21 + 0.06 * math.cos(2 * math.pi * f / FRAMES))
         for f in range(FRAMES)
     ]
     frame_angles.append(frame_angles[0])
 
-    # Strongly staggered in X, Y, and Z for dramatic 3D foreground/midground/background parallax
+    # Compactly staggered in X, Y, and Z so all 93 nodes stay safely inside the border
     tree_specs = [
-        {"idx": 0, "ox": -340.0, "oy": 48.0, "oz": -230.0, "phase": 0.2, "title": "f₁(x)"},
-        {"idx": 1, "ox": 15.0, "oy": -72.0, "oz": 35.0, "phase": 1.1, "title": "η·f₂(x)"},
-        {"idx": 2, "ox": 385.0, "oy": -10.0, "oz": 255.0, "phase": 2.0, "title": "η·f₃(x)"},
+        {"idx": 0, "ox": -248.0, "oy": 24.0, "oz": -135.0, "phase": 0.2, "title": "f₁(x)"},
+        {"idx": 1, "ox": 8.0, "oy": -52.0, "oz": 25.0, "phase": 1.1, "title": "η·f₂(x)"},
+        {"idx": 2, "ox": 265.0, "oy": -6.0, "oz": 175.0, "phase": 2.0, "title": "η·f₃(x)"},
     ]
 
-    ens_pos = (0.0, 315.0, -30.0)
+    ens_pos = (0.0, 260.0, -15.0)
     ens_x = [project(*ens_pos, yw, pt)[0] for yw, pt in frame_angles]
     ens_y = [project(*ens_pos, yw, pt)[1] for yw, pt in frame_angles]
     ens_s = [project(*ens_pos, yw, pt)[2] for yw, pt in frame_angles]
@@ -292,26 +291,45 @@ def build_svg() -> str:
             ps_m[n["id"]] = ss
         projected_trees.append((spec, nodes, px_m, py_m, ps_m))
 
-    # Draw delicate synaptic branches + residual boosting streams + convergence beams
+    # Draw delicate synaptic branches + dense cross-tree & lateral inter-node propagation!
     parts.append("<g>")
-    # Residual boosting arcs (Tree 1 -> Tree 2 -> Tree 3)
+    # Dense cross-tree residual & inter-node propagation mesh (Tree 1 -> Tree 2 -> Tree 3)
+    cross_pairs = [
+        (0, 0, "flow-r"), (2, 0, "flow-r"), (2, 1, "flow-t"),
+        (6, 1, "flow-r"), (5, 3, "flow-f"), (6, 4, "flow-r"),
+        (13, 3, "flow-t"), (14, 7, "flow-r"), (12, 8, "flow-f"),
+        (28, 15, "flow-r"), (30, 17, "flow-t"), (26, 19, "flow-f"),
+    ]
     for ti in range(2):
         _, _, px1, py1, _ = projected_trees[ti]
         _, _, px2, py2, _ = projected_trees[ti + 1]
-        for u, v in [(2, 0), (6, 1), (14, 3)]:
+        for u, v, fcls in cross_pairs:
             parts.append(
-                f'<line x1="{px1[u][0]:.1f}" y1="{py1[u][0]:.1f}" x2="{px2[v][0]:.1f}" y2="{py2[v][0]:.1f}" class="flow-r">'
+                f'<line x1="{px1[u][0]:.1f}" y1="{py1[u][0]:.1f}" x2="{px2[v][0]:.1f}" y2="{py2[v][0]:.1f}" class="{fcls}" opacity=".75">'
                 f'<animate attributeName="x1" values="{fmt_vals(px1[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="y1" values="{fmt_vals(py1[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="x2" values="{fmt_vals(px2[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="y2" values="{fmt_vals(py2[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
             )
 
-    # Tree 3D conical depth-rings + internal branches (30 branches/tree) + leaf-to-ensemble hairlines
+    # Tree 3D conical depth-rings + lateral sibling propagation + internal branches + leaf-to-ensemble hairlines
     edges = [(i, 2 * i + 1, True) for i in range(15)] + [(i, 2 * i + 2, False) for i in range(15)]
-    y_lvls = [-245.0, -140.0, -30.0, 82.0, 195.0]
-    r_lvls = [0.0, 62.0, 112.0, 158.0, 196.0]
+    y_lvls = [-182.0, -102.0, -18.0, 66.0, 148.0]
+    r_lvls = [0.0, 44.0, 82.0, 115.0, 142.0]
     for spec, nodes, px_m, py_m, ps_m in projected_trees:
+        # Lateral propagation links between sibling nodes on levels 2, 3, 4
+        for start_id, count in ((3, 4), (7, 8), (15, 16)):
+            for k in range(count):
+                u = start_id + k
+                v = start_id + ((k + 1) % count)
+                lcls = "flow-t" if k % 2 == 0 else "flow-f"
+                parts.append(
+                    f'<line x1="{px_m[u][0]:.1f}" y1="{py_m[u][0]:.1f}" x2="{px_m[v][0]:.1f}" y2="{py_m[v][0]:.1f}" class="{lcls}" opacity=".42">'
+                    f'<animate attributeName="x1" values="{fmt_vals(px_m[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="y1" values="{fmt_vals(py_m[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="x2" values="{fmt_vals(px_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="y2" values="{fmt_vals(py_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
+                )
         # Projected 3D circular level hoops around each tree cone (makes 3D volume unmistakable!)
         for lvl_i in (2, 3, 4):
             rad = r_lvls[lvl_i]
@@ -380,7 +398,7 @@ def build_svg() -> str:
                 f'<animate attributeName="cx" values="{xv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="cy" values="{yv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="r" values="{rv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values=".78;1;.78" dur="1.4s" begin="{-nid * 0.13:.2f}s" repeatCount="indefinite"/></circle>'
+                f'<animate attributeName="opacity" values=".55;1;.55" dur="1.6s" begin="{-(spec["idx"] * 0.45 + n["lvl"] * 0.22):.2f}s" repeatCount="indefinite"/></circle>'
             )
 
     # Radiant Ensemble Summation Star Core (Σ ŷ) at bottom center

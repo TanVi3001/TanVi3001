@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=10" width="100%" alt="Cosmic 3D XGBoost Observatory — 3 Volumetric 5-Level Trees (93 Nodes)" />
+  <img src="assets/decision-tree-3d.svg?v=11" width="100%" alt="Cosmic 3D XGBoost Observatory — 93 Nodes with Inter-Node Propagation" />
 </p>
 
 <p align="center">
