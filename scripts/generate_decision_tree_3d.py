@@ -33,7 +33,7 @@ def fmt_vals(vals: list[float]) -> str:
     return ";".join(f"{v:.1f}" for v in vals)
 
 
-def build_3d_faceted_node(
+def build_3d_sphere_node(
     xs: list[float],
     ys: list[float],
     ss: list[float],
@@ -44,28 +44,11 @@ def build_3d_faceted_node(
     active_times: tuple[float, float] | None,
     accent: str,
 ) -> str:
-    """Render a crisp 3D faceted octahedron/crystal node (not a flat box or blurry ball) orbiting in 3D."""
+    """Render a crisp 3D shaded spherical node orbiting in true 3D perspective."""
     tx_vals = ";".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     r = base_r * ss[0]
-
-    # 3D faceted diamond/octahedron geometry (top-left, top-right, bottom-left, bottom-right facets)
-    if not is_leaf:
-        f_tl = f"0,{-r:.1f} {-r*0.92:.1f},0 0,{r*0.18:.1f}"
-        f_tr = f"0,{-r:.1f} {r*0.92:.1f},0 0,{r*0.18:.1f}"
-        f_bl = f"{-r*0.92:.1f},0 0,{r:.1f} 0,{r*0.18:.1f}"
-        f_br = f"{r*0.92:.1f},0 0,{r:.1f} 0,{r*0.18:.1f}"
-        c_tl, c_tr, c_bl, c_br = "#a855f7", "#c084fc", "#4c1d95", "#6d28d9"
-        outline = f"0,{-r:.1f} {r*0.92:.1f},0 0,{r:.1f} {-r*0.92:.1f},0"
-    else:
-        # 3D isometric cube/prism for Leaf Weights
-        w = r * 0.92
-        h = r * 0.55
-        f_tl = f"0,{-r:.1f} {w:.1f},{-h*0.4:.1f} 0,{h*0.3:.1f} {-w:.1f},{-h*0.4:.1f}"
-        f_tr = f"{-w:.1f},{-h*0.4:.1f} 0,{h*0.3:.1f} 0,{r:.1f} {-w:.1f},{h*0.6:.1f}"
-        f_bl = f"{w:.1f},{-h*0.4:.1f} 0,{h*0.3:.1f} 0,{r:.1f} {w:.1f},{h*0.6:.1f}"
-        f_br = ""
-        c_tl, c_tr, c_bl, c_br = "#c4b5fd", "#6d28d9", "#4c1d95", ""
-        outline = f"0,{-r:.1f} {w:.1f},{-h*0.4:.1f} {w:.1f},{h*0.6:.1f} 0,{r:.1f} {-w:.1f},{h*0.6:.1f} {-w:.1f},{-h*0.4:.1f}"
+    grad_id = "sphereLeaf" if is_leaf else "sphereSplit"
+    ring_col = "#e9d5ff" if not is_leaf else accent
 
     active_ring = ""
     if active_times is not None:
@@ -74,23 +57,24 @@ def build_3d_faceted_node(
         t_peak = min(0.95, t0 + 0.04)
         t_off = min(0.98, t1)
         active_ring = (
-            f'<polygon points="{outline}" fill="{accent}" fill-opacity="0" stroke="{accent}" stroke-width="2.6" opacity="0" filter="url(#nodeGlow)">'
-            f'<animate attributeName="opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" values="0;0;1;0.92;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="fill-opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" values="0;0;.42;.25;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
-            f'</polygon>'
+            f'<circle cx="0" cy="0" r="{r + 4.5:.1f}" fill="none" stroke="{accent}" stroke-width="2.4" opacity="0" filter="url(#nodeGlow)">'
+            f'<animate attributeName="opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" values="0;0;1;0.9;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
+            f'</circle>'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="{accent}" opacity="0">'
+            f'<animate attributeName="opacity" keyTimes="0;{t_on:.3f};{t_peak:.3f};{t_off:.3f};1" values="0;0;.42;.22;0" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>'
+            f'</circle>'
         )
 
-    lbl_y = -r - 11 if not is_leaf else r + 17
+    lbl_y = -r - 12 if not is_leaf else r + 18
     lbl_col = "#f5f3ff" if not is_leaf else accent
-    br_poly = f'<polygon points="{f_br}" fill="{c_br}" stroke="#e9d5ff" stroke-opacity=".35" stroke-width=".6"/>' if f_br else ""
 
     return (
         f'<g>'
         f'<animateTransform attributeName="transform" type="translate" values="{tx_vals}" dur="{ORBIT_DUR:.1f}s" repeatCount="indefinite"/>'
-        f'<polygon points="{f_tl}" fill="{c_tl}" stroke="#f5d0fe" stroke-opacity=".55" stroke-width=".7"/>'
-        f'<polygon points="{f_tr}" fill="{c_tr}" stroke="#f5d0fe" stroke-opacity=".45" stroke-width=".7"/>'
-        f'<polygon points="{f_bl}" fill="{c_bl}" stroke="#d8b4fe" stroke-opacity=".35" stroke-width=".7"/>'
-        f'{br_poly}'
+        f'<circle cx="0" cy="0" r="{r * 1.45:.1f}" fill="{accent}" opacity=".10" filter="url(#nodeGlow)"/>'
+        f'<circle cx="0" cy="0" r="{r:.1f}" fill="url(#{grad_id})" stroke="{ring_col}" stroke-width="1.2" filter="url(#nodeGlow)"/>'
+        f'<ellipse cx="0" cy="0" rx="{r * 0.92:.1f}" ry="{r * 0.34:.1f}" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width=".8"/>'
+        f'<circle cx="{-r * 0.32:.1f}" cy="{-r * 0.32:.1f}" r="{r * 0.22:.1f}" fill="#ffffff" opacity=".75"/>'
         f'{active_ring}'
         f'<text x="0" y="{lbl_y:.1f}" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" '
         f'font-size="{11 if not is_leaf else 10.5}" font-weight="700" fill="{lbl_col}">{html.escape(label)}</text>'
@@ -114,6 +98,18 @@ def build_svg() -> str:
     <stop offset="0" stop-color="#170b36"/>
     <stop offset=".50" stop-color="#09051a"/>
     <stop offset="1" stop-color="#04020c"/>
+  </radialGradient>
+  <radialGradient id="sphereSplit" cx="34%" cy="32%" r="68%">
+    <stop offset="0" stop-color="#f5f3ff"/>
+    <stop offset=".32" stop-color="#c084fc"/>
+    <stop offset=".72" stop-color="#7c3aed"/>
+    <stop offset="1" stop-color="#2e1065"/>
+  </radialGradient>
+  <radialGradient id="sphereLeaf" cx="34%" cy="32%" r="68%">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".32" stop-color="#f5d0fe"/>
+    <stop offset=".72" stop-color="#a855f7"/>
+    <stop offset="1" stop-color="#3b0764"/>
   </radialGradient>
   <linearGradient id="lossGrad" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#e879f9"/>
@@ -320,7 +316,7 @@ def build_svg() -> str:
                 act = None
                 br = 14.0 if not is_leaf else 12.5
             parts.append(
-                build_3d_faceted_node(
+                build_3d_sphere_node(
                     t_px[nid], t_py[nid], t_ps[nid], br, lbl,
                     is_leaf=is_leaf, active_times=act, accent=accent,
                 )
@@ -350,7 +346,7 @@ def build_svg() -> str:
     # Top HUD
     parts.append("""<g font-family="ui-monospace, Consolas, monospace" letter-spacing="1.2">
   <text x="68" y="44" font-size="16" font-weight="700" fill="#f5f3ff">3D XGBOOST · SEQUENTIAL GRADIENT BOOSTING</text>
-  <text x="1212" y="44" text-anchor="end" font-size="14" fill="#c4b5fd" opacity=".92">3D FACETED NODES • LIVE ROUTING • TANVI3001</text>
+  <text x="1212" y="44" text-anchor="end" font-size="14" fill="#c4b5fd" opacity=".92">3D SPHERICAL NODES • LIVE ROUTING • TANVI3001</text>
 </g>""")
 
     parts.append(build_magical_border(WIDTH, HEIGHT, 24, corner_scale=1.12, compact=False, firefly_dur=11.0))
