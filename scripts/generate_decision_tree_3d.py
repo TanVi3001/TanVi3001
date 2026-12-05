@@ -148,7 +148,7 @@ def build_svg() -> str:
         parts.append(f'<line x1="{pts[0][0]:.1f}" y1="{pts[0][1]:.1f}" x2="{pts[1][0]:.1f}" y2="{pts[1][1]:.1f}"/>')
     parts.append("</g>")
 
-    # 2. Define 3 Boosted 3D Trees (each has 7 nodes: 1 Root -> 2 Split -> 4 Leaf, arranged in 3D!)
+    # 2. Define 3 Boosted 3D Trees (general mathematical XGBoost notation)
     trees = [
         {
             "ox": -370.0,
@@ -158,8 +158,8 @@ def build_svg() -> str:
             "t_start": 0.04,
             "active_mid": 0,
             "active_leaf": 0,
-            "splits": ["f₁ < 0.50", "f₂ < 1.80", "f₃ < 0.60"],
-            "leaves": ["+0.42", "+0.18", "-0.25", "-0.40"],
+            "splits": ["xⱼ ≤ θ₁", "xₖ ≤ θ₂", "xₘ ≤ θ₃"],
+            "leaves": ["w₁,₁", "w₁,₂", "w₁,₃", "w₁,₄"],
         },
         {
             "ox": 0.0,
@@ -169,8 +169,8 @@ def build_svg() -> str:
             "t_start": 0.29,
             "active_mid": 1,
             "active_leaf": 2,
-            "splits": ["f₃ < 0.70", "f₁ < 0.20", "f₂ < 2.10"],
-            "leaves": ["-0.12", "+0.08", "+0.21", "-0.09"],
+            "splits": ["xₚ ≤ θ₄", "xⱼ ≤ θ₅", "xₖ ≤ θ₆"],
+            "leaves": ["w₂,₁", "w₂,₂", "w₂,₃", "w₂,₄"],
         },
         {
             "ox": 370.0,
@@ -180,8 +180,8 @@ def build_svg() -> str:
             "t_start": 0.54,
             "active_mid": 0,
             "active_leaf": 0,
-            "splits": ["f₂ < 1.60", "f₃ < 0.90", "f₁ < 0.40"],
-            "leaves": ["+0.09", "+0.02", "-0.04", "+0.05"],
+            "splits": ["xₘ ≤ θ₇", "xₚ ≤ θ₈", "xⱼ ≤ θ₉"],
+            "leaves": ["w₃,₁", "w₃,₂", "w₃,₃", "w₃,₄"],
         },
     ]
 
@@ -326,25 +326,25 @@ def build_svg() -> str:
                 )
             )
 
-    # 6. Bottom Additive Ensemble & Live Residual Reduction Panel
+    # 6. Bottom Additive Ensemble & General Mathematical Objective Panel
     parts.append(f"""
   <g>
     <rect x="68" y="672" width="1152" height="176" rx="16" fill="#060212" stroke="#3b0764" stroke-width="1"/>
     <rect x="60" y="664" width="1152" height="176" rx="16" fill="#0e0622" fill-opacity=".92" stroke="#8b5cf6" stroke-width="1.5"/>
 
-    <text x="94" y="704" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">ADDITIVE 3D ENSEMBLE OUTPUT (LIVE SUMMATION)</text>
-    <text x="94" y="748" font-family="ui-monospace, Consolas, monospace" font-size="24" font-weight="800" fill="#ffffff">
-      ŷ = <tspan fill="#38bdf8">0.42</tspan> + <tspan fill="#c084fc">0.21</tspan> + <tspan fill="#f0abfc">0.09</tspan> = <tspan fill="#fde047">0.72</tspan>
+    <text x="94" y="704" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">GENERAL ADDITIVE ENSEMBLE MODEL (XGBOOST)</text>
+    <text x="94" y="748" font-family="ui-monospace, Consolas, monospace" font-size="22" font-weight="800" fill="#ffffff">
+      ŷᵢ = <tspan fill="#38bdf8">f₁(xᵢ)</tspan> + <tspan fill="#c084fc">η·f₂(xᵢ)</tspan> + … + <tspan fill="#f0abfc">η·fₖ(xᵢ)</tspan>
     </text>
-    <text x="94" y="782" font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#b9abc9">3D Octahedron Split Nodes · 3D Cube Leaf Weights · Sequential Residual Boosting</text>
+    <text x="94" y="784" font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#b9abc9">L(φ) = Σ l(yᵢ, ŷᵢ) + Σ Ω(fₖ)   ·   Ω(f) = γT + ½λ‖w‖²</text>
 
-    <text x="768" y="704" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#f0abfc" letter-spacing="1.1">RESIDUAL ERROR REDUCTION (r₁ → r₂ → r₃)</text>
-    <rect x="768" y="722" width="404" height="22" rx="11" fill="#1b0c3b" stroke="#5b21b6" stroke-width="1"/>
-    <rect x="768" y="722" width="404" height="22" rx="11" fill="url(#lossGrad)">
-      <animate attributeName="width" keyTimes="0;0.24;0.50;0.76;0.94;1" values="380;190;76;18;18;380" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>
+    <text x="752" y="704" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#f0abfc" letter-spacing="1.1">RESIDUAL GRADIENT REDUCTION (gᵢ = ∂l / ∂ŷᵢ)</text>
+    <rect x="752" y="722" width="420" height="22" rx="11" fill="#1b0c3b" stroke="#5b21b6" stroke-width="1"/>
+    <rect x="752" y="722" width="420" height="22" rx="11" fill="url(#lossGrad)">
+      <animate attributeName="width" keyTimes="0;0.24;0.50;0.76;0.94;1" values="396;200;84;22;22;396" dur="{LOOP_DUR:.1f}s" repeatCount="indefinite"/>
     </rect>
-    <text x="768" y="768" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#b9abc9">Tree 1: 0.30 err   →   Tree 2: 0.09 err   →   Tree 3: ~0.00 err</text>
-    <text x="768" y="796" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#38bdf8">CONVERGENCE: 97.8% ACCURACY · 3D PERSPECTIVE ORBIT</text>
+    <text x="752" y="768" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#b9abc9">r₁ = y − ŷ⁽¹⁾   →   r₂ = y − ŷ⁽²⁾   →   rₖ → 0</text>
+    <text x="752" y="796" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#38bdf8">CONVERGENCE: L⁽ᵗ⁾ ≤ L⁽ᵗ⁻¹⁾ · 2ND-ORDER TAYLOR</text>
   </g>""")
 
     # Top HUD

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=4" width="100%" alt="3D XGBoost Sequential Gradient Boosting — Faceted 3D Nodes" />
+  <img src="assets/decision-tree-3d.svg?v=5" width="100%" alt="3D XGBoost Sequential Gradient Boosting — Faceted 3D Nodes" />
 </p>
 
 <p align="center">
