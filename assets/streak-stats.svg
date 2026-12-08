@@ -16,7 +16,7 @@
   <line x1="40" y1="62" x2="540" y2="62" stroke="#7c3aed" stroke-width="1.2" opacity=".55"/>
 
   <!-- Column 1: Total Contributions -->
-  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">2,135</text>
+  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">2,161</text>
   <text x="115" y="172" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#d8b4fe">Total Contributions</text>
   <text x="115" y="198" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">2025-12-07 → Present</text>
 
@@ -28,9 +28,9 @@
     <animateTransform attributeName="transform" type="rotate" from="0 290 128" to="360 290 128" dur="12s" repeatCount="indefinite"/>
   </circle>
   <path d="M290 82 C294 87, 295 92, 290 96 C285 92, 286 87, 290 82 Z" fill="#f0abfc" filter="url(#skGlow)"/>
-  <text x="290" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="28" font-weight="800" fill="#ffffff">4</text>
+  <text x="290" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="28" font-weight="800" fill="#ffffff">5</text>
   <text x="290" y="186" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#f0abfc">Current Streak</text>
-  <text x="290" y="210" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">2026-12-07</text>
+  <text x="290" y="210" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">2026-12-08</text>
 
   <line x1="375" y1="88" x2="375" y2="218" stroke="#7c3aed" stroke-width="1.2" opacity=".45"/>
 
