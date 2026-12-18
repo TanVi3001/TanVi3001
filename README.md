@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/stellar-phoenix.webp?v=3" width="100%" alt="Diffusion Model — Stardust forms a phoenix, then a hooded cobra flicking its tongue, then a fire-breathing jade dragon that dissolves back into dust" />
+  <img src="assets/stellar-phoenix.webp?v=4" width="100%" alt="Diffusion Model — Stardust forms a phoenix, a cobra turned to the right, then a long-tailed jade dragon breathing fire at a crackling red orb." />
 </p>
 
 <p align="center">
