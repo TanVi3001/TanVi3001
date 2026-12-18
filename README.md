@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=11" width="100%" alt="Cosmic 3D XGBoost Observatory — 93 Nodes with Inter-Node Propagation" />
+  <img src="assets/decision-tree-3d.svg?v=12" width="100%" alt="XGBoost — Three decision trees trace a sample from root to leaf and combine their predictions" />
 </p>
 
 <p align="center">

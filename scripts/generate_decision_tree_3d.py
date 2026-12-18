@@ -1,4 +1,4 @@
-"""Generate a volumetric 3D Cosmic XGBoost Observatory SVG matching neural-hero-3d.svg aesthetics."""
+"""Render the profile's animated XGBoost illustration as a standalone SVG."""
 
 from __future__ import annotations
 
@@ -8,431 +8,333 @@ from pathlib import Path
 
 from generate_purple_theme import build_magical_border
 
-WIDTH = 1280
-HEIGHT = 960
-CX = WIDTH / 2.0
-CY = 465.0
-FOCAL = 940.0
-FRAMES = 8
-DURATION = 6.4
+WIDTH, HEIGHT = 1280, 860
+PERIOD = 7.2
+FRAMES = 24
+SUN = (640, 710)
+# Root position, tint, and successive left/right decisions for one sample.
+TREES = [
+    (231, 248, "ice", (1, 0, 1, 0)),
+    (640, 196, "iris", (0, 1, 0, 1)),
+    (1049, 248, "rose", (0, 1, 1, 0)),
+]
+# Highlight, light, midtone and shadow of each sphere.
+PALETTE = {
+    "ice": ("#bcffff", "#55edff", "#168aff", "#0a2068"),
+    "iris": ("#f4e2ff", "#c499ff", "#8840ff", "#300973"),
+    "rose": ("#ffe0fb", "#ff8de9", "#e030b2", "#600852"),
+    "sun": ("#fffde1", "#ffdb81", "#ff883d", "#ac3060"),
+}
 
 
-def project(x: float, y: float, z: float, yaw: float, pitch: float) -> tuple[float, float, float]:
-    cy, sy = math.cos(yaw), math.sin(yaw)
-    cp, sp = math.cos(pitch), math.sin(pitch)
-    x1 = x * cy + z * sy
-    z1 = -x * sy + z * cy
-    y2 = y * cp - z1 * sp
-    z2 = y * sp + z1 * cp
-    scale = FOCAL / (FOCAL + z2)
-    return CX + x1 * scale, CY + y2 * scale, scale
+def animate(attr, values, times=None, duration=PERIOD, phase=0):
+    """Keep the base value on the element as a fallback for static renderers."""
+    timing = ""
+    if times:
+        timing = ' keyTimes="' + ";".join(f"{t / duration:.5f}" for t in times) + '"'
+    if attr in ("translate", "scale"):
+        tag = f'animateTransform attributeName="transform" type="{attr}"'
+    else:
+        tag = f'animate attributeName="{attr}"'
+    return (f'<{tag} values="{";".join(map(str, values))}"{timing} '
+            f'dur="{duration}s" begin="{-phase}s" repeatCount="indefinite"/>')
 
 
-def fmt_vals(vals: list[float]) -> str:
-    return ";".join(f"{v:.2f}" for v in vals)
+def definitions():
+    yield """<defs>
+    <radialGradient id="sky" r="72%">
+      <stop stop-color="#19103f"/><stop offset=".65" stop-color="#080721"/>
+      <stop offset="1" stop-color="#030313"/>
+    </radialGradient>
+    <linearGradient id="title" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".46" stop-color="#faf4ff"/>
+      <stop offset="1" stop-color="#af96ff"/>
+    </linearGradient>
+    <linearGradient id="horizon" x2="0" y2="1">
+      <stop stop-color="#8544dc"/><stop offset=".02" stop-color="#472699"/>
+      <stop offset=".12" stop-color="#1a1051"/><stop offset=".38" stop-color="#0b0826"/>
+      <stop offset="1" stop-color="#050418"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#9580ff" stop-opacity="0"/><stop offset="1" stop-color="#fcf6ff"/>
+    </linearGradient>
+    <path id="star" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12"/>
+    <clipPath id="clip"><rect width="1280" height="860" rx="24"/></clipPath>
+    <style>
+      text {font-family:Arial,"Liberation Sans",sans-serif; text-anchor:middle}
+      .small {font:600 16px ui-monospace,Consolas,"Liberation Mono",monospace;letter-spacing:2px}
+      .math {font:italic 30px Georgia,"Liberation Serif",serif}
+    </style>"""
+    for name, (pale, light, mid, dark) in PALETTE.items():
+        yield f"""<radialGradient id="{name}Ball" cx=".32" cy=".23" r=".8">
+          <stop stop-color="white"/><stop offset=".18" stop-color="{pale}"/>
+          <stop offset=".42" stop-color="{light}"/><stop offset=".77" stop-color="{mid}"/>
+          <stop offset="1" stop-color="{dark}"/>
+        </radialGradient>
+        <radialGradient id="{name}Glow">
+          <stop stop-color="{light}"/><stop offset=".24" stop-color="{mid}" stop-opacity=".65"/>
+          <stop offset=".6" stop-color="{mid}" stop-opacity=".18"/>
+          <stop offset="1" stop-color="{mid}" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="{name}Beam" x2="0" y2="1">
+          <stop stop-color="{light}" stop-opacity="0"/>
+          <stop offset="1" stop-color="{light}" stop-opacity=".32"/>
+        </linearGradient>
+        <g id="{name}Node">
+          <circle r="42" fill="url(#{name}Glow)" opacity=".8"/>
+          <circle r="10" fill="url(#{name}Ball)" stroke="{pale}" stroke-width="1.1"/>
+          <path d="M-8 1 A8 8 0 0 0 7 4" fill="none" stroke="{light}" opacity=".8"/>
+        </g>"""
+    yield "</defs>"
 
 
-def build_tree_nodes(
-    offset_x: float,
-    offset_y: float,
-    offset_z: float,
-    tree_idx: int,
-    yaw_phase: float,
-) -> list[dict]:
-    """Build a compact 5-level (31-node: 1->2->4->8->16) true 3D conical tree that fits cleanly inside the frame."""
-    y_levels = [-182.0, -102.0, -18.0, 66.0, 148.0]
-    radii = [0.0, 44.0, 82.0, 115.0, 142.0]
-    nodes: list[dict] = []
-    nid = 0
-    for lvl in range(5):
-        cnt = 1 << lvl
-        rad = radii[lvl]
-        for k in range(cnt):
-            if cnt == 1:
-                dx, dz = 0.0, 0.0
-            else:
-                ang = yaw_phase + (2.0 * math.pi * k) / cnt + lvl * 0.42
-                dx = rad * math.cos(ang)
-                dz = rad * math.sin(ang)
-            if lvl == 0:
-                grad, col, r = "nodeRoot", "#e9d5ff", 8.8
-            elif lvl < 4:
-                grad = "nodeViolet" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
-                col = "#c4b5fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = max(4.6, 6.8 - lvl * 0.65)
-            else:
-                grad = "nodeCyan" if (k + tree_idx) % 2 == 0 else "nodeMagenta"
-                col = "#bae6fd" if (k + tree_idx) % 2 == 0 else "#f0abfc"
-                r = 4.4
-            nodes.append({
-                "id": nid,
-                "lvl": lvl,
-                "pos": (offset_x + dx, offset_y + y_levels[lvl], offset_z + dz),
-                "grad": grad,
-                "col": col,
-                "r": r,
-            })
-            nid += 1
-    return nodes
+def flare(x, y, tint, w, h, opacity=1):
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{h}" '
+            f'fill="url(#{tint}Glow)" opacity="{opacity}"/>')
+
+
+def sky():
+    rng = random.Random(3001)
+    yield '<rect width="1280" height="860" fill="url(#sky)"/>'
+    # A band of nebulae and a denser star field across the ecliptic.
+    for i in range(45):
+        x = rng.randint(0, WIDTH)
+        y = round(502 - .28 * x + rng.gauss(0, 49))
+        tint = rng.choice(["iris", "iris", "rose" if x > 650 else "ice"])
+        yield (f'<g transform="translate({x} {y}) rotate(-18)">'
+               + flare(0, 0, tint, rng.randint(145, 420), rng.randint(44, 157), .12) + '</g>')
+    colors = ("#d7caff", "#ffffff", "#9adfff", "#ffddf7")
+    for i in range(8):
+        yield f'<g fill="{colors[i % len(colors)]}">'
+        yield animate("opacity", [.18, .85, .18], duration=3.6, phase=i * .45)
+        for _ in range(74):
+            x = rng.randint(12, 1268)
+            y = rng.randint(14, 785) if i < 5 else round(502 - .28 * x + rng.gauss(0, 54))
+            r = rng.choice([.55, .75, .8, 1, 1.3, 1.6]) if i < 5 else .7
+            yield f'<circle cx="{x}" cy="{y}" r="{r}"/>'
+        yield '</g>'
+    for x, y, size, tint in [(92, 196, 1.4, "ice"), (378, 126, .8, "iris"),
+                              (444, 325, .72, "iris"), (879, 156, 1, "rose"),
+                              (1199, 266, 1.18, "rose"), (97, 684, .8, "ice"),
+                              (867, 568, .78, "iris"), (1239, 408, .56, "sun")]:
+        yield (f'<g transform="translate({x} {y}) scale({size})" fill="#fff">'
+               + animate("opacity", [.42, 1, .42], duration=PERIOD / 2)
+               + flare(0, 0, tint, 26, 26) + '<use href="#star"/></g>')
+    for x, y, delay in [(480, 78, 0), (1230, 86, 3.6)]:
+        yield (f'<g transform="translate({x} {y}) rotate(155)"><g opacity="0">'
+               + animate("translate", ["0 0", "420 0", "420 0"], [0, 1.7, PERIOD], phase=delay)
+               + animate("opacity", [0, .9, 0, 0], [0, .6, 1.7, PERIOD], phase=delay)
+               + '<path d="M-120 0 L0 -1.4 V1.4Z" fill="url(#trail)"/>'
+               '<circle r="1.8" fill="white"/></g></g>')
+    yield flare(640, 725, "iris", 970, 168, .7)
+    yield flare(640, 700, "rose", 512, 80, .42)
+    yield """<path d="M-5 811 Q640 609 1285 811 V930 H-5Z" fill="url(#horizon)" stroke="#cdb6ff" stroke-width="2"/>
+    <g stroke="#a68cff" opacity=".35" fill="none">
+      <path d="M0 785 Q640 600 1280 785"/>
+      <path d="M0 763 Q640 594 1280 763" stroke-dasharray="2 8"/>
+    </g>"""
+
+
+def platform(x, y, tint):
+    """Draw an inclined orbital plane underneath the leaves."""
+    pale, light, _, _ = PALETTE[tint]
+    yield f'<g transform="translate({x} {y})">'
+    yield flare(0, 0, tint, 245, 84, .66)
+    yield f'<path d="M-139 -97 L-110 0 Q0 28 110 0 L139 -97Z" fill="url(#{tint}Beam)" opacity=".5"/>'
+    yield f'<g fill="none" stroke="{light}">'
+    for r, opacity, dash in [(193, .28, "2 5"), (179, .7, "none"), (171, .5, "1 7"),
+                             (139, .4, "none"), (97, .6, "none"), (66, .45, "2 4")]:
+        yield f'<ellipse rx="{r}" ry="{r * .18:.1f}" stroke-opacity="{opacity}" stroke-dasharray="{dash}"/>'
+    yield (f'<ellipse rx="178" ry="32" stroke="{pale}" stroke-width="2.2" '
+           'pathLength="360" stroke-dasharray="32 148">'
+           + animate("stroke-dashoffset", [0, -360]) + '</ellipse></g>')
+    yield flare(0, 0, tint, 141, 9)
+    yield f'<ellipse rx="45" ry="1.6" fill="{pale}"/>'
+    # Small motes rise out of the projection plane.
+    rng = random.Random(x)
+    for i in range(5):
+        yield (f'<g fill="{pale}">'
+               + animate("translate", ["0 0", "0 -54"], duration=3.6, phase=i * .72)
+               + animate("opacity", [0, .94, 0], duration=3.6, phase=i * .72))
+        for _ in range(8):
+            yield f'<circle cx="{rng.randint(-120, 120)}" cy="{rng.randint(-18, 6)}" r="{rng.choice([.7, 1, 1.4])}"/>'
+        yield '</g>'
+    yield '</g>'
+
+
+def node_position(tree, level, index, t):
+    """Project each tier along a shallow arc. Motion lags behind the parent tier."""
+    x, y, _, _ = TREES[tree]
+    u = 0 if level == 0 else 2 * index / (2**level - 1) - 1
+    wave = t - level * .52 - tree * 1.35
+    span = (0, 79, 126, 153, 166)[level]
+    dx = u * span * (1 + .052 * math.sin(wave))
+    # Center nodes are closer to the viewer. Alternate leaf pairs in depth.
+    depth = (1 - u*u) * level * 14 + (1 if index % 2 else -1) * level * 2.5
+    yaw = .29 * math.sin(wave)
+    pitch = .48 + .135 * math.cos(wave)
+    horizontal = dx * math.cos(yaw) + depth * math.sin(yaw)
+    vertical = (depth * math.cos(yaw) - dx * math.sin(yaw)) * math.sin(pitch)
+    px = x + horizontal + (16 - level * 3) * math.sin(wave + .6)
+    py = y + (0, 81, 148, 206, 261)[level] + vertical + 10 * math.cos(wave + u * 2)
+    return round(px, 1), round(py, 1)
+
+
+def branch(a, b):
+    x, y = a
+    end_x, end_y = b
+    mid = round(y + .44 * (end_y - y), 1)
+    return f"M{x} {y}C{x} {mid} {end_x} {mid} {end_x} {end_y}"
+
+
+def signal(paths, start, end, color):
+    """Trace a single decision path, then hold the highlight until summation."""
+    motion = animate("d", paths) if len(paths) > 1 else ""
+    # A short round dash rides the same changing curve as the lit branch.
+    yield (f'<path d="{paths[0]}" fill="none" stroke="#fffed7" stroke-width="10" '
+           'stroke-linecap="round" pathLength="1" stroke-dasharray=".001 2" opacity="0">'
+           + motion
+           + animate("stroke-dashoffset", [0, 0, -1, -1], [0, start, end, PERIOD])
+           + animate("opacity", [0, 0, 1, 1, 0, 0], [0, start, start+.06, end-.06, end, PERIOD])
+           + '</path>')
+    for width, opacity, stroke in [(11, .31, color), (3.2, 1, "#ffeaab")]:
+        yield (f'<path d="{paths[0]}" fill="none" stroke="{stroke}" stroke-width="{width}" '
+               'stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" opacity="0">'
+               + motion
+               + animate("stroke-dashoffset", [1, 1, 0, 0], [0, start, end, PERIOD])
+               + animate("opacity", [0, 0, opacity, opacity * .7, 0, 0],
+                         [0, start, start + .10, 6.3, 7, PERIOD]) + '</path>')
+
+
+def tree_svg(tree):
+    x, y, tint, decisions = TREES[tree]
+    pale, light, _, _ = PALETTE[tint]
+    base = (x, y + 356)
+    yield from platform(*base, tint)
+    # Edges and spheres share the same keyframes so even the interpolated
+    # endpoints stay together. Draw nodes last to mask branch junctions.
+    frames = [math.tau * i / FRAMES for i in range(FRAMES + 1)]
+    nodes = []
+    previous = []
+    chosen = 0
+    arrival = .16 + tree * .85
+    for level in range(5):
+        if level:
+            chosen = 2 * chosen + decisions[level - 1]
+            arrival += .55
+        tier = []
+        for index in range(2**level):
+            positions = [node_position(tree, level, index, t) for t in frames]
+            tier.append(positions)
+            active = index == chosen
+            if level:
+                paths = [branch(a, b) for a, b in zip(previous[index // 2], positions)]
+                yield (f'<path fill="none" stroke="{light}" stroke-width="{2.6 - level * .24:.2f}" '
+                       f'opacity=".72" d="{paths[0]}">' + animate("d", paths) + '</path>')
+                if active:
+                    yield from signal(paths, arrival - .55, arrival, light)
+            nodes.append((positions, level, active, arrival))
+        previous = tier
+
+    paths = [branch(pos, base) for pos in previous[chosen]]
+    yield (f'<path d="{paths[0]}" fill="none" stroke="{light}" stroke-width="2" opacity=".5">'
+           + animate("d", paths) + '</path>')
+    yield from signal(paths, arrival, arrival + .45, light)
+    bx, by = base
+    sx, sy = SUN
+    output = f"M{bx} {by} C{bx} {by+84} {sx} {sy-84} {sx} {sy}"
+    yield (f'<path d="{output}" stroke="{light}" fill="none" stroke-width="2.5" opacity=".8"/>')
+    yield from signal([output], arrival + .45, 6.15, light)
+
+    for positions, level, active, arrival in nodes:
+        points = [f"{px} {py}" for px, py in positions]
+        yield f'<g transform="translate({points[0]})">' + animate("translate", points)
+        radius = (19, 12, 9, 7.4, 6)[level]
+        if level == 0:
+            label = ("f₁(x)", "f₂(x)", "f₃(x)")[tree]
+            yield f'<text y="-49" class="math" fill="{pale}">{label}</text>'
+            yield flare(0, 0, tint, 104, 96, .65)
+            yield (f'<g transform="rotate(-19)" fill="none" stroke="{light}">'
+                   '<ellipse rx="45" ry="13" stroke-width="1.6"/>'
+                   '<ellipse rx="54" ry="16" stroke-dasharray="2 5" opacity=".6"/></g>')
+        if active:
+            yield ('<g opacity="0">'
+                   + animate("opacity", [0, 0, 1, .5, .5, 0, 0],
+                             [0, arrival - .12, arrival, arrival + .4, 6.3, 7, PERIOD])
+                   + flare(0, 0, "sun", radius * 4.8, radius * 4.8)
+                   + f'<circle r="{radius+4}" fill="none" stroke="#fff6c7" stroke-width="2">'
+                   + animate("r", [radius, radius, radius+10, radius+5, radius+5],
+                             [0, arrival - .12, arrival + .17, arrival + .6, PERIOD]) + '</circle></g>')
+        yield f'<use href="#{tint}Node" transform="scale({radius/10})">'
+        if active:
+            scale = radius / 10
+            yield animate("scale", [scale, scale, round(scale * 1.24, 2), scale, scale],
+                          [0, arrival - .12, arrival, arrival + .35, PERIOD])
+        yield '</use>'
+        if level == 0:
+            yield (f'<path d="M-45 0 A45 13 0 0 0 45 0" fill="none" transform="rotate(-19)" '
+                   f'stroke="{pale}" stroke-width="2.2"/>')
+            yield (f'<g transform="rotate(-19)"><circle r="3.6" fill="{pale}">'
+                   f'<animateMotion dur="{PERIOD}s" begin="{-tree*1.8}s" repeatCount="indefinite" '
+                   'path="M-54 0 A54 16 0 1 0 54 0 A54 16 0 1 0 -54 0"/></circle></g>')
+        yield '</g>'
+
+
+def prediction():
+    yield f'<g transform="translate({SUN[0]} {SUN[1]})">'
+    yield flare(0, 0, "sun", 152, 136, .78)
+    yield flare(0, 0, "sun", 338, 11)
+    yield flare(0, 0, "sun", 4, 86)
+    yield '<g fill="none" stroke="#ffdd98">'
+    for r, opacity in [(42, .86), (49, .34), (63, .28)]:
+        yield f'<circle r="{r}" opacity="{opacity}"/>'
+    yield '<circle r="55" stroke-width="4" stroke-dasharray="1 6" opacity=".65"/>'
+    yield ('<circle r="40" opacity="0" stroke-width="2">'
+           + animate("r", [40, 40, 102, 102], [0, 6, 7.1, PERIOD])
+           + animate("opacity", [0, 0, 1, 0, 0], [0, 6, 6.18, 7.1, PERIOD])
+           + '</circle></g>')
+    yield '<use href="#sunNode" transform="scale(2.85)"/>'
+    yield ('<g>' + animate("opacity", [.16, .16, .96, .16], [0, 5.8, 6.15, PERIOD])
+           + flare(0, 0, "sun", 210, 166)
+           + '<use href="#star" fill="#fffbea" transform="scale(12 3.8)"/></g>')
+    yield '</g>'
+
+
+def captions():
+    yield """<g fill="#d6ccff">
+      <text class="small" x="188" y="66">COSMIC OBSERVATORY</text>
+      <text class="small" x="1092" y="66">3 TREES · 93 NODES</text>
+      <text x="640" y="83" font-size="62" letter-spacing="-2.2" font-weight="700" fill="url(#title)">XGBoost</text>
+      <path d="M341 60H478 M802 60H939" stroke="#a691fc" opacity=".55"/>
+      <use href="#star" x="478" y="60"/><use href="#star" x="802" y="60"/>
+      <text class="small" x="156" y="815">TANVI3001</text>
+      <path d="M994 810H1042" stroke="#ffe9ad" stroke-width="3"/>
+      <circle cx="1018" cy="810" r="5" fill="#fffed7"/>
+      <text class="small" x="1126" y="815" fill="#ffdf9e">ACTIVE PATH</text>
+      <text class="small" x="640" y="792" fill="#ffdf9e">PREDICTION</text>
+      <text x="640" y="828" class="math" fill="#fff3dc">ŷ = b + η [<tspan fill="#91f5ff">f₁(x)</tspan> + <tspan fill="#d2adff">f₂(x)</tspan> + <tspan fill="#ffb0ed">f₃(x)</tspan>]</text>
+    </g>"""
 
 
 def build_svg() -> str:
-    rng = random.Random(3005)
-    parts: list[str] = []
-
-    parts.append(
+    parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="xgb-title xgb-desc">'
-    )
-    parts.append('<title id="xgb-title">Cosmic 3D XGBoost Observatory — TanVi3001</title>')
-    parts.append(
-        '<desc id="xgb-desc">Volumetric 3D rotating XGBoost gradient boosting observatory with '
-        '3 multi-layer decision trees, residual energy streams, starfield, and spacetime gravity grid.</desc>'
-    )
-
-    # Exact same ethereal cosmic gradients & shaders as neural-hero-3d.svg
-    parts.append("""<defs>
-  <radialGradient id="bg" cx="50%" cy="48%" r="85%">
-    <stop offset="0" stop-color="#140a30"/>
-    <stop offset=".42" stop-color="#09051b"/>
-    <stop offset=".78" stop-color="#040310"/>
-    <stop offset="1" stop-color="#020107"/>
-  </radialGradient>
-  <radialGradient id="nebViolet" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".34"/>
-    <stop offset=".55" stop-color="#4c1d95" stop-opacity=".13"/>
-    <stop offset="1" stop-color="#020107" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="nebMagenta" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#e879f9" stop-opacity=".26"/>
-    <stop offset=".55" stop-color="#86198f" stop-opacity=".09"/>
-    <stop offset="1" stop-color="#020107" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="nebIndigo" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#a855f7" stop-opacity=".28"/>
-    <stop offset=".55" stop-color="#5b21b6" stop-opacity=".10"/>
-    <stop offset="1" stop-color="#020107" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="nodeRoot">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".26" stop-color="#f5d0fe"/>
-    <stop offset=".66" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/>
-  </radialGradient>
-  <radialGradient id="nodeViolet">
-    <stop offset="0" stop-color="#f5f3ff"/><stop offset=".26" stop-color="#c4b5fd"/>
-    <stop offset=".66" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/>
-  </radialGradient>
-  <radialGradient id="nodeCyan">
-    <stop offset="0" stop-color="#f0f9ff"/><stop offset=".28" stop-color="#bae6fd"/>
-    <stop offset=".68" stop-color="#38bdf8"/><stop offset="1" stop-color="#1e3a8a"/>
-  </radialGradient>
-  <radialGradient id="nodeMagenta">
-    <stop offset="0" stop-color="#fdf4ff"/><stop offset=".28" stop-color="#f5d0fe"/>
-    <stop offset=".68" stop-color="#e879f9"/><stop offset="1" stop-color="#86198f"/>
-  </radialGradient>
-  <radialGradient id="ensSun">
-    <stop offset="0" stop-color="#fffbeb"/><stop offset=".35" stop-color="#fde047"/>
-    <stop offset=".75" stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d95"/>
-  </radialGradient>
-  <linearGradient id="edgeGrad" x1="0" x2="1">
-    <stop stop-color="#7c3aed"/><stop offset=".5" stop-color="#c4b5fd"/><stop offset="1" stop-color="#e879f9"/>
-  </linearGradient>
-  <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#7c3aed" stop-opacity=".60"/>
-    <stop offset="50%" stop-color="#e9d5ff" stop-opacity=".88"/>
-    <stop offset="100%" stop-color="#e879f9" stop-opacity=".60"/>
-  </linearGradient>
-  <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-    <stop offset="68%" stop-color="#d8b4fe" stop-opacity=".80"/>
-    <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
-  </linearGradient>
-  <filter id="glow" x="-250%" y="-250%" width="600%" height="600%">
-    <feGaussianBlur stdDeviation="3.4" result="b"/>
-    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <filter id="nebSoft" x="-150%" y="-150%" width="400%" height="400%">
-    <feGaussianBlur stdDeviation="38"/>
-  </filter>
-  <clipPath id="clip"><rect width="1280" height="960" rx="24"/></clipPath>
-</defs>""")
-
-    parts.append("""<style>
-  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;letter-spacing:1.3px}
-  .edge{stroke:url(#edgeGrad);stroke-width:.85;stroke-opacity:.24;fill:none}
-  .flow-t{stroke:#bae6fd;stroke-width:1.4;stroke-opacity:.64;fill:none;stroke-dasharray:3 11;animation:dash .68s linear infinite}
-  .flow-f{stroke:#f0abfc;stroke-width:1.3;stroke-opacity:.52;fill:none;stroke-dasharray:2 13;animation:dash .76s linear infinite}
-  .flow-r{stroke:#fde047;stroke-width:1.4;stroke-opacity:.68;fill:none;stroke-dasharray:3 10;animation:dash .60s linear infinite}
-  @keyframes dash{to{stroke-dashoffset:-38}}
-</style>""")
-
-    parts.append('<g clip-path="url(#clip)">')
-    parts.append(f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bg)"/>')
-
-    # 1. Organic Milky Way Nebula Clouds (identical style to neural-hero-3d.svg)
-    neb_ids = ["nebViolet", "nebMagenta", "nebIndigo"]
-    parts.append('<g filter="url(#nebSoft)">')
-    for i in range(20):
-        t = i / 19.0
-        nx = 120 + t * 1040 + rng.uniform(-120, 120)
-        ny = 200 + (1.0 - t) * 480 + rng.uniform(-140, 140)
-        rx = rng.uniform(160, 310)
-        ry = rng.uniform(110, 210)
-        rot = rng.uniform(-35, 35)
-        parts.append(
-            f'<ellipse cx="{nx:.1f}" cy="{ny:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
-            f'transform="rotate({rot:.1f} {nx:.1f} {ny:.1f})" fill="url(#{neb_ids[i % 3]})"/>'
-        )
-    parts.append("</g>")
-
-    # 2. 170-Star Astronomical Field + 4-Point Diffraction Stars + Shooting Stars
-    star_colors = ["#ffffff", "#e0f2fe", "#bae6fd", "#fef08a", "#e9d5ff", "#f5d0fe"]
-    parts.append("<g>")
-    for _ in range(170):
-        sx = rng.uniform(26, WIDTH - 26)
-        sy = rng.uniform(26, HEIGHT - 26)
-        sr = rng.choice([0.6, 0.8, 1.0, 1.2, 1.5, 1.8])
-        col = rng.choice(star_colors)
-        dur = rng.uniform(2.4, 5.4)
-        beg = -rng.uniform(0, 4.5)
-        parts.append(
-            f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.1f}" fill="{col}">'
-            f'<animate attributeName="opacity" values=".18;.95;.18" dur="{dur:.1f}s" begin="{beg:.1f}s" repeatCount="indefinite"/></circle>'
-        )
-    for bx, by, br, bcol in [
-        (145, 130, 15, "#e0f2fe"), (1135, 140, 16, "#fae8ff"),
-        (640, 96, 11, "#ffffff"), (170, 810, 14, "#fef9c3"), (1110, 800, 15, "#bae6fd"),
-    ]:
-        inn = br * 0.16
-        d = (
-            f"M{bx} {by-br} L{bx+inn:.1f} {by-inn:.1f} L{bx+br} {by} L{bx+inn:.1f} {by+inn:.1f} "
-            f"L{bx} {by+br} L{bx-inn:.1f} {by+inn:.1f} L{bx-br} {by} L{bx-inn:.1f} {by-inn:.1f} Z"
-        )
-        parts.append(
-            f'<path d="{d}" fill="{bcol}" filter="url(#glow)">'
-            f'<animate attributeName="opacity" values=".4;1;.4" dur="3.4s" repeatCount="indefinite"/></path>'
-        )
-    # 2 Shooting stars
-    for x0, y0, x1, y1, dx, dy, mdur, mbeg in [
-        (-150, 95, 1400, 520, 115, 44, 5.8, 0.0),
-        (240, -70, 1360, 380, 100, 40, 7.2, -3.1),
-    ]:
-        parts.append(
-            f'<line x1="{x0}" y1="{y0}" x2="{x0+dx}" y2="{y0+dy}" stroke="url(#meteorGrad)" stroke-width="2.0" stroke-linecap="round">'
-            f'<animate attributeName="x1" values="{x0};{x1}" dur="{mdur}s" begin="{mbeg}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="x2" values="{x0+dx};{x1+dx}" dur="{mdur}s" begin="{mbeg}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y1" values="{y0};{y1}" dur="{mdur}s" begin="{mbeg}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y2" values="{y0+dy};{y1+dy}" dur="{mdur}s" begin="{mbeg}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;1;0" dur="{mdur}s" begin="{mbeg}s" repeatCount="indefinite"/></line>'
-        )
-    parts.append("</g>")
-
-    # 3. Curved 3D Spacetime Gravity Grid (Bottom — identical to neural-hero-3d.svg)
-    parts.append('<g opacity=".36" stroke="#7c3aed" stroke-width=".9" fill="none">')
-    for r in range(7):
-        z_d = -200 + r * 70
-        pts = []
-        for c in range(15):
-            gx = -560 + c * (1120 / 14)
-            dist = math.hypot(gx / 560.0, (z_d - 30) / 280.0)
-            dip = 34.0 * math.exp(-dist * dist * 2.4)
-            px, py, _ = project(gx, 285 + dip, z_d, 0.0, 0.16)
-            pts.append(f"{px:.1f},{py:.1f}")
-        parts.append(f'<polyline points="{" ".join(pts)}" stroke-opacity="{0.22 + r * 0.05:.2f}"/>')
-    for c in range(15):
-        gx = -560 + c * (1120 / 14)
-        pts = []
-        for r in range(7):
-            z_d = -200 + r * 70
-            dist = math.hypot(gx / 560.0, (z_d - 30) / 280.0)
-            dip = 34.0 * math.exp(-dist * dist * 2.4)
-            px, py, _ = project(gx, 285 + dip, z_d, 0.0, 0.16)
-            pts.append(f"{px:.1f},{py:.1f}")
-        parts.append(f'<polyline points="{" ".join(pts)}" stroke-opacity=".28"/>')
-    parts.append("</g>")
-
-    # 4. Celestial Orbital Ring enveloping the 3D XGBoost Ensemble
-    parts.append(f'<g transform="translate({CX:.0f} {CY:.0f}) rotate(-11)">')
-    parts.append('<ellipse cx="0" cy="0" rx="580" ry="225" fill="none" stroke="url(#orbitGrad)" stroke-width="1.3" stroke-dasharray="7 11" opacity=".48"/>')
-    parts.append('<ellipse cx="0" cy="0" rx="455" ry="165" fill="none" stroke="#c084fc" stroke-width="1.0" stroke-dasharray="3 12" opacity=".34"/>')
-    parts.append("</g>")
-
-    # 5. Volumetric 3D Orbiting XGBoost Ensemble (3 Staggered 5-Level Conical Trees = 93 Nodes)
-    frame_angles = [
-        (0.32 * math.sin(2 * math.pi * f / FRAMES), 0.21 + 0.06 * math.cos(2 * math.pi * f / FRAMES))
-        for f in range(FRAMES)
+        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="xgb-title xgb-desc">',
+        '<title id="xgb-title">XGBoost · Cosmic Observatory · TanVi3001</title>',
+        '<desc id="xgb-desc">A sample follows one path through each of three floating '
+        'decision trees. The selected leaves contribute to the final prediction.</desc>',
+        *definitions(), '<g clip-path="url(#clip)">', *sky(),
     ]
-    frame_angles.append(frame_angles[0])
-
-    # Compactly staggered in X, Y, and Z so all 93 nodes stay safely inside the border
-    tree_specs = [
-        {"idx": 0, "ox": -248.0, "oy": 24.0, "oz": -135.0, "phase": 0.2, "title": "f₁(x)"},
-        {"idx": 1, "ox": 8.0, "oy": -52.0, "oz": 25.0, "phase": 1.1, "title": "η·f₂(x)"},
-        {"idx": 2, "ox": 265.0, "oy": -6.0, "oz": 175.0, "phase": 2.0, "title": "η·f₃(x)"},
-    ]
-
-    ens_pos = (0.0, 260.0, -15.0)
-    ens_x = [project(*ens_pos, yw, pt)[0] for yw, pt in frame_angles]
-    ens_y = [project(*ens_pos, yw, pt)[1] for yw, pt in frame_angles]
-    ens_s = [project(*ens_pos, yw, pt)[2] for yw, pt in frame_angles]
-
-    projected_trees = []
-    for spec in tree_specs:
-        nodes = build_tree_nodes(spec["ox"], spec["oy"], spec["oz"], spec["idx"], spec["phase"])
-        px_m, py_m, ps_m = {}, {}, {}
-        for n in nodes:
-            xs, ys, ss = [], [], []
-            for yw, pt in frame_angles:
-                px, py, sc = project(*n["pos"], yw, pt)
-                xs.append(px)
-                ys.append(py)
-                ss.append(sc)
-            px_m[n["id"]] = xs
-            py_m[n["id"]] = ys
-            ps_m[n["id"]] = ss
-        projected_trees.append((spec, nodes, px_m, py_m, ps_m))
-
-    # Draw delicate synaptic branches + dense cross-tree & lateral inter-node propagation!
-    parts.append("<g>")
-    # Dense cross-tree residual & inter-node propagation mesh (Tree 1 -> Tree 2 -> Tree 3)
-    cross_pairs = [
-        (0, 0, "flow-r"), (2, 0, "flow-r"), (2, 1, "flow-t"),
-        (6, 1, "flow-r"), (5, 3, "flow-f"), (6, 4, "flow-r"),
-        (13, 3, "flow-t"), (14, 7, "flow-r"), (12, 8, "flow-f"),
-        (28, 15, "flow-r"), (30, 17, "flow-t"), (26, 19, "flow-f"),
-    ]
-    for ti in range(2):
-        _, _, px1, py1, _ = projected_trees[ti]
-        _, _, px2, py2, _ = projected_trees[ti + 1]
-        for u, v, fcls in cross_pairs:
-            parts.append(
-                f'<line x1="{px1[u][0]:.1f}" y1="{py1[u][0]:.1f}" x2="{px2[v][0]:.1f}" y2="{py2[v][0]:.1f}" class="{fcls}" opacity=".75">'
-                f'<animate attributeName="x1" values="{fmt_vals(px1[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y1" values="{fmt_vals(py1[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="x2" values="{fmt_vals(px2[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y2" values="{fmt_vals(py2[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
-            )
-
-    # Tree 3D conical depth-rings + lateral sibling propagation + internal branches + leaf-to-ensemble hairlines
-    edges = [(i, 2 * i + 1, True) for i in range(15)] + [(i, 2 * i + 2, False) for i in range(15)]
-    y_lvls = [-182.0, -102.0, -18.0, 66.0, 148.0]
-    r_lvls = [0.0, 44.0, 82.0, 115.0, 142.0]
-    for spec, nodes, px_m, py_m, ps_m in projected_trees:
-        # Lateral propagation links between sibling nodes on levels 2, 3, 4
-        for start_id, count in ((3, 4), (7, 8), (15, 16)):
-            for k in range(count):
-                u = start_id + k
-                v = start_id + ((k + 1) % count)
-                lcls = "flow-t" if k % 2 == 0 else "flow-f"
-                parts.append(
-                    f'<line x1="{px_m[u][0]:.1f}" y1="{py_m[u][0]:.1f}" x2="{px_m[v][0]:.1f}" y2="{py_m[v][0]:.1f}" class="{lcls}" opacity=".42">'
-                    f'<animate attributeName="x1" values="{fmt_vals(px_m[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y1" values="{fmt_vals(py_m[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="x2" values="{fmt_vals(px_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y2" values="{fmt_vals(py_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
-                )
-        # Projected 3D circular level hoops around each tree cone (makes 3D volume unmistakable!)
-        for lvl_i in (2, 3, 4):
-            rad = r_lvls[lvl_i]
-            ring_frames = []
-            for yw, pt in frame_angles:
-                rpts = []
-                for k in range(21):
-                    a = 2.0 * math.pi * k / 20.0
-                    rx, ry, _ = project(spec["ox"] + rad * math.cos(a), spec["oy"] + y_lvls[lvl_i], spec["oz"] + rad * math.sin(a), yw, pt)
-                    rpts.append(f"{rx:.1f},{ry:.1f}")
-                ring_frames.append(" ".join(rpts))
-            parts.append(
-                f'<polyline points="{ring_frames[0]}" fill="none" stroke="#a855f7" stroke-width=".9" stroke-dasharray="3 6" stroke-opacity=".30">'
-                f'<animate attributeName="points" values="{";".join(ring_frames)}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></polyline>'
-            )
-
-        for u, v, is_true in edges:
-            cls = "flow-t" if is_true else "flow-f"
-            for sc in ("edge", cls):
-                parts.append(
-                    f'<line x1="{px_m[u][0]:.2f}" y1="{py_m[u][0]:.2f}" x2="{px_m[v][0]:.2f}" y2="{py_m[v][0]:.2f}" class="{sc}">'
-                    f'<animate attributeName="x1" values="{fmt_vals(px_m[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y1" values="{fmt_vals(py_m[u])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="x2" values="{fmt_vals(px_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y2" values="{fmt_vals(py_m[v])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
-                )
-        # Fine convergence hairlines from 16 leaves -> Ensemble Star Core
-        for leaf_id in range(15, 31):
-            sc = "flow-t" if leaf_id % 4 == 0 else "edge"
-            parts.append(
-                f'<line x1="{px_m[leaf_id][0]:.1f}" y1="{py_m[leaf_id][0]:.1f}" x2="{ens_x[0]:.1f}" y2="{ens_y[0]:.1f}" class="{sc}">'
-                f'<animate attributeName="x1" values="{fmt_vals(px_m[leaf_id])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y1" values="{fmt_vals(py_m[leaf_id])}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="x2" values="{fmt_vals(ens_x)}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y2" values="{fmt_vals(ens_y)}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></line>'
-            )
-    parts.append("</g>")
-
-    # Draw delicate neural-hero-3d style star-nodes (zero plastic specular dots!)
-    parts.append("<g>")
-    for spec, nodes, px_m, py_m, ps_m in projected_trees:
-        # Subtle minimal tree label above Root (no box!)
-        t_vals = ";".join(f"{x:.1f},{y - 28:.1f}" for x, y in zip(px_m[0], py_m[0]))
-        parts.append(
-            f'<text x="0" y="0" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#e9d5ff" opacity=".88">'
-            f'<animateTransform attributeName="transform" type="translate" values="{t_vals}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-            f'{spec["title"]}</text>'
-        )
-        for n in nodes:
-            nid = n["id"]
-            xv, yv = fmt_vals(px_m[nid]), fmt_vals(py_m[nid])
-            rv = fmt_vals([n["r"] * s for s in ps_m[nid]])
-            hrv = fmt_vals([n["r"] * 2.1 * s for s in ps_m[nid]])
-            # Soft cosmic aura
-            parts.append(
-                f'<circle cx="{px_m[nid][0]:.2f}" cy="{py_m[nid][0]:.2f}" r="{n["r"] * 2.1:.2f}" '
-                f'fill="{n["col"]}" opacity=".14" filter="url(#glow)">'
-                f'<animate attributeName="cx" values="{xv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{yv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="r" values="{hrv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/></circle>'
-            )
-            # Glowing star-node core (exact neural-hero-3d shader)
-            parts.append(
-                f'<circle cx="{px_m[nid][0]:.2f}" cy="{py_m[nid][0]:.2f}" r="{n["r"]:.2f}" '
-                f'fill="url(#{n["grad"]})" stroke="{n["col"]}" stroke-width=".9" filter="url(#glow)">'
-                f'<animate attributeName="cx" values="{xv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{yv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="r" values="{rv}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values=".55;1;.55" dur="1.6s" begin="{-(spec["idx"] * 0.45 + n["lvl"] * 0.22):.2f}s" repeatCount="indefinite"/></circle>'
-            )
-
-    # Radiant Ensemble Summation Star Core (Σ ŷ) at bottom center
-    ens_vals = ";".join(f"{x:.1f},{y:.1f}" for x, y in zip(ens_x, ens_y))
-    parts.append(
-        f'<g filter="url(#glow)">'
-        f'<animateTransform attributeName="transform" type="translate" values="{ens_vals}" dur="{DURATION:.1f}s" repeatCount="indefinite"/>'
-        f'<circle cx="0" cy="0" r="26" fill="#a855f7" opacity=".20">'
-        f'<animate attributeName="r" values="22;36;22" dur="3.0s" repeatCount="indefinite"/></circle>'
-        f'<circle cx="0" cy="0" r="14" fill="url(#ensSun)" stroke="#fdf4ff" stroke-width="1.2"/>'
-        f'<text x="0" y="34" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#f5f3ff">Σ ŷᵢ</text>'
-        f'</g>'
-    )
-    parts.append("</g>")
-
-    # 6. Minimal Cosmic Observatory HUD & Magical Animated Border (zero boxes!)
-    parts.append("""<g class="mono" font-size="15.5" fill="#e9d5ff">
-  <text x="72" y="44">COSMIC 3D XGBOOST OBSERVATORY • 3D ORBIT</text>
-  <text x="1208" y="44" text-anchor="end" opacity=".90">3 BOOSTED TREES • 93 NODES • TANVI3001</text>
-</g>
-<g class="mono" font-size="13.5" fill="#e9d5ff">
-  <text x="72" y="924" opacity=".90">ŷᵢ = f₁(xᵢ) + η·f₂(xᵢ) + … + η·fₖ(xᵢ)  ·  L(φ) = Σ l(yᵢ,ŷᵢ) + Σ Ω(fₖ)</text>
-  <text x="1208" y="924" text-anchor="end" opacity=".90">CYAN = TRUE • MAGENTA = FALSE • GOLD = RESIDUAL</text>
-</g>""")
-    parts.append(build_magical_border(WIDTH, HEIGHT, 24, corner_scale=1.18, compact=False, firefly_dur=15.0))
+    for tree in range(len(TREES)):
+        parts.extend(tree_svg(tree))
+    parts.extend(prediction())
+    parts.extend(captions())
+    parts.append(build_magical_border(WIDTH, HEIGHT, 24, corner_scale=1, firefly_dur=PERIOD * 2))
     parts.append("</g>\n</svg>")
     return "\n".join(parts)
 
 
-def main() -> None:
+if __name__ == "__main__":
     out = Path(__file__).resolve().parent.parent / "assets" / "decision-tree-3d.svg"
     out.write_text(build_svg(), encoding="utf-8")
     print(f"Generated {out} ({out.stat().st_size:,} bytes)")
-
-
-if __name__ == "__main__":
-    main()
