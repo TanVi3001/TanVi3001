@@ -26,6 +26,7 @@ LAYERS = [
 ]
 COLORS = {
     **PALETTE,
+    "silver": ("#ffffff", "#ecebff", "#a9b5db", "#565577"),
     "blue": ("#d6eaff", "#889aff", "#5042ff", "#221478"),
     "coral": ("#ffeada", "#ff9c92", "#ff4276", "#780951"),
 }
@@ -153,33 +154,70 @@ def neurons(layer, tracks):
         yield '</g></g>'
 
 
+# Orbit radius, revolutions per camera cycle, initial angle, globe radius, tint.
+PLANETS = [
+    (43, 6, .35, 4, "silver"),
+    (60, 4, 5.24, 5.5, "sun"),
+    (78, 3, 3.0, 7, "ice"),
+    (97, 2, 1.56, 6, "coral"),
+    (118, 1, .16, 9, "sun"),
+]
+TILT = -75
+FLATTENING = .36
+
+
+def planet_half(index, front):
+    """Render half an orbit on each side of the Sun for correct occlusion."""
+    radius, laps, phase, size, tint = PLANETS[index]
+    duration = ROTATION / laps
+    offset = 0 if front else math.pi
+    shift = duration * (phase + offset) / math.tau
+    angles = [offset + math.pi * i / 32 for i in range(33)]
+    points = [f"{radius*math.cos(a):.2f} {radius*FLATTENING*math.sin(a):.2f}" for a in angles]
+    times = [duration * i / 64 for i in range(33)] + [duration]
+    yield ('<g class="world" opacity="0">'
+           + animate("translate", points + [points[-1]], times, duration, shift)
+           + f'<animate attributeName="opacity" calcMode="discrete" values="1;0" '
+             f'dur="{duration}s" begin="{-shift}s" repeatCount="indefinite"/>')
+    yield f'<g transform="rotate({-TILT})">'
+    scales = [round(1 + .13 * math.sin(a), 3) for a in angles]
+    yield '<g>' + animate("scale", scales + [1], times, duration, shift)
+    if index == 4:
+        yield '<ellipse rx="16" ry="4" transform="rotate(-20)" fill="none" stroke="#ffdf92" stroke-width="2"/>'
+    yield f'<use href="#{tint}Node" transform="scale({size/10})"/>'
+    if index == 4:
+        yield '<path d="M-16 0 A16 4 0 0 0 16 0" transform="rotate(-20)" fill="none" stroke="#fff2bb" stroke-width="2"/>'
+    elif index == 2:
+        yield ('<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" '
+               'dur="2.4s" repeatCount="indefinite"/><circle cx="12" r="2.3" fill="white"/></g>')
+    yield '</g></g></g>'
+
+
 def solar_system():
-    """Draw the gold planet between the rear and front halves of its rings."""
-    yield f'<g transform="translate({CX} {CY})">'
-    yield flare(0, 0, "sun", 216, 192, .8)
-    yield flare(0, 0, "sun", 245, 7)
-    yield '<g transform="rotate(-21)">'
-    # A moon takes three laps per network rotation. Split its orbit at the
-    # ends of the major axis so the planet occludes the rear half.
-    for side in (0, 1):
-        if side:
-            yield """<circle r="51" fill="url(#planet)" stroke="#fff1b5" stroke-width="2"/>
-              <path d="M-48 10 Q-36 71 26 42 Q-34 60 -48 10" fill="#ffdb74"/>
-              <path d="M-48 -13 A49 49 0 0 1 17 -46" fill="none" stroke="#fffad1" stroke-width="3"/>"""
-        yield '<g fill="none" stroke="#ffe5a4">'
-        for radius, weight, opacity in [(68, 1, .65), (78, 8, .32), (84, 2, 1),
-                                          (89, 2, .57), (98, 1, .87)]:
-            yield (f'<path d="M{-radius} 0 A{radius} {radius*.24:.1f} 0 0 {1-side} {radius} 0" '
-                   f'stroke-width="{weight}" opacity="{opacity}"/>')
-        yield '</g>'
-        start = (1 - side) * math.pi
-        moon = [start + math.pi * i / 32 for i in range(33)]
-        points = [f"{92 * math.cos(a):.1f} {22.08 * math.sin(a):.1f}" for a in moon]
-        phase = PERIOD * 1.92 / math.tau + (1 - side) * PERIOD / 2
-        yield ('<g class="moon" opacity="0">'
-               + animate("translate", points + [points[-1]], [i * PERIOD / 64 for i in range(33)] + [PERIOD], phase=phase)
-               + animate("opacity", [0, 1, 1, 0, 0], [0, .03, 3.57, 3.6, PERIOD], phase=phase)
-               + '<use href="#iceNode" transform="scale(.53)"/></g>')
+    """Give the Sun and its five orbits a shared, gently drifting center."""
+    angles = [math.tau * i / STEPS for i in range(STEPS + 1)]
+    drift = [f"{CX + 6*math.sin(a):.2f} {CY + 17*math.cos(a):.2f}" for a in angles]
+    yield (f'<g id="solar-system" transform="translate({CX} {CY+17})">'
+           + animate("translate", drift, duration=ROTATION / 2))
+    yield flare(0, 0, "sun", 164, 153, .84)
+    yield flare(0, 0, "sun", 203, 5)
+    yield f'<g transform="rotate({TILT})">'
+    for radius, *_ in PLANETS:
+        yield (f'<ellipse rx="{radius}" ry="{radius*FLATTENING}" fill="none" '
+               'stroke="#ffe9ce" stroke-width="1.1" stroke-dasharray="2 5" opacity=".58"/>')
+    for front in (False, True):
+        if front:
+            yield '<g id="sun">' + animate("scale", [1, 1.07, 1], duration=3.6)
+            yield '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14.4s" repeatCount="indefinite"/>'
+            rng = random.Random(42)
+            for angle in range(0, 360, 10):
+                yield (f'<path d="M-4 -25 Q0 -31 2 -{rng.randint(33, 46)} L3 -25Z" '
+                       f'transform="rotate({angle})" fill="#ffad32" opacity=".46"/>')
+            yield '</g>'
+            yield flare(0, 0, "sun", 76, 76)
+            yield '<circle r="26" fill="url(#sun-core)" stroke="#fff8bd" stroke-width="2"/></g>'
+        for index in range(len(PLANETS)):
+            yield from planet_half(index, front)
     yield '</g></g>'
 
 
@@ -225,10 +263,10 @@ def materials():
     for i in range(len(LAYERS)-1):
         yield (f'<linearGradient id="bridge{i}"><stop stop-color="{COLORS[LAYERS[i][3]][1]}"/>'
                f'<stop offset="1" stop-color="{COLORS[LAYERS[i+1][3]][1]}"/></linearGradient>')
-    yield """<radialGradient id="planet" cx=".33" cy=".23" r=".8">
+    yield """<radialGradient id="sun-core" cx=".45" cy=".43" r=".61">
         <stop stop-color="#fffef0"/><stop offset=".25" stop-color="#fff6c6"/>
         <stop offset=".57" stop-color="#ffcb52"/><stop offset=".8" stop-color="#ff8034"/>
-        <stop offset=".96" stop-color="#b12757"/><stop offset="1" stop-color="#ff9961"/>
+        <stop offset=".96" stop-color="#ff671c"/><stop offset="1" stop-color="#ffbd45"/>
       </radialGradient></defs>"""
 
 
@@ -254,7 +292,7 @@ def build_svg():
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title-text description">',
         '<title id="title-text">Neural Network · Lê Tấn Vĩ · TanVi3001</title>',
-        '<desc id="description">35 neurons orbit in five layers around a golden planet. '
+        '<desc id="description">35 neurons orbit in five layers around a moving Sun, five planets and a moon. '
         'Cyan signals travel forward and pink gradients propagate back.</desc>',
         *definitions(COLORS), *materials(), '<g clip-path="url(#clip)">', *background(),
     ]
