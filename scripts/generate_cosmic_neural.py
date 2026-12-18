@@ -270,6 +270,66 @@ def materials():
       </radialGradient></defs>"""
 
 
+def flyby():
+    """Keep the shuttle on a closed tangent-continuous course around the layers."""
+    course = ("M640 120 C930 120 1230 79 1230 365 "
+              "C1230 670 1150 699 640 699 "
+              "C130 699 50 670 50 365 C50 79 350 120 640 120Z")
+    yield f"""<defs>
+      <linearGradient id="hull" x2="0" y2="1">
+        <stop stop-color="#fff"/><stop offset=".38" stop-color="#f3f8ff"/>
+        <stop offset=".7" stop-color="#c1cafa"/><stop offset="1" stop-color="#6350bd"/>
+      </linearGradient>
+      <linearGradient id="jet">
+        <stop stop-color="#586aff" stop-opacity="0"/><stop offset=".62" stop-color="#00edff"/>
+        <stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <linearGradient id="fire">
+        <stop stop-color="#ff4682" stop-opacity="0"/><stop offset=".7" stop-color="#ff8053"/>
+        <stop offset="1" stop-color="#fff6a3"/>
+      </linearGradient>
+    </defs>
+    <g id="shuttle">
+      <animateMotion path="{course}" rotate="auto" dur="{ROTATION}s" begin="-19.8s" repeatCount="indefinite"/>
+      <g transform="translate(-22 0)">
+        {flare(-9, 0, "ice", 28, 13)}
+        <path d="M0 -5 Q-10 -5 -44 0 Q-10 5 0 5Z" fill="url(#jet)">
+          <animateTransform attributeName="transform" type="scale" values="1 1;.72 .8;1 1" dur=".24s" repeatCount="indefinite"/>
+        </path>
+        <path d="M0 -2L-21 0 0 2Z" fill="#edffff"/>
+      </g>
+      <path d="M-21 -6H-12V6H-21L-24 7V-7Z" fill="#7867cb" stroke="#bbebff"/>
+      <path d="M5 -8 Q-6 -21 -22 -18 L-14 -5V5L-22 18 Q-6 21 5 8Z"
+            fill="#fa4771" stroke="#ffb3ca" stroke-width="1.4"/>
+      <path d="M-17 -8 Q7 -18 26 0 Q7 18 -17 8Z" fill="url(#hull)" stroke="#f7f5ff"/>
+      <path d="M14 -8Q22 -5 26 0Q22 5 14 8Q18 0 14 -8" fill="#ff5167"/>
+      <circle cx="3" r="6.8" fill="#272463" stroke="white" stroke-width="1.3"/>
+      <circle cx="3" r="5" fill="url(#iceBall)"/>
+      <path d="M-21 0L-9 -3 -4 0 -9 3Z" fill="#f33968"/>
+    </g>"""
+
+    # Vary the size and phase of each rock. Trails follow the path tangent.
+    for path, scale, phase in [
+        ("M-70 374 Q107 105 470 101", .85, .9),
+        ("M820 98 Q1168 133 1350 300", .68, 3.4),
+        ("M1360 377 Q1260 706 839 659", 1, 6.2),
+        ("M454 661 Q46 690 -70 450", .72, 8.9),
+    ]:
+        duration = ROTATION / 2
+        yield (f'<g class="meteor"><animateMotion path="{path}" rotate="auto" '
+               f'dur="{duration}s" begin="-{phase}s" repeatCount="indefinite"/>'
+               + animate("opacity", [0, .94, 1, 0, 0], [0, 2, 6, 9, duration], duration, phase)
+               + f'<g transform="scale({scale})">')
+        yield f"""<path d="M-61 0L-2 -7V7Z M-46 -8L-18 -6 -27 -5Z M-37 9L-13 5 -19 8Z" fill="url(#fire)"/>
+          {flare(0, 0, "sun", 24, 22)}
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite"/>
+            <path d="M-8 -2L-4 -8 4 -7 9 -1 6 6 -1 9 -8 5Z" fill="#92505b" stroke="#ffcb89" stroke-width="1.6"/>
+            <path d="M-8 -2L-4 -8 4 -7 9 -1 2 -3 -4 1Z" fill="#ffb576"/>
+            <circle cx="2" cy="2" r="2.5" fill="#4f2845"/><circle cx="-4" cy="-2" r="1.6" fill="#71354a"/>
+          </g></g></g>"""
+
+
 def captions():
     yield """<g fill="#d6ccff">
       <text class="small" x="188" y="66">COSMIC OBSERVATORY</text>
@@ -293,7 +353,7 @@ def build_svg():
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title-text description">',
         '<title id="title-text">Neural Network · Lê Tấn Vĩ · TanVi3001</title>',
         '<desc id="description">35 neurons orbit in five layers around a moving Sun, five planets and a moon. '
-        'Cyan signals travel forward and pink gradients propagate back.</desc>',
+        'A little rocket and meteors pass around the network. Cyan signals travel forward and pink gradients propagate back.</desc>',
         *definitions(COLORS), *materials(), '<g clip-path="url(#clip)">', *background(),
     ]
     for i in range(len(LAYERS)):
@@ -301,8 +361,10 @@ def build_svg():
     for i in range(len(LAYERS) - 1):
         parts.extend(animated_links(i, tracks))
     parts.extend(solar_system())
+    parts.extend(flyby())
     for i, layer in enumerate(tracks):
         parts.extend(neurons(i, layer))
+
     parts.extend(captions())
     parts.append(build_magical_border(WIDTH, HEIGHT, 24, firefly_dur=ROTATION))
     parts.append("</g>\n</svg>")
