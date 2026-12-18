@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/decision-tree-3d.svg?v=12" width="100%" alt="XGBoost — Three decision trees trace a sample from root to leaf and combine their predictions" />
+  <img src="assets/stellar-phoenix.webp" width="100%" alt="Diffusion Model — Stellar Phoenix dissolves into stardust and reforms from the heart to the wingtips" />
 </p>
 
 <p align="center">
