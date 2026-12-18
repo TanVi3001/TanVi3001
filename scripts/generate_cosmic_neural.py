@@ -6,8 +6,8 @@ import math
 import random
 from pathlib import Path
 
-from cosmic_svg import HEIGHT, PALETTE, PERIOD, WIDTH, animate, definitions, flare, sky
-from generate_purple_theme import build_magical_border
+import python_frame
+from cosmic_svg import PALETTE, PERIOD, WIDTH, animate, definitions, flare, sky
 
 CX, CY = WIDTH // 2, 411
 FOCAL = 4800
@@ -194,16 +194,16 @@ def background():
       <path d="M0 696 Q640 610 1280 696" stroke-dasharray="2 8"/>
     </g>"""
     rng = random.Random(35)
-    for x, y, tilt, tint in [(201, 167, -27, "ice"), (1084, 165, 25, "rose")]:
-        yield f'<g transform="translate({x} {y}) rotate({tilt}) scale(1 .45)">'
-        yield flare(0, 0, tint, 99, 97, .84)
-        yield '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="43.2s" repeatCount="indefinite"/>'
-        for i in range(230):
-            radius = 73 * rng.random()**1.55
-            a = i * math.pi + radius * .11 + rng.gauss(0, .24)
-            yield (f'<circle cx="{radius*math.cos(a):.1f}" cy="{radius*math.sin(a):.1f}" '
-                   f'r="{rng.uniform(.6, 2):.1f}" fill="{COLORS[tint][0]}" opacity="{1-radius/88:.2f}"/>')
-        yield '<circle r="6" fill="white"/></g></g>'
+    x, y, tilt, tint = 1084, 165, 25, "rose"
+    yield f'<g transform="translate({x} {y}) rotate({tilt}) scale(1 .45)">'
+    yield flare(0, 0, tint, 99, 97, .84)
+    yield '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="43.2s" repeatCount="indefinite"/>'
+    for i in range(230):
+        radius = 73 * rng.random()**1.55
+        a = i * math.pi + radius * .11 + rng.gauss(0, .24)
+        yield (f'<circle cx="{radius*math.cos(a):.1f}" cy="{radius*math.sin(a):.1f}" '
+               f'r="{rng.uniform(.6, 2):.1f}" fill="{COLORS[tint][0]}" opacity="{1-radius/88:.2f}"/>')
+    yield '<circle r="6" fill="white"/></g></g>'
 
     # Reflect each orbit on a common surface above the planetary horizon.
     for (_, x, radius, tint), label in zip(LAYERS, ("INPUT", "HIDDEN 01", "HIDDEN 02", "HIDDEN 03", "OUTPUT")):
@@ -234,10 +234,10 @@ def materials():
 
 def captions():
     yield """<g fill="#d6ccff">
-      <text class="small" x="188" y="66">COSMIC OBSERVATORY</text>
+      <text class="small" x="304" y="66">OBSERVATORY</text>
       <text class="small" x="1092" y="66">5 LAYERS · 35 NODES</text>
       <text x="640" y="82" font-size="59" letter-spacing="-2" font-weight="700" fill="url(#title)">Neural Network</text>
-      <path d="M316 60H401 M879 60H964" stroke="#a691fc" opacity=".55"/>
+      <path d="M381 60H401 M879 60H964" stroke="#a691fc" opacity=".55"/>
       <use href="#star" x="401" y="60"/><use href="#star" x="879" y="60"/>
       <text class="small" x="640" y="818">TANVI3001</text>
       <text class="small" x="151" y="818" fill="#acffff">FORWARD</text>
@@ -251,12 +251,15 @@ def build_svg():
     tracks = [[trajectory(i, j) for j in range(count)]
               for i, (count, *_) in enumerate(LAYERS)]
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title-text description">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{python_frame.WIDTH}" height="{python_frame.HEIGHT}" '
+        f'viewBox="{python_frame.VIEWBOX}" role="img" aria-labelledby="title-text description">',
         '<title id="title-text">Neural Network · Lê Tấn Vĩ · TanVi3001</title>',
-        '<desc id="description">35 neurons orbit in five layers around a golden planet. '
+        '<desc id="description">A dark python frames the observatory. 35 neurons orbit in five layers around a golden planet. '
         'Cyan signals travel forward and pink gradients propagate back.</desc>',
-        *definitions(COLORS), *materials(), '<g clip-path="url(#clip)">', *background(),
+        *definitions(COLORS), *materials(), *python_frame.materials(),
+        f'<rect x="{python_frame.X}" y="{python_frame.Y}" width="{python_frame.WIDTH}" '
+        f'height="{python_frame.HEIGHT}" rx="64" fill="#060313"/>',
+        '<g clip-path="url(#clip)">', *background(),
     ]
     for i in range(len(LAYERS)):
         parts.extend(hoop(i))
@@ -266,8 +269,10 @@ def build_svg():
     for i, layer in enumerate(tracks):
         parts.extend(neurons(i, layer))
     parts.extend(captions())
-    parts.append(build_magical_border(WIDTH, HEIGHT, 24, firefly_dur=ROTATION))
-    parts.append("</g>\n</svg>")
+    parts.append("</g>")
+    parts.extend(python_frame.body())
+    parts.extend(python_frame.head())
+    parts.append("</svg>")
     return "\n".join(parts)
 
 
