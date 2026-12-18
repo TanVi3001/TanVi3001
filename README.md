@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/stellar-phoenix.webp" width="100%" alt="Diffusion Model — Stellar Phoenix dissolves into stardust and reforms from the heart to the wingtips" />
+  <img src="assets/stellar-phoenix.webp?v=2" width="100%" alt="Diffusion Model — Stardust forms a phoenix, transforms into a jade dragon chasing a golden pearl, then returns to dust" />
 </p>
 
 <p align="center">
