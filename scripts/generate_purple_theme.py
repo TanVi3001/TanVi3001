@@ -289,16 +289,31 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
             f'</polygon>'
         )
 
+    # A grid of attention weights on the upper glass slice.
+    weights = []
+    for i in range(7):
+        for j in range(7):
+            x, y = (i - 3) * 9, (j - 3) * 9
+            cell = [cube_pt(x + a, y + b, 12) for a, b in [(-3,-3),(3,-3),(3,3),(-3,3)]]
+            peak = .8 if i == j or (i + 2*j) % 5 == 0 else .25
+            weights.append(
+                f'<polygon points="{pstr(cell)}" fill="#a5faff" opacity=".15">'
+                f'<animate attributeName="opacity" values=".06;{peak};.06" dur="3s" '
+                f'begin="{-0.23*(i+j):.2f}s" repeatCount="indefinite"/></polygon>'
+            )
     return f"""
-  <!-- Top-Tier 3D ML Visualization: Loss Landscape + Transformer Tensor Cube -->
   <g>
-    <!-- Tilted Astronomical Halo Ring -->
     <g transform="translate({cx:.1f} {cy - 10:.1f}) rotate(-16)">
-      <ellipse cx="0" cy="0" rx="126" ry="42" fill="none" stroke="#8b5cf6" stroke-width="1.1" stroke-dasharray="5 8" opacity=".52"/>
-      <circle cx="126" cy="0" r="3" fill="#bae6fd" filter="url(#emblemGlow)">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      <ellipse rx="122" ry="43" fill="none" stroke="#b28dff" stroke-width=".75" stroke-dasharray="3 6" opacity=".62"/>
+      <circle r="2.6" fill="#b5f7ff" filter="url(#emblemGlow)">
+        <animateMotion path="M122 0 A122 43 0 1 1 -122 0 A122 43 0 1 1 122 0" dur="12s" repeatCount="indefinite"/>
       </circle>
     </g>
+    <path d="M{cx} 158 V{min_y}" stroke="#e7cdff" stroke-width="1" stroke-dasharray="2 4" opacity=".68"/>
+    <circle cx="{cx}" cy="163" r="2" fill="white" filter="url(#emblemGlow)">
+      <animate attributeName="cy" values="165;{min_y}" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
 
     <!-- 3D Loss Landscape Mesh -->
     <g filter="url(#emblemGlow)">
@@ -326,6 +341,7 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
       <line x1="{t_n[0]:.1f}" y1="{t_n[1]:.1f}" x2="{b_n[0]:.1f}" y2="{b_n[1]:.1f}" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
       <!-- Internal Multi-Head Attention Slices -->
       {"".join(slices_svg)}
+      {"".join(weights)}
       <!-- Front Cube Faces (Translucent Glass) -->
       <polygon points="{pstr([t_n, t_e, t_s, t_w])}" fill="#a855f7" fill-opacity=".14" stroke="#e9d5ff" stroke-width="1.3"/>
       <polygon points="{pstr([t_w, t_s, b_s, b_w])}" fill="#7c3aed" fill-opacity=".16" stroke="#c084fc" stroke-width="1.2"/>
@@ -336,14 +352,37 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
       <circle cx="{b_s[0]:.1f}" cy="{b_s[1]:.1f}" r="2.2" fill="#f0abfc"/>
     </g>
 
-    <text x="{cx:.1f}" y="274" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   </g>"""
 
 
 def build_about_card() -> str:
-    border = build_magical_border(1200, 316, 18, corner_scale=0.92, compact=False, firefly_dur=13.0)
-    emblem_3d = build_3d_ml_emblem(1020.0, 166.0)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-label="About Me — Lê Tấn Vĩ">
+    import random
+
+    height = 592
+    border = build_magical_border(1200, height, 18, corner_scale=1.15, compact=False, firefly_dur=13.0)
+    emblem_3d = build_3d_ml_emblem().strip()
+    rng = random.Random(3001)
+    stars = []
+    for _ in range(155):
+        x, y = rng.randrange(685, 1184), rng.randrange(24, 514)
+        stars.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.6):.1f}" opacity="{rng.uniform(.18,.8):.2f}" fill="#d5e3ff"/>')
+    rows = [
+        ("{accent} passionate about AI, Deep Learning,", "Data Science, and real-world ML", "UIT Student"),
+        ("Main interests: {accent}", "Data Analytics", "Deep Learning, Computer Vision,"),
+        ("Exploring {accent} and", "Fly Brain / Drosophila modeling", "Large Language Models (LLMs)"),
+        ("Building &amp; experimenting with {accent} and", "high-performance systems", "SolMEV"),
+        ("Strengths: {accent}", "Team Collaboration", "Problem Solving, Logical Thinking,"),
+        ("Mission: Build useful projects", "and grow into a strong {accent}", "AI Engineer"),
+    ]
+    body = []
+    for i, (first, second, highlight) in enumerate(rows):
+        y = 139 + 74 * i
+        color = ["#a6eeff", "#b5d4ff", "#cebcff", "#f0aeff", "#d4bcff", "#a6eeff"][i]
+        body.append(f'<path transform="translate(64 {y-8})" fill="{color}" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>')
+        accent = f'<tspan font-weight="700" fill="{color}">{highlight}</tspan>'
+        for offset, line in [(0, first), (30, second)]:
+            body.append(f'<text x="88" y="{y+offset}">{line.format(accent=accent)}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-label="About Me — Lê Tấn Vĩ">
   <defs>
     <radialGradient id="cardBg" cx="25%" cy="30%" r="85%">
       <stop offset="0%" stop-color="#190b38"/>
@@ -369,35 +408,24 @@ def build_about_card() -> str:
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <style>
-    .syn-flow{{stroke-dasharray:4 7;animation:syn 1.05s linear infinite}}
-    .syn-rev{{stroke-dasharray:3 9;animation:synr 1.45s linear infinite}}
-    @keyframes syn{{to{{stroke-dashoffset:-22}}}}
-    @keyframes synr{{to{{stroke-dashoffset:24}}}}
-  </style>
-  <rect x="2" y="2" width="1196" height="312" rx="18" fill="url(#cardBg)"/>
-  <ellipse cx="1028" cy="160" rx="145" ry="125" fill="url(#orbGlow)" filter="url(#orbBlur)">
-    <animate attributeName="rx" values="135;160;135" dur="4.2s" repeatCount="indefinite"/>
-  </ellipse>
-  <!-- Twinkling Stardust -->
-  <circle cx="912" cy="58" r="1.8" fill="#e9d5ff"><animate attributeName="opacity" values=".2;1;.2" dur="2.6s" repeatCount="indefinite"/></circle>
-  <circle cx="1138" cy="76" r="2.0" fill="#f5d0fe"><animate attributeName="opacity" values=".2;1;.2" dur="3.3s" begin="-1.1s" repeatCount="indefinite"/></circle>
-  <circle cx="894" cy="252" r="1.9" fill="#bae6fd"><animate attributeName="opacity" values=".2;1;.2" dur="3.0s" begin="-0.6s" repeatCount="indefinite"/></circle>
-  <circle cx="1142" cy="248" r="2.1" fill="#e9d5ff"><animate attributeName="opacity" values=".2;1;.2" dur="2.5s" begin="-1.8s" repeatCount="indefinite"/></circle>
-  <circle cx="965" cy="272" r="1.4" fill="#f0abfc"><animate attributeName="opacity" values=".25;1;.25" dur="3.6s" begin="-0.9s" repeatCount="indefinite"/></circle>
-  {emblem_3d}
-  <text x="56" y="54" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">ABOUT ME</text>
-  <line x1="56" y1="68" x2="860" y2="68" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
-  <circle cx="56" cy="68" r="2.4" fill="#f0abfc">
-    <animate attributeName="cx" values="56;860;56" dur="6s" repeatCount="indefinite"/>
-  </circle>
-  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17.5" fill="#ede9fe">
-    <text x="56" y="102"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> <tspan font-weight="700" fill="#ffffff">UIT Student</tspan> passionate about <tspan font-weight="700" fill="#d8b4fe">AI, Deep Learning, Data Science, and real-world ML</tspan></text>
-    <text x="56" y="138"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Main interests: <tspan font-weight="700" fill="#d8b4fe">Deep Learning, Computer Vision, Data Analytics</tspan></text>
-    <text x="56" y="174"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Exploring <tspan font-weight="700" fill="#d8b4fe">Large Language Models (LLMs)</tspan> and <tspan font-weight="700" fill="#d8b4fe">Fly Brain / Drosophila modeling</tspan></text>
-    <text x="56" y="210"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Building &amp; experimenting with <tspan font-weight="700" fill="#f0abfc">SolMEV</tspan> and high-performance systems</text>
-    <text x="56" y="246"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Strengths: <tspan font-weight="700" fill="#d8b4fe">Problem Solving, Logical Thinking, Team Collaboration</tspan></text>
-    <text x="56" y="282"><tspan fill="#c4b5fd" font-weight="700">✦</tspan> Mission: Build useful projects and grow into a strong <tspan font-weight="700" fill="#ffffff">AI Engineer</tspan></text>
+  <rect x="2" y="2" width="1196" height="{height-4}" rx="18" fill="url(#cardBg)"/>
+  <ellipse cx="940" cy="245" rx="280" ry="260" fill="url(#orbGlow)" opacity=".7"/>
+  <ellipse cx="940" cy="418" rx="196" ry="39" fill="url(#orbGlow)"/>
+  {"".join(stars)}
+  <g transform="translate(942 286) scale(1.85) translate(-1020 -166)">
+    {emblem_3d}
+  </g>
+  <text x="942" y="510" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="54" y="82" font-size="44" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
+    <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
+    <path fill="#debfff" d="M672 55 Q673 66 684 67 Q673 68 672 79 Q671 68 660 67 Q671 66 672 55"/>
+    <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
+      <animate attributeName="cx" values="328;672;328" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <g font-size="24" fill="#eeeaff">
+      {"".join(body)}
+    </g>
   </g>
   {border}
 </svg>"""

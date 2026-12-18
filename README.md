@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/about-card.svg?v=4" width="100%" alt="About Me — Lê Tấn Vĩ" />
+  <img src="assets/about-card.svg?v=5" width="100%" alt="About Me — Lê Tấn Vĩ" />
 </p>
 
 <p align="center">
