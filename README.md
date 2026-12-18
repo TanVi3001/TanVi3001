@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://tanvi3001.github.io/">
-    <img src="assets/neural-hero-3d.svg?v=10" width="100%" alt="3D Neural Network with an animated Sun and five orbiting planets — Lê Tấn Vĩ (@TanVi3001)" />
+    <img src="assets/neural-hero-3d.svg?v=11" width="100%" alt="3D Neural Network with an animated Sun and five orbiting planets — Lê Tấn Vĩ (@TanVi3001)" />
   </a>
 </p>
 

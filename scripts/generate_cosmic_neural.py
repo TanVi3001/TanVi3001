@@ -288,24 +288,43 @@ def flyby():
         <stop stop-color="#ff4682" stop-opacity="0"/><stop offset=".7" stop-color="#ff8053"/>
         <stop offset="1" stop-color="#fff6a3"/>
       </linearGradient>
+      <linearGradient id="canopy" x1=".2" x2=".6" y2="1">
+        <stop stop-color="#fff"/><stop offset=".32" stop-color="#52faff"/>
+        <stop offset=".68" stop-color="#168edd"/><stop offset="1" stop-color="#252876"/>
+      </linearGradient>
+      <g id="wing">
+        <path d="M14 -4 L-17 -20 -23 -20 -15 -9 -19 -3Z"
+              fill="url(#hull)" stroke="#d2ddff" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M-20 -18 L-12 -8 6 -5 -9 -12Z" fill="#6255b1"/>
+        <path d="M-22 -20L-14 -19 -8 -14 -19 -16Z" fill="#ff587a"/>
+        <path d="M-19 -20L12 -5" stroke="#f6ffff" stroke-width="2" stroke-dasharray="10 40">
+          <animate attributeName="stroke-dashoffset" values="10;10;-35;-35" keyTimes="0;.43;.65;1"
+                   dur="{ROTATION / 4}s" begin="-3.6s" repeatCount="indefinite"/>
+        </path>
+        <g transform="translate(-21 -6)">
+          {flare(-4, 0, "ice", 17, 8)}
+          <path d="M0 -3.5L-23 0 0 3.5Z" fill="url(#jet)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;.7 .85;1 1" dur=".3s" repeatCount="indefinite"/>
+          </path>
+          <path d="M0 -1.6L-12 0 0 1.6Z" fill="#efffff"/>
+          <path d="M0 -3H9L12 3H0Z" fill="#4e5698" stroke="#a6ccff"/>
+          <path d="M0 -3V3" stroke="#97ffff" stroke-width="2.4"/>
+        </g>
+      </g>
     </defs>
     <g id="shuttle">
       <animateMotion path="{course}" rotate="auto" dur="{ROTATION}s" begin="-19.8s" repeatCount="indefinite"/>
-      <g transform="translate(-22 0)">
-        {flare(-9, 0, "ice", 28, 13)}
-        <path d="M0 -5 Q-10 -5 -44 0 Q-10 5 0 5Z" fill="url(#jet)">
-          <animateTransform attributeName="transform" type="scale" values="1 1;.72 .8;1 1" dur=".24s" repeatCount="indefinite"/>
-        </path>
-        <path d="M0 -2L-21 0 0 2Z" fill="#edffff"/>
+      <g transform="scale(.64)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" dur="{ROTATION / 4}s" begin="-3.6s"
+            values="1 1;1 1;1 .65;1 1;1 1" keyTimes="0;.32;.55;.8;1" repeatCount="indefinite"/>
+          <use href="#wing"/><use href="#wing" transform="scale(1 -1)"/>
+        </g>
+        <path d="M-16 -5 Q0 -11 27 0 Q0 11 -16 5 L-11 0Z"
+              fill="url(#hull)" stroke="#e6f3ff" stroke-width="1.2"/>
+        <path d="M-7 0 Q-4 -10 14 0 Q-4 10 -7 0Z" fill="url(#canopy)" stroke="#222957" stroke-width="1.8"/>
+        <path d="M-20 0 L-10 -3 -6 0 -10 3Z" fill="#ff637c"/>
       </g>
-      <path d="M-21 -6H-12V6H-21L-24 7V-7Z" fill="#7867cb" stroke="#bbebff"/>
-      <path d="M5 -8 Q-6 -21 -22 -18 L-14 -5V5L-22 18 Q-6 21 5 8Z"
-            fill="#fa4771" stroke="#ffb3ca" stroke-width="1.4"/>
-      <path d="M-17 -8 Q7 -18 26 0 Q7 18 -17 8Z" fill="url(#hull)" stroke="#f7f5ff"/>
-      <path d="M14 -8Q22 -5 26 0Q22 5 14 8Q18 0 14 -8" fill="#ff5167"/>
-      <circle cx="3" r="6.8" fill="#272463" stroke="white" stroke-width="1.3"/>
-      <circle cx="3" r="5" fill="url(#iceBall)"/>
-      <path d="M-21 0L-9 -3 -4 0 -9 3Z" fill="#f33968"/>
     </g>"""
 
     # Vary the size and phase of each rock. Trails follow the path tangent.
@@ -353,7 +372,7 @@ def build_svg():
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title-text description">',
         '<title id="title-text">Neural Network · Lê Tấn Vĩ · TanVi3001</title>',
         '<desc id="description">35 neurons orbit in five layers around a moving Sun, five planets and a moon. '
-        'A little rocket and meteors pass around the network. Cyan signals travel forward and pink gradients propagate back.</desc>',
+        'A small twin-engine shuttle and meteors pass around the network. Cyan signals travel forward and pink gradients propagate back.</desc>',
         *definitions(COLORS), *materials(), '<g clip-path="url(#clip)">', *background(),
     ]
     for i in range(len(LAYERS)):
