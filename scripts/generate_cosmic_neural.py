@@ -133,11 +133,36 @@ def animated_links(layer, tracks):
                           back, back + .07, back + HOP - .07, back + HOP, PERIOD]) + '</path>')
 
 
+# Closest approaches in seconds along the paced shuttle course, indexed by
+# layer and neuron. Recheck these cues when changing the route or camera.
+PASS_TIMES = (
+    {3: 16.4, 4: 17.9, 5: 19.6},
+    {4: 14.3, 5: 0, 6: .2},
+    {5: 1.8},
+    {3: 3.6, 4: 10.8},
+    {1: 5.7, 2: 7.3, 3: 8.5},
+)
+
+
+def electric_pulse(arrival):
+    phase = (ROTATION - arrival) % ROTATION
+    yield ('<g class="charge" opacity="0">'
+           + animate("opacity", [0, 1, .65, 0, 0], [0, .11, .28, .72, ROTATION], ROTATION, phase)
+           + flare(0, 0, "ice", 36, 36)
+           + '<circle r="10" fill="#edffff" opacity=".7"/>')
+    for angle in (0, 180):
+        yield (f'<g transform="rotate({angle})"><g>'
+               + animate("scale", [.74, 1, 1.42, 1.42], [0, .12, .72, ROTATION], ROTATION, phase)
+               + '<path d="M-16 1L-12 -5 -14 -9 -6 -10 -2 -17 4 -12 10 -13 11 -8 17 -4" '
+                 'fill="none" stroke="#a1ffff" stroke-width="1.6" stroke-linejoin="round"/></g></g>')
+    yield '</g>'
+
+
 def neurons(layer, tracks):
     tint = LAYERS[layer][3]
     forward = FORWARD + layer * HOP
     back = BACKWARD + (len(LAYERS) - 1 - layer) * HOP
-    for track in tracks:
+    for index, track in enumerate(tracks):
         points = [point(p) for p in track]
         sizes = [round(p[2], 3) for p in track]
         yield (f'<g class="neuron" transform="translate({points[0]})">'
@@ -151,6 +176,8 @@ def neurons(layer, tracks):
                              [0, arrival-.14, arrival, arrival+.22, PERIOD])
                    + animate("r", [11, 11, 21, 21], [0, arrival-.14, arrival+.22, PERIOD])
                    + '</circle>')
+        if index in PASS_TIMES[layer]:
+            yield from electric_pulse(PASS_TIMES[layer][index])
         yield '</g></g>'
 
 
@@ -221,10 +248,65 @@ def solar_system():
     yield '</g></g>'
 
 
+def meteor_showers():
+    """Scatter brief clusters across a long, reproducible SVG loop."""
+    rng = random.Random(301)
+    duration = 4 * ROTATION
+    for burst in range(12):
+        start = burst * PERIOD + rng.uniform(.1, 3.6)
+        origin = rng.randint(400, 1250)
+        angle = rng.randint(143, 159)
+        for _ in range(rng.randint(3, 5)):
+            delay = start + rng.uniform(0, 1.4)
+            length = rng.randint(43, 104)
+            travel = rng.randint(210, 440)
+            life = rng.uniform(.88, 1.65)
+            x = origin + rng.randint(-105, 105)
+            y = rng.randint(106, 230)
+            yield (f'<g transform="translate({x} {y}) rotate({angle})"><g class="comet" opacity="0">'
+                   + animate("translate", ["0 0", f"{travel} 0", f"{travel} 0"],
+                             [0, life, duration], duration, duration - delay)
+                   + animate("opacity", [0, .93, .55, 0, 0],
+                             [0, life*.3, life*.68, life, duration], duration, duration - delay)
+                   + f'<path d="M-{length} 0 L0 -1.25 V1.25Z" fill="url(#trail)"/>'
+                   + flare(0, 0, "ice", 12, 8)
+                   + '<circle r="1.75" fill="white"/></g></g>')
+
+
+def black_hole():
+    """Draw the distant and near portions of a lensed accretion disk."""
+    yield '<g id="black-hole" transform="translate(196 158) rotate(-16)">'
+    yield flare(0, 0, "iris", 116, 85)
+    yield flare(0, 0, "rose", 94, 25)
+    yield """<defs>
+      <linearGradient id="plasma">
+        <stop stop-color="#906bff" stop-opacity="0"/><stop offset=".24" stop-color="#8ae4ff"/>
+        <stop offset=".43" stop-color="#fff5ff"/><stop offset=".7" stop-color="#ffa1e0"/>
+        <stop offset="1" stop-color="#e651ff" stop-opacity="0"/>
+      </linearGradient></defs>
+      <g stroke="url(#plasma)" fill="none">
+        <path d="M-86 0 C-19 0 -36 -34 0 -34 S19 0 86 0" opacity=".36" stroke-width="3"/>
+        <path d="M-86 0 C-18 0 -32 -28 0 -28 S18 0 86 0" stroke-width="3.6"/>
+        <path d="M-83 1 C-24 1 -28 27 0 27 S24 1 83 1" opacity=".6" stroke-width="2"/>
+        <circle r="23" fill="#02010b" stroke-width="2.8"/>
+        <circle r="21.5" stroke="#fff4ed" stroke-width=".85"/>
+      </g>"""
+    for i in range(6):
+        size = 51 + i * 7
+        yield (f'<path d="M-{size} 0 Q0 {4+i*2} {size} 0" fill="none" stroke="url(#plasma)" '
+               f'stroke-width="{2.5-i*.3:.1f}" opacity="{1-i*.12:.2f}" pathLength="100" '
+               'stroke-dasharray="26 2 14 1 7 2 36 2 8 2">'
+               + animate("stroke-dashoffset", [0, -100], duration=round(2.4 + i*.6, 1))
+               + '</path>')
+    yield flare(-30, 0, "ice", 32, 9, .72)
+    yield '</g>'
+
+
 def background():
     stars = [(67, 214, .9, "ice"), (362, 135, .9, "ice"), (934, 148, 1.1, "rose"),
              (1212, 223, .8, "rose"), (88, 658, 1.12, "ice"), (1222, 642, 1.25, "iris")]
-    yield from sky(seed=35, stars=stars, horizon=False)
+    yield from sky(seed=35, stars=stars, horizon=False, drift=True)
+    yield from meteor_showers()
     yield flare(CX, 715, "iris", 995, 146, .61)
     yield """<path d="M-5 743 Q640 628 1285 743 V895 H-5Z" fill="url(#horizon)" stroke="#beadff" stroke-width="2"/>
     <g stroke="#b092ff" fill="none" opacity=".34">
@@ -232,16 +314,17 @@ def background():
       <path d="M0 696 Q640 610 1280 696" stroke-dasharray="2 8"/>
     </g>"""
     rng = random.Random(35)
-    for x, y, tilt, tint in [(201, 167, -27, "ice"), (1084, 165, 25, "rose")]:
-        yield f'<g transform="translate({x} {y}) rotate({tilt}) scale(1 .45)">'
-        yield flare(0, 0, tint, 99, 97, .84)
-        yield '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="43.2s" repeatCount="indefinite"/>'
-        for i in range(230):
-            radius = 73 * rng.random()**1.55
-            a = i * math.pi + radius * .11 + rng.gauss(0, .24)
-            yield (f'<circle cx="{radius*math.cos(a):.1f}" cy="{radius*math.sin(a):.1f}" '
-                   f'r="{rng.uniform(.6, 2):.1f}" fill="{COLORS[tint][0]}" opacity="{1-radius/88:.2f}"/>')
-        yield '<circle r="6" fill="white"/></g></g>'
+    yield from black_hole()
+    x, y, tilt, tint = 1084, 165, 25, "rose"
+    yield f'<g transform="translate({x} {y}) rotate({tilt}) scale(1 .45)">'
+    yield flare(0, 0, tint, 99, 97, .84)
+    yield '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="43.2s" repeatCount="indefinite"/>'
+    for i in range(230):
+        radius = 73 * rng.random()**1.55
+        a = i * math.pi + radius * .11 + rng.gauss(0, .24)
+        yield (f'<circle cx="{radius*math.cos(a):.1f}" cy="{radius*math.sin(a):.1f}" '
+               f'r="{rng.uniform(.6, 2):.1f}" fill="{COLORS[tint][0]}" opacity="{1-radius/88:.2f}"/>')
+    yield '<circle r="6" fill="white"/></g></g>'
 
     # Reflect each orbit on a common surface above the planetary horizon.
     for (_, x, radius, tint), label in zip(LAYERS, ("INPUT", "HIDDEN 01", "HIDDEN 02", "HIDDEN 03", "OUTPUT")):
@@ -372,7 +455,7 @@ def build_svg():
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title-text description">',
         '<title id="title-text">Neural Network · Lê Tấn Vĩ · TanVi3001</title>',
         '<desc id="description">35 neurons orbit in five layers around a moving Sun, five planets and a moon. '
-        'A small twin-engine shuttle and meteors pass around the network. Cyan signals travel forward and pink gradients propagate back.</desc>',
+        'A shuttle triggers electric pulses beneath meteor showers and a small black hole. Cyan signals travel forward and pink gradients propagate back.</desc>',
         *definitions(COLORS), *materials(), '<g clip-path="url(#clip)">', *background(),
     ]
     for i in range(len(LAYERS)):

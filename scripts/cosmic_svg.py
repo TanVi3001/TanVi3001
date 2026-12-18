@@ -79,16 +79,23 @@ def flare(x, y, tint, w, h, opacity=1):
             f'fill="url(#{tint}Glow)" opacity="{opacity}"/>')
 
 
-def sky(*, seed=3001, stars=None, horizon=True):
+def sky(*, seed=3001, stars=None, horizon=True, drift=False):
     rng = random.Random(seed)
     yield '<rect width="1280" height="860" fill="url(#sky)"/>'
     # A band of nebulae and a denser star field across the ecliptic.
     for i in range(45):
+        if drift and i % 15 == 0:
+            # Three cloud banks move at different depths, independently of the stars.
+            yield '<g class="nebula">'
+            yield animate("translate", ["-66 14", "0 -14", "66 -14", "0 14", "-66 14"],
+                          duration=(24, 36, 48)[i // 15], phase=i)
         x = rng.randint(0, WIDTH)
         y = round(502 - .28 * x + rng.gauss(0, 49))
         tint = rng.choice(["iris", "iris", "rose" if x > 650 else "ice"])
         yield (f'<g transform="translate({x} {y}) rotate(-18)">'
                + flare(0, 0, tint, rng.randint(145, 420), rng.randint(44, 157), .12) + '</g>')
+        if drift and i % 15 == 14:
+            yield '</g>'
     colors = ("#d7caff", "#ffffff", "#9adfff", "#ffddf7")
     for i in range(8):
         yield f'<g fill="{colors[i % len(colors)]}">'
