@@ -16,7 +16,7 @@
   <line x1="40" y1="62" x2="540" y2="62" stroke="#7c3aed" stroke-width="1.2" opacity=".55"/>
 
   <!-- Column 1: Total Contributions -->
-  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">2,262</text>
+  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">2,263</text>
   <text x="115" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="16" font-weight="600" fill="#d8b4fe">Total Contributions</text>
   <text x="115" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#b9aaca">2025-12-14 <tspan x="115" dy="19">→ Present</tspan></text>
 
