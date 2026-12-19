@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import urllib.request
@@ -14,7 +15,7 @@ from generate_purple_theme import build_magical_border
 USERNAME = os.environ.get("GITHUB_USER", "TanVi3001")
 WIDTH = 1200
 HEIGHT = 420
-DUR = 32.0
+DUR = 18.0
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 # 3D Oblique-Isometric basis vectors
@@ -165,13 +166,11 @@ def build_prism(col: int, row: int, level: int, t_hit: float | None = None) -> s
     glow_attr = ' filter="url(#cubeGlow)"' if has_glow else ""
     anim = ""
     if level > 0 and t_hit is not None:
-        # Clamp keyTimes strictly increasing inside [0, 1]
-        t0_k = max(0.002, min(0.91, t_hit))
-        t1_k = min(0.925, t0_k + 0.012)
+        # Fade to a readable afterimage, then recharge before the next lap.
         anim = (
-            f'<animate attributeName="opacity" '
-            f'keyTimes="0;{t0_k:.4f};{t1_k:.4f};0.945;1" '
-            f'values="1;1;0;0;1" dur="{DUR:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" begin="{(t_hit-1)*DUR:.4f}s" '
+            f'keyTimes="0;.015;.14;.28;1" values="1;.24;.24;1;1" '
+            f'dur="{DUR}s" repeatCount="indefinite"/>'
         )
 
     return (
@@ -184,50 +183,95 @@ def build_prism(col: int, row: int, level: int, t_hit: float | None = None) -> s
     )
 
 
-def build_cyber_snake_head() -> str:
-    """Sleek faceted 3D cyber-crystal serpent head pointing +X (0 deg) so rotate() aligns with velocity."""
-    return (
-        '<g filter="url(#snakeGlow)">'
-        # Outer energy aura
-        '<polygon points="15,0 3,-10 -10,-8 -13,0 -10,8 3,10" fill="#a855f7" opacity=".30"/>'
-        # Main faceted cyber-armor shell pointing right (+X)
-        '<polygon points="13,0 2,-8 -9,-6 -11,0 -9,6 2,8" fill="#1b0938" stroke="#f0abfc" stroke-width="1.35"/>'
-        # Top crystal ridge
-        '<polygon points="11,0 0,-4.5 -7,0 0,4.5" fill="#9333ea" stroke="#fdf4ff" stroke-width=".8"/>'
-        # Twin glowing eyes near the front snout
-        '<ellipse cx="3.5" cy="-3.4" rx="2.2" ry="1.3" fill="#ffffff"/>'
-        '<ellipse cx="3.5" cy="3.4" rx="2.2" ry="1.3" fill="#ffffff"/>'
-        '<circle cx="4.0" cy="-3.4" r="1.1" fill="#38bdf8"/>'
-        '<circle cx="4.0" cy="3.4" r="1.1" fill="#38bdf8"/>'
-        # Energy snout core
-        '<circle cx="9.2" cy="0" r="1.6" fill="#fdf4ff"/>'
-        '</g>'
-    )
+def serpent_route(cols: int) -> list[tuple[float, float]]:
+    """Two rolling passes joined by semicircles in the tilted board plane."""
+    length = (cols - 1) * UX
+    points = []
+
+    def add(x: float, y: float) -> None:
+        points.append((OX + 42 + x, OY + 16 + y + x * UY / UX))
+
+    for direction in (1, -1):
+        for i in range(cols * 5):
+            t = i / (cols * 5)
+            x = length * (t if direction == 1 else 1 - t)
+            wave = math.sin(8 * math.pi * t) * math.sin(math.pi * t) ** .5
+            add(x, direction * (-36 + 28 * wave))
+        for i in range(32):
+            a = math.pi * i / 32
+            add((length if direction == 1 else 0) + direction * 36 * math.sin(a),
+                -direction * 36 * math.cos(a))
+    return points + points[:1]
 
 
-def build_cyber_snake_segment(idx: int, total: int) -> str:
-    """Overlapping faceted 3D cyber-scale segment tapering toward the tail."""
-    t = idx / max(1, total - 1)
-    s = 1.15 - 0.58 * t
-    op = 0.98 - 0.48 * t
-    fill = "#7c3aed" if idx % 2 == 1 else "#a855f7"
-    stroke = "#f5d0fe" if idx < 7 else "#c084fc"
-    return (
-        f'<g transform="scale({s:.2f})" opacity="{op:.2f}">'
-        f'<polygon points="0,-8.5 9.5,0 0,8.5 -9.5,0" fill="#190833" stroke="{stroke}" stroke-width="1.15"/>'
-        f'<polygon points="0,-5.2 5.8,0 0,5.2 -5.8,0" fill="{fill}" stroke="#fdf4ff" stroke-opacity=".62" stroke-width=".65"/>'
-        f'</g>'
-    )
+def build_serpent(length: float) -> str:
+    # Distance lags keep each overlapping scale behind the head, even across the seam.
+    def follow(distance: float, shape: str) -> str:
+        begin = DUR * (distance / length - 1)
+        return (f'<g><animateMotion dur="{DUR}s" begin="{begin:.5f}s" rotate="auto" '
+                f'repeatCount="indefinite"><mpath xlink:href="#trail"/></animateMotion>{shape}</g>')
+
+    shadow = []
+    body = []
+    for i in range(54, 0, -1):
+        t = i / 54
+        size = (1 - .9 * t ** 2.4) * (1 + .12 * math.sin(t * math.pi * 2))
+        # Cool neck plates grade into an amethyst tail.
+        accent = f'rgb({int(83 + 166*t)},{int(246 - 133*t)},255)'
+        shadow.append(follow(7 * i, f'<circle r="{size*12:.2f}" fill="#231049"/>'))
+        body.append(follow(7 * i, f"""
+        <g transform="scale(1 {size:.3f})">
+          <path d="M6 -11 Q-5 -11 -13 0 Q-5 11 6 11 L11 0Z" fill="url(#armor)" stroke="#261a5f" stroke-width=".8"/>
+          <path d="M6 -9 Q-4 -9 -11 0 Q-4 9 6 9" fill="none" stroke="{accent}" stroke-width="1.2" opacity=".74"/>
+          <path d="M-11 0L1 -4 9 0 1 4Z" fill="{accent}"/>
+          <path d="M-7 0L2 -1.2 6 0 2 1.2Z" fill="#fff"/>
+          <path d="M-3 -6L3 -9 6 -6Z" fill="white" opacity=".7"/>
+        </g>"""))
+
+    head = """
+    <g transform="scale(1.24)" stroke-linejoin="round">
+      <g stroke="#ff62bc" stroke-width="1.8" fill="none" stroke-linecap="round">
+        <path d="M14 0 Q24 2 29 0 L37 -4 M29 0 L37 4">
+          <animateTransform attributeName="transform" type="scale" values=".75 1;1.15 1;.82 1;1.15 1;.75 1;.75 1" keyTimes="0;.13;.2;.26;.4;1" dur="1.65s" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <path d="M-16 -8 Q-13 -17 -4 -15 L12 -9 Q23 -7 21 0 Q23 7 12 9 L-4 15 Q-13 17 -16 8 L-10 0Z" fill="url(#armor)" stroke="#abfaff" stroke-width="1.4"/>
+      <path d="M-15 -9L-3 -6 12 0 -3 6 -15 9 -8 0Z" fill="#3534ad"/>
+      <path d="M-13 0L-4 -4 10 0 -4 4Z" fill="#53faff"/>
+      <path d="M-9 0L-4 -2 4 0 -4 2Z" fill="white"/>
+      <g id="eye">
+        <path d="M-9 -12 L13 -8 9 -4 0 -5Z" fill="#070428"/>
+        <path d="M-2 -10 Q6 -11 10 -6 Q2 -5 -2 -10" fill="#ffbf35" filter="url(#snakeGlow)"/>
+        <path d="M4 -10L6 -6 3 -7Z" fill="#240832"/>
+        <path d="M-12 -10 L-6 -14 8 -10 -5 -11 0 -6Z" fill="#93efff"/>
+        <ellipse cx="16" cy="-3.5" rx="2" ry="1.3" fill="#120934"/>
+      </g>
+      <use xlink:href="#eye" transform="scale(1 -1)"/>
+    </g>"""
+    return ('<g transform="translate(0 4)" opacity=".82">' + ''.join(shadow) + '</g>'
+            + ''.join(body) + follow(0, head))
 
 
 def build_snake_svg(grid: list[list[int]]) -> str:
     cols = len(grid)
+    route = serpent_route(cols)
+    distances = [0.0]
+    for a, b in zip(route, route[1:]):
+        distances.append(distances[-1] + math.dist(a, b))
+    path = "M" + " ".join(f"{x:.1f},{y:.1f}" for x, y in route)
+
     parts: list[str] = []
     parts.append(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
+        f'<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="3D Isometric Contribution Snake — {USERNAME}">'
     )
-    parts.append("""<defs>
+    parts.append(f"""<defs>
+  <path id="trail" d="{path}"/>
+  <linearGradient id="armor" x1="0" x2="0" y1="0" y2="1">
+    <stop stop-color="#8eefff"/><stop offset=".24" stop-color="#5865e5"/>
+    <stop offset=".52" stop-color="#1c1465"/><stop offset=".8" stop-color="#471b91"/>
+    <stop offset="1" stop-color="#f377ff"/>
+  </linearGradient>
   <radialGradient id="snkBg" cx="50%" cy="48%" r="85%">
     <stop offset="0%" stop-color="#190b38"/>
     <stop offset="55%" stop-color="#0a0518"/>
@@ -266,39 +310,6 @@ def build_snake_svg(grid: list[list[int]]) -> str:
         f'fill="#120729" stroke="#7c3aed" stroke-opacity=".35" stroke-width="1.2"/>'
     )
 
-    # Precompute serpentine visit order so each cell knows its exact t_hit
-    visit_order: dict[tuple[int, int], int] = {}
-    path_coords: list[tuple[float, float]] = []
-    step = 0
-    for col in range(cols):
-        rows_iter = range(7) if col % 2 == 0 else range(6, -1, -1)
-        for row in rows_iter:
-            visit_order[(col, row)] = step
-            step += 1
-            lvl = grid[col][row]
-            h = 4.0 + lvl * 12.5
-            cx, cy = cell_origin(col, row)
-            top_cx = cx + UX * 0.39 + VX * 0.38
-            top_cy = cy + UY * 0.39 + VY * 0.38 - h - 7.0
-            path_coords.append((top_cx, top_cy))
-    path_coords.append(path_coords[0])
-    total_steps = max(1, step)
-
-    # Compute heading angles (in degrees) at each step so the head always faces forward
-    import math as _math
-    angles: list[float] = []
-    for i in range(len(path_coords)):
-        x0, y0 = path_coords[i]
-        x1, y1 = path_coords[min(i + 1, len(path_coords) - 1)]
-        if i == len(path_coords) - 1:
-            x0, y0 = path_coords[-2]
-            x1, y1 = path_coords[-1]
-        deg = _math.degrees(_math.atan2(y1 - y0, x1 - x0))
-        angles.append(deg)
-
-    path_pts = [f"{px:.1f},{py:.1f}" for px, py in path_coords]
-    angle_vals = ";".join(f"{a:.1f}" for a in angles)
-
     # Painter's order: draw flat dark base sockets first, then active 3D prisms that get eaten!
     parts.append("<g>")
     for row in range(7):
@@ -309,43 +320,15 @@ def build_snake_svg(grid: list[list[int]]) -> str:
             else:
                 # Base socket remains visible after block is eaten
                 parts.append(build_prism(col, row, 0))
-                t_hit = (visit_order[(col, row)] / total_steps) * 0.92
+                # Use the same arc-length clock as SVG's paced motion.
+                x, y = cell_origin(col, row)
+                target = (x + 11, y - lvl * 12.5)
+                nearest = min(range(len(route)), key=lambda i: math.dist(target, route[i]))
+                t_hit = distances[nearest] / distances[-1]
                 parts.append(build_prism(col, row, lvl, t_hit=t_hit))
     parts.append("</g>")
 
-    # Scale animation so the snake sweeps in 0.92 of DUR and pauses briefly at respawn
-    vals_str = ";".join(path_pts)
-    n_pts = len(path_pts)
-    # Uniform keyTimes from 0 to 0.92, then hold at start until 1.0
-    key_times = ";".join(
-        f"{(0.92 * i / (n_pts - 2)):.4f}" for i in range(n_pts - 1)
-    ) + ";1"
-
-    # Render 18-segment tight, continuous 3D Cyber-Crystal Serpent (tail to head)
-    parts.append("<g>")
-    num_segs = 18
-    for seg in range(num_segs - 1, -1, -1):
-        delay = -seg * 0.042
-        if seg == 0:
-            inner = build_cyber_snake_head()
-            rot_anim = (
-                f'<animateTransform attributeName="transform" type="rotate" additive="sum" '
-                f'keyTimes="{key_times}" values="{angle_vals}" '
-                f'dur="{DUR:.1f}s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
-            )
-        else:
-            inner = build_cyber_snake_segment(seg, num_segs)
-            rot_anim = ""
-        parts.append(
-            f'<g>'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'keyTimes="{key_times}" values="{vals_str}" '
-            f'dur="{DUR:.1f}s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
-            f'{rot_anim}'
-            f'{inner}'
-            f'</g>'
-        )
-    parts.append("</g>")
+    parts.append(build_serpent(distances[-1]))
 
     # HUD labels
     total_active = sum(1 for c in grid for v in c if v > 0)
