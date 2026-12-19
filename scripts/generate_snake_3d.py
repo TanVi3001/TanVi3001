@@ -15,12 +15,17 @@ from generate_purple_theme import CAPTION, build_magical_border
 USERNAME = os.environ.get("GITHUB_USER", "TanVi3001")
 WIDTH = 1200
 HEIGHT = 420
-DUR = 18.0
+STEP_SECONDS = .13
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 # 3D Oblique-Isometric basis vectors
 UX, UY = 17.6, -2.2
-VX, VY = 10.5, 14.5
+# Equal projected edge lengths make SVG paced motion take one beat per cell.
+PITCH = math.hypot(UX, UY)
+VX = 10.5
+VY = math.sqrt(PITCH**2 - VX**2)
+FU, FV = .78, .76
+BASE_HEIGHT = 4.0
 OX, OY = 112.0, 224.0
 
 # Purple cosmic palette for commit levels 0..4: (top, front, side, glow)
@@ -142,11 +147,11 @@ def cell_origin(col: int, row: int) -> tuple[float, float]:
     return OX + col * UX + row * VX, OY + col * UY + row * VY
 
 
-def build_prism(col: int, row: int, level: int, t_hit: float | None = None) -> str:
+def build_prism(col: int, row: int, level: int, hits: list[int], duration: float) -> str:
     x, y = cell_origin(col, row)
-    fu = 0.78
-    fv = 0.76
-    h = 4.0 + level * 12.5
+    fu = FU
+    fv = FV
+    h = BASE_HEIGHT + level * 12.5
 
     p0 = (x, y)
     p1 = (x + UX * fu, y + UY * fu)
@@ -165,12 +170,22 @@ def build_prism(col: int, row: int, level: int, t_hit: float | None = None) -> s
 
     glow_attr = ' filter="url(#cubeGlow)"' if has_glow else ""
     anim = ""
-    if level > 0 and t_hit is not None:
-        # Fade to a readable afterimage, then recharge before the next lap.
+    if level:
+        # One repeating timeline per bar. On the outer columns two visits can
+        # be close together, so finish recharging before the next arrival.
+        times = []
+        values = []
+        arrivals = [(step - hits[0]) * STEP_SECONDS for step in hits]
+        for hit, following in zip(arrivals, arrivals[1:] + [duration]):
+            span = min(4.0, .9 * (following - hit))
+            times.extend([hit, hit + min(.12, span / 4), hit + span / 2, hit + span])
+            values.extend(["1", ".24", ".24", "1"])
+        key_times = ";".join(f"{t / duration:.6f}" for t in times)
+        begin = hits[0] * STEP_SECONDS - duration
         anim = (
-            f'<animate attributeName="opacity" begin="{(t_hit-1)*DUR:.4f}s" '
-            f'keyTimes="0;.015;.14;.28;1" values="1;.24;.24;1;1" '
-            f'dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" begin="{begin:.3f}s" '
+            f'keyTimes="{key_times};1" values="{";".join(values)};1" '
+            f'dur="{duration:.3f}s" repeatCount="indefinite"/>'
         )
 
     return (
@@ -183,44 +198,41 @@ def build_prism(col: int, row: int, level: int, t_hit: float | None = None) -> s
     )
 
 
-def serpent_route(cols: int) -> list[tuple[float, float]]:
-    """Two rolling passes joined by semicircles in the tilted board plane."""
-    length = (cols - 1) * UX
-    points = []
-
-    def add(x: float, y: float) -> None:
-        points.append((OX + 42 + x, OY + 16 + y + x * UY / UX))
-
-    for direction in (1, -1):
-        for i in range(cols * 5):
-            t = i / (cols * 5)
-            x = length * (t if direction == 1 else 1 - t)
-            wave = math.sin(8 * math.pi * t) * math.sin(math.pi * t) ** .5
-            add(x, direction * (-36 + 28 * wave))
-        for i in range(32):
-            a = math.pi * i / 32
-            add((length if direction == 1 else 0) + direction * 36 * math.sin(a),
-                -direction * 36 * math.cos(a))
-    return points + points[:1]
+def serpent_route(cols: int) -> list[tuple[int, int]]:
+    """Sweep all seven rows, climb the edge, then mirror the sweep to close the loop."""
+    cells = []
+    for mirror in (False, True):
+        for row in range(7):
+            for col in range(cols):
+                x = cols - 1 - col if (row % 2 == 1) != mirror else col
+                cells.append((x, row))
+        edge = 0 if mirror else cols - 1
+        cells.extend((edge, row) for row in range(5, 0, -1))
+    return cells
 
 
-def build_serpent(length: float) -> str:
-    # Distance lags keep each overlapping scale behind the head, even across the seam.
+def cell_center(col: int, row: int) -> tuple[float, float]:
+    # Follow the sockets, independent of the height of the contribution bars.
+    x, y = cell_origin(col + FU / 2, row + FV / 2)
+    return x, y - BASE_HEIGHT
+
+
+def build_serpent(duration: float) -> str:
     def follow(distance: float, shape: str) -> str:
-        begin = DUR * (distance / length - 1)
-        return (f'<g><animateMotion dur="{DUR}s" begin="{begin:.5f}s" rotate="auto" '
+        begin = distance / PITCH * STEP_SECONDS - duration
+        return (f'<g><animateMotion dur="{duration:.3f}s" begin="{begin:.5f}s" rotate="auto" '
                 f'repeatCount="indefinite"><mpath xlink:href="#trail"/></animateMotion>{shape}</g>')
 
     shadow = []
     body = []
     for i in range(54, 0, -1):
         t = i / 54
-        size = (1 - .9 * t ** 2.4) * (1 + .12 * math.sin(t * math.pi * 2))
+        size = .49 * (1 - .9 * t ** 2.4) * (1 + .12 * math.sin(t * math.pi * 2))
         # Cool neck plates grade into an amethyst tail.
         accent = f'rgb({int(83 + 166*t)},{int(246 - 133*t)},255)'
-        shadow.append(follow(7 * i, f'<circle r="{size*12:.2f}" fill="#231049"/>'))
-        body.append(follow(7 * i, f"""
-        <g transform="scale(1 {size:.3f})">
+        shadow.append(follow(4 * i, f'<circle r="{size*12:.2f}" fill="#231049"/>'))
+        body.append(follow(4 * i, f"""
+        <g transform="scale(.62 {size:.3f})">
           <path d="M6 -11 Q-5 -11 -13 0 Q-5 11 6 11 L11 0Z" fill="url(#armor)" stroke="#261a5f" stroke-width=".8"/>
           <path d="M6 -9 Q-4 -9 -11 0 Q-4 9 6 9" fill="none" stroke="{accent}" stroke-width="1.2" opacity=".74"/>
           <path d="M-11 0L1 -4 9 0 1 4Z" fill="{accent}"/>
@@ -229,7 +241,7 @@ def build_serpent(length: float) -> str:
         </g>"""))
 
     head = """
-    <g transform="scale(1.24)" stroke-linejoin="round">
+    <g transform="scale(.55)" stroke-linejoin="round">
       <g stroke="#ff62bc" stroke-width="1.8" fill="none" stroke-linecap="round">
         <path d="M14 0 Q24 2 29 0 L37 -4 M29 0 L37 4">
           <animateTransform attributeName="transform" type="scale" values=".75 1;1.15 1;.82 1;1.15 1;.75 1;.75 1" keyTimes="0;.13;.2;.26;.4;1" dur="1.65s" repeatCount="indefinite"/>
@@ -248,17 +260,19 @@ def build_serpent(length: float) -> str:
       </g>
       <use xlink:href="#eye" transform="scale(1 -1)"/>
     </g>"""
-    return ('<g transform="translate(0 4)" opacity=".82">' + ''.join(shadow) + '</g>'
+    return ('<g transform="translate(0 1.5)" opacity=".82">' + ''.join(shadow) + '</g>'
             + ''.join(body) + follow(0, head))
 
 
 def build_snake_svg(grid: list[list[int]]) -> str:
     cols = len(grid)
     route = serpent_route(cols)
-    distances = [0.0]
-    for a, b in zip(route, route[1:]):
-        distances.append(distances[-1] + math.dist(a, b))
-    path = "M" + " ".join(f"{x:.1f},{y:.1f}" for x, y in route)
+    duration = len(route) * STEP_SECONDS
+    hits: dict[tuple[int, int], list[int]] = {}
+    for step, cell in enumerate(route):
+        hits.setdefault(cell, []).append(step)
+    centers = (cell_center(*cell) for cell in route)
+    path = "M" + " ".join(f"{x:.4f},{y:.4f}" for x, y in centers) + "Z"
 
     parts: list[str] = []
     parts.append(
@@ -315,20 +329,12 @@ def build_snake_svg(grid: list[list[int]]) -> str:
     for row in range(7):
         for col in range(cols - 1, -1, -1):
             lvl = grid[col][row]
-            if lvl == 0:
-                parts.append(build_prism(col, row, 0))
-            else:
-                # Base socket remains visible after block is eaten
-                parts.append(build_prism(col, row, 0))
-                # Use the same arc-length clock as SVG's paced motion.
-                x, y = cell_origin(col, row)
-                target = (x + 11, y - lvl * 12.5)
-                nearest = min(range(len(route)), key=lambda i: math.dist(target, route[i]))
-                t_hit = distances[nearest] / distances[-1]
-                parts.append(build_prism(col, row, lvl, t_hit=t_hit))
+            parts.append(build_prism(col, row, 0, [], duration))
+            if lvl:
+                parts.append(build_prism(col, row, lvl, hits[col, row], duration))
     parts.append("</g>")
 
-    parts.append(build_serpent(distances[-1]))
+    parts.append(build_serpent(duration))
 
     # HUD labels
     total_active = sum(1 for c in grid for v in c if v > 0)
