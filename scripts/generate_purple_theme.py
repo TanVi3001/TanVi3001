@@ -484,12 +484,6 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0, *, cap
     def pstr(pts: list[tuple[float, float]]) -> str:
         return " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
 
-    # Isometric base platform
-    p_tl = iso_pt(-0.3, -0.3)
-    p_tr = iso_pt(4.1, -0.3)
-    p_br = iso_pt(4.1, 2.9)
-    p_bl = iso_pt(-0.3, 2.9)
-
     # 3 rows x 4 cols of 3D analytical bars
     heights = [
         [22, 34, 28, 48],
@@ -503,29 +497,61 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0, *, cap
         ("#bae6fd", "#38bdf8", "#1d4ed8"),
     ]
 
-    bars_svg: list[str] = []
-    fu, fv = 0.62, 0.62
-    for r in range(3):
-        for c in range(3, -1, -1):
-            h = heights[r][c]
-            b0 = iso_pt(c, r, 0)
-            b1 = iso_pt(c + fu, r, 0)
-            b2 = iso_pt(c + fu, r + fv, 0)
-            b3 = iso_pt(c, r + fv, 0)
-            t0 = iso_pt(c, r, h)
-            t1 = iso_pt(c + fu, r, h)
-            t2 = iso_pt(c + fu, r + fv, h)
-            t3 = iso_pt(c, r + fv, h)
-            top_c, front_c, side_c = palettes[(c + r) % len(palettes)]
-            delay = -(c * 0.4 + r * 0.3)
-            bars_svg.append(
-                f'<g>'
-                f'<animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="{delay:.1f}s" repeatCount="indefinite"/>'
-                f'<polygon points="{pstr([b0, b3, t3, t0])}" fill="{side_c}" stroke="#2e1065" stroke-width=".5"/>'
-                f'<polygon points="{pstr([b3, b2, t2, t3])}" fill="{front_c}" stroke="#3b0764" stroke-width=".5"/>'
-                f'<polygon points="{pstr([t0, t1, t2, t3])}" fill="{top_c}" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/>'
-                f'</g>'
-            )
+    # Orthographic projection. A square column exposes the same two faces
+    # every quarter turn, while its center travels a full orbit.
+    import math
+
+    steps = 12
+    quarter = 3.6
+    period = 4 * quarter
+    phase = quarter / 3
+    pivot = (cx - 6, cy + 29)
+
+    def project(u: float, v: float, frame: int) -> tuple[float, float]:
+        angle = math.pi * frame / (2 * steps)
+        co, si = math.cos(angle), math.sin(angle)
+        return 28 * (u * co + v * si), 12 * (v * co - u * si)
+
+    def animate(attr, values, duration=period):
+        return (f'<animate attributeName="{attr}" values="{";".join(values)}" '
+                f'begin="-{phase}s" dur="{duration}s" repeatCount="indefinite"/>')
+
+    def translate(points):
+        values = ";".join(f"{x:.2f} {y:.2f}" for x, y in points)
+        return (f'<animateTransform attributeName="transform" type="translate" values="{values}" '
+                f'begin="-{phase}s" dur="{period}s" repeatCount="indefinite"/>')
+
+    corners = [(-.31, -.31), (.31, -.31), (.31, .31), (-.31, .31)]
+    faces = [[project(u, v, k) for u, v in corners] for k in range(steps + 1)]
+    cells = [(c, r) for r in range(3) for c in range(4)]
+    centers = {}
+    columns = []
+    for c, r in cells:
+        h = heights[r][c]
+        centers[c, r] = [project(c - 1.5, r - 1, k) for k in range(4 * steps + 1)]
+        top, front, side = palettes[(c + r) % len(palettes)]
+        columns.append(f'<g id="bar{c}{r}">{translate(centers[c, r])}')
+        for a, b, color in [(0, 3, side), (3, 2, front)]:
+            values = []
+            for face in faces:
+                x, y = face[a]
+                u, v = face[b]
+                values.append(pstr([(x, y), (u, v), (u, v-h), (x, y-h)]))
+            columns.append(f'<polygon fill="{color}" stroke="#36156a" stroke-width=".45">'
+                           f'{animate("points", values, quarter)}</polygon>')
+        columns.append(f'<polygon transform="translate(0 -{h})" fill="{top}" stroke="white" '
+                       f'stroke-opacity=".65" stroke-width=".6">'
+                       f'{animate("points", map(pstr, faces), quarter)}</polygon></g>')
+
+    # Change painter order only when the camera crosses a grid axis.
+    bars_svg = []
+    for quadrant in range(4):
+        order = sorted(cells, key=lambda cell: centers[cell][quadrant * steps + steps // 2][1])
+        visible = ";".join("1" if i == quadrant else "0" for i in range(4))
+        bars_svg.append(f'<g opacity="0"><animate attributeName="opacity" calcMode="discrete" '
+                        f'values="{visible}" dur="{period}s" begin="-{phase}s" repeatCount="indefinite"/>')
+        bars_svg.extend(f'<use href="#bar{c}{r}"/>' for c, r in order)
+        bars_svg.append('</g>')
 
     # 3D Regression / Trend Spline floating above the bars
     trend_pts = [
@@ -551,22 +577,29 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0, *, cap
         (0, 1, 3, 9.5, "#98abff", "l9 5 -2 4 7 5"),
     ]):
         x, y = cx - 66 + sx, cy - 44 + sy
-        tx, ty = iso_pt(col + fu / 2, row + fv / 2, heights[row][col])
-        dx, dy = tx - x, ty - y
-        bolt = f"M0 0 L8 {dy*.22:.1f} 3 {dy*.39:.1f} 12 {dy*.48:.1f} 6 {dy*.65:.1f} 11 {dy*.72:.1f} {dx:.1f} {dy:.1f}"
+        targets = [(pivot[0] + u - x, pivot[1] + v - heights[row][col] - y)
+                   for u, v in centers[col, row]]
+        bolts = []
+        branches = []
+        for dx, dy in targets:
+            points = [(dx*t + jitter, dy*t) for t, jitter in
+                      [(.22, 5), (.39, -3), (.48, 6), (.65, -2), (.72, 4), (1, 0)]]
+            bolts.append("M0 0 L" + pstr(points))
+            branches.append(f"M{pstr([points[1]])} {branch}")
+        bolt = animate("d", bolts)
         start = i * 1.2 - .12
         strikes.append(f"""
       <g transform="translate({x} {y})" stroke="{color}" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0">
         <animate attributeName="opacity" values="0;1;.7;1;.35;0;0" keyTimes="0;.035;.09;.12;.2;.29;1" dur="3.6s" begin="{start:.2f}s" repeatCount="indefinite"/>
         <circle r="3" fill="white" filter="url(#daGlow)"/>
-        <path d="{bolt}" stroke-width="3" filter="url(#daGlow)" pathLength="1" stroke-dasharray="1 1">
+        <path stroke-width="3" filter="url(#daGlow)" pathLength="1" stroke-dasharray="1 1">{bolt}
           <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.05;1" dur="3.6s" begin="{start:.2f}s" repeatCount="indefinite"/>
         </path>
         <g opacity="0">
           <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.11;.22;1" dur="3.6s" begin="{start+.16:.2f}s" repeatCount="indefinite"/>
-          <path d="M3 {dy*.39:.1f} {branch}" stroke-width="1.1"/>
-          <path d="{bolt}" stroke="white" stroke-width="1.25"/>
-          <g transform="translate({dx:.1f} {dy:.1f})">
+          <path stroke-width="1.1">{animate("d", branches)}</path>
+          <path stroke="white" stroke-width="1.25">{bolt}</path>
+          <g>{translate(targets)}
             <path d="M-9 0 H9 M0 -5 V5" stroke="white"/>
             <circle r="2.7" fill="white" filter="url(#daGlow)"/>
             <g transform="scale(1 .42)">
@@ -597,12 +630,13 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0, *, cap
       <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="#e879f9" stroke-width="4.5" stroke-dasharray="22 74" stroke-dashoffset="-40" stroke-linecap="round"/>
     </g>
 
-    <!-- Isometric Platform -->
-    <polygon points="{pstr([p_tl, p_tr, p_br, p_bl])}" fill="#120729" fill-opacity=".85" stroke="#8b5cf6" stroke-width="1.1" stroke-opacity=".55"/>
-
-    <!-- 3D Analytical Bars -->
-    <g filter="url(#daGlow)">
-      {"".join(bars_svg)}
+    <defs>{"".join(columns)}</defs>
+    <g transform="translate({pivot[0]} {pivot[1]})">
+      <ellipse rx="78" ry="33" fill="#120729" stroke="#8b5cf6" stroke-width="1"/>
+      <ellipse rx="72" ry="30" fill="none" stroke="#a78bfa" stroke-dasharray="2 4" opacity=".7"/>
+      <g filter="url(#daGlow)">
+        {"".join(bars_svg)}
+      </g>
     </g>
 
     {"".join(strikes)}

@@ -43,8 +43,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 700px)" srcset="assets/focus-card-mobile.svg?v=3" />
-    <img src="assets/focus-card.svg?v=5" width="100%" alt="Current Focus — TanVi3001" />
+    <source media="(max-width: 700px)" srcset="assets/focus-card-mobile.svg?v=4" />
+    <img src="assets/focus-card.svg?v=6" width="100%" alt="Current Focus — TanVi3001" />
   </picture>
 </p>
 
