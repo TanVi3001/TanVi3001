@@ -537,6 +537,41 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str
         for px, py in trend_pts
     )
 
+    # Strike three bar tops in sequence, starting on the tilted ring's near rim.
+    strikes = []
+    for i, (col, row, sx, sy, color, branch) in enumerate([
+        (0, 0, -10, 12, "#54eaff", "l-7 5 2 3 -6 6"),
+        (1, 0, 15, 2.5, "#e990ff", "l8 2 -1 4 6 3"),
+        (0, 1, 3, 9.5, "#98abff", "l9 5 -2 4 7 5"),
+    ]):
+        x, y = cx - 66 + sx, cy - 44 + sy
+        tx, ty = iso_pt(col + fu / 2, row + fv / 2, heights[row][col])
+        dx, dy = tx - x, ty - y
+        bolt = f"M0 0 L8 {dy*.22:.1f} 3 {dy*.39:.1f} 12 {dy*.48:.1f} 6 {dy*.65:.1f} 11 {dy*.72:.1f} {dx:.1f} {dy:.1f}"
+        start = i * 1.2 - .12
+        strikes.append(f"""
+      <g transform="translate({x} {y})" stroke="{color}" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;1;.7;1;.35;0;0" keyTimes="0;.035;.09;.12;.2;.29;1" dur="3.6s" begin="{start:.2f}s" repeatCount="indefinite"/>
+        <circle r="3" fill="white" filter="url(#daGlow)"/>
+        <path d="{bolt}" stroke-width="3" filter="url(#daGlow)" pathLength="1" stroke-dasharray="1 1">
+          <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.05;1" dur="3.6s" begin="{start:.2f}s" repeatCount="indefinite"/>
+        </path>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.11;.22;1" dur="3.6s" begin="{start+.16:.2f}s" repeatCount="indefinite"/>
+          <path d="M3 {dy*.39:.1f} {branch}" stroke-width="1.1"/>
+          <path d="{bolt}" stroke="white" stroke-width="1.25"/>
+          <g transform="translate({dx:.1f} {dy:.1f})">
+            <path d="M-9 0 H9 M0 -5 V5" stroke="white"/>
+            <circle r="2.7" fill="white" filter="url(#daGlow)"/>
+            <g transform="scale(1 .42)">
+              <circle stroke-width="1.6">
+                <animate attributeName="r" values="1;14;14" keyTimes="0;.18;1" dur="3.6s" begin="{start+.16:.2f}s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+        </g>
+      </g>""")
+
     return f"""
   <!-- 3D Isometric Data Analytics Visualization (Right) -->
   <g>
@@ -563,6 +598,8 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str
     <g filter="url(#daGlow)">
       {"".join(bars_svg)}
     </g>
+
+    {"".join(strikes)}
 
     <!-- Floating 3D Trend Line + Traveling Signal -->
     <g filter="url(#daGlow)">

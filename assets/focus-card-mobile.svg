@@ -41,6 +41,71 @@
       <g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-1.2s" repeatCount="indefinite"/><polygon points="1036.0,161.5 1045.9,168.0 1045.9,120.0 1036.0,113.5" fill="#1d4ed8" stroke="#2e1065" stroke-width=".5"/><polygon points="1045.9,168.0 1060.8,163.4 1060.8,115.4 1045.9,120.0" fill="#38bdf8" stroke="#3b0764" stroke-width=".5"/><polygon points="1036.0,113.5 1050.9,108.8 1060.8,115.4 1045.9,120.0" fill="#bae6fd" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-0.8s" repeatCount="indefinite"/><polygon points="1012.0,169.0 1021.9,175.5 1021.9,147.5 1012.0,141.0" fill="#86198f" stroke="#2e1065" stroke-width=".5"/><polygon points="1021.9,175.5 1036.8,170.9 1036.8,142.9 1021.9,147.5" fill="#c026d3" stroke="#3b0764" stroke-width=".5"/><polygon points="1012.0,141.0 1026.9,136.3 1036.8,142.9 1021.9,147.5" fill="#f0abfc" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-0.4s" repeatCount="indefinite"/><polygon points="988.0,176.5 997.9,183.0 997.9,149.0 988.0,142.5" fill="#6b21a8" stroke="#2e1065" stroke-width=".5"/><polygon points="997.9,183.0 1012.8,178.4 1012.8,144.4 997.9,149.0" fill="#9333ea" stroke="#3b0764" stroke-width=".5"/><polygon points="988.0,142.5 1002.9,137.8 1012.8,144.4 997.9,149.0" fill="#c084fc" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-0.0s" repeatCount="indefinite"/><polygon points="964.0,184.0 973.9,190.5 973.9,168.5 964.0,162.0" fill="#4c1d95" stroke="#2e1065" stroke-width=".5"/><polygon points="973.9,190.5 988.8,185.9 988.8,163.9 973.9,168.5" fill="#6d28d9" stroke="#3b0764" stroke-width=".5"/><polygon points="964.0,162.0 978.9,157.3 988.8,163.9 973.9,168.5" fill="#8b5cf6" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-1.5s" repeatCount="indefinite"/><polygon points="1052.0,172.0 1061.9,178.5 1061.9,138.5 1052.0,132.0" fill="#4c1d95" stroke="#2e1065" stroke-width=".5"/><polygon points="1061.9,178.5 1076.8,173.9 1076.8,133.9 1061.9,138.5" fill="#6d28d9" stroke="#3b0764" stroke-width=".5"/><polygon points="1052.0,132.0 1066.9,127.3 1076.8,133.9 1061.9,138.5" fill="#8b5cf6" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/><polygon points="1028.0,179.5 1037.9,186.0 1037.9,128.0 1028.0,121.5" fill="#1d4ed8" stroke="#2e1065" stroke-width=".5"/><polygon points="1037.9,186.0 1052.8,181.4 1052.8,123.4 1037.9,128.0" fill="#38bdf8" stroke="#3b0764" stroke-width=".5"/><polygon points="1028.0,121.5 1042.9,116.8 1052.8,123.4 1037.9,128.0" fill="#bae6fd" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-0.7s" repeatCount="indefinite"/><polygon points="1004.0,187.0 1013.9,193.5 1013.9,149.5 1004.0,143.0" fill="#86198f" stroke="#2e1065" stroke-width=".5"/><polygon points="1013.9,193.5 1028.8,188.9 1028.8,144.9 1013.9,149.5" fill="#c026d3" stroke="#3b0764" stroke-width=".5"/><polygon points="1004.0,143.0 1018.9,138.3 1028.8,144.9 1013.9,149.5" fill="#f0abfc" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-0.3s" repeatCount="indefinite"/><polygon points="980.0,194.5 989.9,201.0 989.9,171.0 980.0,164.5" fill="#6b21a8" stroke="#2e1065" stroke-width=".5"/><polygon points="989.9,201.0 1004.8,196.4 1004.8,166.4 989.9,171.0" fill="#9333ea" stroke="#3b0764" stroke-width=".5"/><polygon points="980.0,164.5 994.9,159.8 1004.8,166.4 989.9,171.0" fill="#c084fc" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-1.8s" repeatCount="indefinite"/><polygon points="1068.0,182.5 1077.9,189.0 1077.9,121.0 1068.0,114.5" fill="#6b21a8" stroke="#2e1065" stroke-width=".5"/><polygon points="1077.9,189.0 1092.8,184.4 1092.8,116.4 1077.9,121.0" fill="#9333ea" stroke="#3b0764" stroke-width=".5"/><polygon points="1068.0,114.5 1082.9,109.8 1092.8,116.4 1077.9,121.0" fill="#c084fc" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-1.4s" repeatCount="indefinite"/><polygon points="1044.0,190.0 1053.9,196.5 1053.9,146.5 1044.0,140.0" fill="#4c1d95" stroke="#2e1065" stroke-width=".5"/><polygon points="1053.9,196.5 1068.8,191.9 1068.8,141.9 1053.9,146.5" fill="#6d28d9" stroke="#3b0764" stroke-width=".5"/><polygon points="1044.0,140.0 1058.9,135.3 1068.8,141.9 1053.9,146.5" fill="#8b5cf6" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-1.0s" repeatCount="indefinite"/><polygon points="1020.0,197.5 1029.9,204.0 1029.9,166.0 1020.0,159.5" fill="#1d4ed8" stroke="#2e1065" stroke-width=".5"/><polygon points="1029.9,204.0 1044.8,199.4 1044.8,161.4 1029.9,166.0" fill="#38bdf8" stroke="#3b0764" stroke-width=".5"/><polygon points="1020.0,159.5 1034.9,154.8 1044.8,161.4 1029.9,166.0" fill="#bae6fd" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g><g><animate attributeName="opacity" values=".78;1;.78" dur="3.2s" begin="-0.6s" repeatCount="indefinite"/><polygon points="996.0,205.0 1005.9,211.5 1005.9,193.5 996.0,187.0" fill="#86198f" stroke="#2e1065" stroke-width=".5"/><polygon points="1005.9,211.5 1020.8,206.9 1020.8,188.9 1005.9,193.5" fill="#c026d3" stroke="#3b0764" stroke-width=".5"/><polygon points="996.0,187.0 1010.9,182.3 1020.8,188.9 1005.9,193.5" fill="#f0abfc" stroke="#ffffff" stroke-opacity=".55" stroke-width=".6"/></g>
     </g>
 
+
+      <g transform="translate(966.0 120.0)" stroke="#54eaff" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;1;.7;1;.35;0;0" keyTimes="0;.035;.09;.12;.2;.29;1" dur="3.6s" begin="-0.12s" repeatCount="indefinite"/>
+        <circle r="3" fill="white" filter="url(#daGlow)"/>
+        <path d="M0 0 L8 9.4 3 16.7 12 20.6 6 27.9 11 30.9 10.4 42.9" stroke-width="3" filter="url(#daGlow)" pathLength="1" stroke-dasharray="1 1">
+          <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.05;1" dur="3.6s" begin="-0.12s" repeatCount="indefinite"/>
+        </path>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.11;.22;1" dur="3.6s" begin="0.04s" repeatCount="indefinite"/>
+          <path d="M3 16.7 l-7 5 2 3 -6 6" stroke-width="1.1"/>
+          <path d="M0 0 L8 9.4 3 16.7 12 20.6 6 27.9 11 30.9 10.4 42.9" stroke="white" stroke-width="1.25"/>
+          <g transform="translate(10.4 42.9)">
+            <path d="M-9 0 H9 M0 -5 V5" stroke="white"/>
+            <circle r="2.7" fill="white" filter="url(#daGlow)"/>
+            <g transform="scale(1 .42)">
+              <circle stroke-width="1.6">
+                <animate attributeName="r" values="1;14;14" keyTimes="0;.18;1" dur="3.6s" begin="0.04s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(991.0 110.5)" stroke="#e990ff" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;1;.7;1;.35;0;0" keyTimes="0;.035;.09;.12;.2;.29;1" dur="3.6s" begin="1.08s" repeatCount="indefinite"/>
+        <circle r="3" fill="white" filter="url(#daGlow)"/>
+        <path d="M0 0 L8 7.2 3 12.8 12 15.8 6 21.4 11 23.7 9.4 32.9" stroke-width="3" filter="url(#daGlow)" pathLength="1" stroke-dasharray="1 1">
+          <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.05;1" dur="3.6s" begin="1.08s" repeatCount="indefinite"/>
+        </path>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.11;.22;1" dur="3.6s" begin="1.24s" repeatCount="indefinite"/>
+          <path d="M3 12.8 l8 2 -1 4 6 3" stroke-width="1.1"/>
+          <path d="M0 0 L8 7.2 3 12.8 12 15.8 6 21.4 11 23.7 9.4 32.9" stroke="white" stroke-width="1.25"/>
+          <g transform="translate(9.4 32.9)">
+            <path d="M-9 0 H9 M0 -5 V5" stroke="white"/>
+            <circle r="2.7" fill="white" filter="url(#daGlow)"/>
+            <g transform="scale(1 .42)">
+              <circle stroke-width="1.6">
+                <animate attributeName="r" values="1;14;14" keyTimes="0;.18;1" dur="3.6s" begin="1.24s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(979.0 117.5)" stroke="#98abff" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;1;.7;1;.35;0;0" keyTimes="0;.035;.09;.12;.2;.29;1" dur="3.6s" begin="2.28s" repeatCount="indefinite"/>
+        <circle r="3" fill="white" filter="url(#daGlow)"/>
+        <path d="M0 0 L8 10.5 3 18.7 12 23.0 6 31.2 11 34.5 13.4 47.9" stroke-width="3" filter="url(#daGlow)" pathLength="1" stroke-dasharray="1 1">
+          <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.05;1" dur="3.6s" begin="2.28s" repeatCount="indefinite"/>
+        </path>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.11;.22;1" dur="3.6s" begin="2.44s" repeatCount="indefinite"/>
+          <path d="M3 18.7 l9 5 -2 4 7 5" stroke-width="1.1"/>
+          <path d="M0 0 L8 10.5 3 18.7 12 23.0 6 31.2 11 34.5 13.4 47.9" stroke="white" stroke-width="1.25"/>
+          <g transform="translate(13.4 47.9)">
+            <path d="M-9 0 H9 M0 -5 V5" stroke="white"/>
+            <circle r="2.7" fill="white" filter="url(#daGlow)"/>
+            <g transform="scale(1 .42)">
+              <circle stroke-width="1.6">
+                <animate attributeName="r" values="1;14;14" keyTimes="0;.18;1" dur="3.6s" begin="2.44s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+        </g>
+      </g>
+
     <!-- Floating 3D Trend Line + Traveling Signal -->
     <g filter="url(#daGlow)">
       <polyline points="1006.4,170.8 1024.0,139.2 1040.0,108.4 1056.0,81.7" fill="none" stroke="#38bdf8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
