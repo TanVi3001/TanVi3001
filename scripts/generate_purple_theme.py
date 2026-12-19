@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+# Type scale for 1200-unit cards and the two 580-unit dashboard panels.
+TITLE, BODY, CAPTION = 30, 22, 16
+MOBILE_BODY, MOBILE_CAPTION = 24, 20
+
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 
@@ -192,9 +196,11 @@ def build_divider() -> str:
 </svg>"""
 
 
-def build_section_header(title: str, subtitle: str) -> str:
-    border = build_magical_border(1200, 58, 14, corner_scale=0.65, compact=True, firefly_dur=10.0)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="58" viewBox="0 0 1200 58" role="img" aria-label="{title}">
+def build_section_header(title: str, subtitle: str, *, mobile: bool = False) -> str:
+    width, height = (730, 102) if mobile else (1200, 58)
+    border = build_magical_border(width, height, 14, corner_scale=0.65, compact=True, firefly_dur=10.0)
+    border = "\n".join(line.rstrip() for line in border.strip().splitlines())
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{title}">
   <defs>
     <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#15092e"/>
@@ -202,12 +208,12 @@ def build_section_header(title: str, subtitle: str) -> str:
       <stop offset="100%" stop-color="#15092e"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="1196" height="54" rx="14" fill="url(#hdrBg)"/>
-  <circle cx="52" cy="29" r="3.2" fill="#e879f9">
+  <rect x="2" y="2" width="{width-4}" height="{height-4}" rx="14" fill="url(#hdrBg)"/>
+  <circle cx="52" cy="{34 if mobile else 29}" r="3.2" fill="#e879f9">
     <animate attributeName="r" values="2.6;4.2;2.6" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="68" y="36" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5f3ff" letter-spacing="1.2">{title}</text>
-  <text x="1142" y="35" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">{subtitle}</text>
+  <text x="68" y="{45 if mobile else 40}" font-family="Segoe UI, Arial, sans-serif" font-size="{TITLE}" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">{title}</text>
+  <text x="{68 if mobile else 1142}" y="{77 if mobile else 35}" text-anchor="{"start" if mobile else "end"}" font-family="ui-monospace, Consolas, monospace" font-size="{MOBILE_CAPTION if mobile else CAPTION}" fill="#c4b5fd" opacity=".92" letter-spacing="1.1">{subtitle}</text>
   {border}
 </svg>"""
 
@@ -449,15 +455,15 @@ def build_about_card(*, mobile: bool = False) -> str:
   <g transform="translate({center} {middle}) scale(1.66) translate(-1020 -166)">
     {emblem_3d}
   </g>
-  <text x="{center}" y="{middle+193}" text-anchor="middle" font-family="Consolas, monospace" font-size="{20 if mobile else 15}" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
+  <text x="{center}" y="{middle+193}" text-anchor="middle" font-family="Consolas, monospace" font-size="{MOBILE_CAPTION if mobile else CAPTION}" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="80" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
-    <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
+    <text x="54" y="78" font-size="{TITLE}" font-weight="800" fill="#faf8ff" letter-spacing="1.2">ABOUT ME</text>
+    <path d="M244 67 H672" stroke="#9062da" opacity=".8"/>
     <path fill="#debfff" d="M672 55 Q673 66 684 67 Q673 68 672 79 Q671 68 660 67 Q671 66 672 55"/>
-    <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
-      <animate attributeName="cx" values="328;672;328" dur="8s" repeatCount="indefinite"/>
+    <circle cy="67" cx="244" r="3" fill="white" filter="url(#emblemGlow)">
+      <animate attributeName="cx" values="244;672;244" dur="8s" repeatCount="indefinite"/>
     </circle>
-    <g font-size="{24 if mobile else 22}" fill="#eeeaff">
+    <g font-size="{MOBILE_BODY if mobile else BODY}" fill="#eeeaff">
       {"".join(body)}
     </g>
   </g>
@@ -466,7 +472,7 @@ def build_about_card(*, mobile: bool = False) -> str:
     return "\n".join(line.rstrip() for line in svg.splitlines())
 
 
-def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str:
+def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0, *, caption_size: float = 10) -> str:
     """Build a 3D Isometric Data Analytics Bar Matrix + Floating Trend Curve + 3D Donut Ring."""
     ux, uy = 24.0, -7.5
     vx, vy = 16.0, 10.5
@@ -611,7 +617,7 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str
       </circle>
     </g>
 
-    <text x="{cx:.1f}" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
+    <text x="{cx:.1f}" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="{caption_size:.3f}" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
   </g>"""
 
 
@@ -622,7 +628,9 @@ def build_focus_card(*, mobile: bool = False) -> str:
     width, height = (730, 792) if mobile else (1200, 402)
     cx, cy, scale = (365, 277, 1.9) if mobile else (945, 202, 1.65)
     border = build_magical_border(width, height, 18, corner_scale=1.08, compact=False, firefly_dur=12.0)
-    emblem = build_3d_data_analytics_emblem().strip()
+    # Counteract the chart transform so both captions render at the same size.
+    caption = MOBILE_CAPTION if mobile else CAPTION
+    emblem = build_3d_data_analytics_emblem(caption_size=caption / scale).strip()
     rng = random.Random(3001)
     stars = "".join(
         f'<circle cx="{cx + rng.randrange(-200, 201)}" cy="{cy + rng.randrange(-103, 111)}" '
@@ -670,15 +678,15 @@ def build_focus_card(*, mobile: bool = False) -> str:
     {emblem}
   </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="78" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="1.8">CURRENT FOCUS</text>
-    <path d="M415 65 H674" stroke="#976bea"/>
-    <circle cy="65" cx="415" r="3" fill="#fff">
-      <animate attributeName="cx" values="415;674;415" dur="6.5s" repeatCount="indefinite"/>
+    <text x="54" y="76" font-size="{TITLE}" font-weight="800" fill="#faf8ff" letter-spacing="1.2">CURRENT FOCUS</text>
+    <path d="M354 65 H674" stroke="#976bea"/>
+    <circle cy="65" cx="354" r="3" fill="#fff">
+      <animate attributeName="cx" values="354;674;354" dur="6.5s" repeatCount="indefinite"/>
     </circle>
     <path d="M674 54 Q675 64 685 65 Q675 66 674 76 Q673 66 663 65 Q673 64 674 54" fill="#dec7ff"/>
-    <text x="{subtitle_x}" y="{subtitle_y}" font-family="Consolas, monospace" font-size="{19 if mobile else 16}" letter-spacing="1.4" text-anchor="middle" fill="#d0baff">PIPELINE • ARCHITECTURE • MLOPS</text>
+    <text x="{subtitle_x}" y="{subtitle_y}" font-family="Consolas, monospace" font-size="{MOBILE_CAPTION if mobile else CAPTION}" letter-spacing="1.4" text-anchor="middle" fill="#d0baff">PIPELINE • ARCHITECTURE • MLOPS</text>
     <path d="M65 {baselines[0]-8} V{baselines[-1]-8}" stroke="url(#rail)" stroke-width="2" opacity=".64"/>
-    <g font-size="{24 if mobile else 22}" fill="#eeeaff">{"".join(body)}</g>
+    <g font-size="{MOBILE_BODY if mobile else BODY}" fill="#eeeaff">{"".join(body)}</g>
   </g>
   {border}
 </svg>"""
@@ -718,7 +726,7 @@ def build_profile_footer() -> str:
   <circle cx="910" cy="46" r="1.8" fill="#c4b5fd"><animate attributeName="opacity" values=".25;1;.25" dur="2.9s" begin="-0.7s" repeatCount="indefinite"/></circle>
   <circle cx="1045" cy="118" r="1.6" fill="#f0abfc"><animate attributeName="opacity" values=".25;1;.25" dur="3.4s" begin="-1.8s" repeatCount="indefinite"/></circle>
   <!-- Motto -->
-  <text x="600" y="68" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-style="italic" font-weight="600" fill="#f5f3ff" letter-spacing="0.6">
+  <text x="600" y="68" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="{BODY}" font-style="italic" font-weight="600" fill="#f5f3ff" letter-spacing="0.6">
     <tspan fill="#e879f9" font-style="normal">✦ </tspan>"Code in silence. Let your results make the noise."<tspan fill="#e879f9" font-style="normal"> ✦</tspan>
   </text>
   <!-- Glowing Divider + Traveling Pulse -->
@@ -727,7 +735,7 @@ def build_profile_footer() -> str:
     <animate attributeName="cx" values="180;1020;180" dur="5.5s" repeatCount="indefinite"/>
   </circle>
   <!-- Bottom Telemetry Signature -->
-  <text x="600" y="132" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#d8b4fe" letter-spacing="2.2">
+  <text x="600" y="132" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" font-weight="600" fill="#d8b4fe" letter-spacing="2.2">
     LEARN • BUILD • TEST • REPEAT   <tspan fill="#a855f7">|</tspan>   TANVI3001 • UIT • DEEP LEARNING &amp; SOLMEV
   </text>
   {border}
@@ -740,10 +748,14 @@ def main() -> None:
     write_svg("about-card-mobile.svg", build_about_card(mobile=True))
     write_svg("focus-card.svg", build_focus_card())
     write_svg("focus-card-mobile.svg", build_focus_card(mobile=True))
-    write_svg("section-dashboard.svg", build_section_header("PERFORMANCE DASHBOARD", "GITHUB TELEMETRY • STREAK"))
-    write_svg("section-techstack.svg", build_section_header("TECH STACK &amp; TOOLS", "AI • SYSTEMS • SOLMEV"))
-    write_svg("section-snake.svg", build_section_header("CONTRIBUTION SNAKE", "COMMIT ACTIVITY GRID"))
-    write_svg("section-connect.svg", build_section_header("CONNECT &amp; LINKS", "TANVI3001 • UIT"))
+    for slug, title, subtitle in (
+        ("dashboard", "PERFORMANCE DASHBOARD", "GITHUB TELEMETRY • STREAK"),
+        ("techstack", "TECH STACK &amp; TOOLS", "AI • SYSTEMS • SOLMEV"),
+        ("snake", "CONTRIBUTION SNAKE", "COMMIT ACTIVITY GRID"),
+        ("connect", "CONNECT &amp; LINKS", "TANVI3001 • UIT"),
+    ):
+        write_svg(f"section-{slug}.svg", build_section_header(title, subtitle))
+        write_svg(f"section-{slug}-mobile.svg", build_section_header(title, subtitle, mobile=True))
     write_svg("profile-footer.svg", build_profile_footer())
 
 

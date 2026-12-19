@@ -116,17 +116,17 @@
       </circle>
     </g>
 
-    <text x="1042.0" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
+    <text x="1042.0" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.526" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
   </g>
   </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="78" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="1.8">CURRENT FOCUS</text>
-    <path d="M415 65 H674" stroke="#976bea"/>
-    <circle cy="65" cx="415" r="3" fill="#fff">
-      <animate attributeName="cx" values="415;674;415" dur="6.5s" repeatCount="indefinite"/>
+    <text x="54" y="76" font-size="30" font-weight="800" fill="#faf8ff" letter-spacing="1.2">CURRENT FOCUS</text>
+    <path d="M354 65 H674" stroke="#976bea"/>
+    <circle cy="65" cx="354" r="3" fill="#fff">
+      <animate attributeName="cx" values="354;674;354" dur="6.5s" repeatCount="indefinite"/>
     </circle>
     <path d="M674 54 Q675 64 685 65 Q675 66 674 76 Q673 66 663 65 Q673 64 674 54" fill="#dec7ff"/>
-    <text x="365" y="118" font-family="Consolas, monospace" font-size="19" letter-spacing="1.4" text-anchor="middle" fill="#d0baff">PIPELINE • ARCHITECTURE • MLOPS</text>
+    <text x="365" y="118" font-family="Consolas, monospace" font-size="20" letter-spacing="1.4" text-anchor="middle" fill="#d0baff">PIPELINE • ARCHITECTURE • MLOPS</text>
     <path d="M65 487 V720" stroke="url(#rail)" stroke-width="2" opacity=".64"/>
     <g font-size="24" fill="#eeeaff"><g transform="translate(65 487)" fill="#93eaff"><path d="M0 -10 L10 0 0 10 -10 0Z" stroke="#93eaff" stroke-width="1.6" fill="#11082b"/><path d="M0 -5 L5 0 0 5 -5 0Z"/><circle r="13" fill="none" stroke="#93eaff" opacity="0"><animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.1;.25;1" dur="6s" begin="0.0s" repeatCount="indefinite"/></circle></g><text x="95" y="495" style="--accent:#93eaff">Strengthening <tspan font-weight="700">Deep Learning &amp; ML fundamentals</tspan></text><text x="95" y="526" style="--accent:#93eaff">(end-to-end pipeline)</text><g transform="translate(65 571)" fill="#b8c6ff"><path d="M0 -10 L10 0 0 10 -10 0Z" stroke="#b8c6ff" stroke-width="1.6" fill="#11082b"/><path d="M0 -5 L5 0 0 5 -5 0Z"/><circle r="13" fill="none" stroke="#b8c6ff" opacity="0"><animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.1;.25;1" dur="6s" begin="1.5s" repeatCount="indefinite"/></circle></g><text x="95" y="579" style="--accent:#b8c6ff">Practicing <tspan font-weight="700">feature engineering</tspan>, neural architectures,</text><text x="95" y="610" style="--accent:#b8c6ff">and <tspan font-weight="700">model evaluation</tspan></text><g transform="translate(65 655)" fill="#d6b4ff"><path d="M0 -10 L10 0 0 10 -10 0Z" stroke="#d6b4ff" stroke-width="1.6" fill="#11082b"/><path d="M0 -5 L5 0 0 5 -5 0Z"/><circle r="13" fill="none" stroke="#d6b4ff" opacity="0"><animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.1;.25;1" dur="6s" begin="3.0s" repeatCount="indefinite"/></circle></g><text x="95" y="663" style="--accent:#d6b4ff">Building <tspan font-weight="700">portfolio projects</tspan> with clean structure</text><g transform="translate(65 720)" fill="#f8adf5"><path d="M0 -10 L10 0 0 10 -10 0Z" stroke="#f8adf5" stroke-width="1.6" fill="#11082b"/><path d="M0 -5 L5 0 0 5 -5 0Z"/><circle r="13" fill="none" stroke="#f8adf5" opacity="0"><animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.1;.25;1" dur="6s" begin="4.5s" repeatCount="indefinite"/></circle></g><text x="95" y="728" style="--accent:#f8adf5">Learning <tspan font-weight="700">MLOps basics</tspan> and model deployment</text></g>
   </g>

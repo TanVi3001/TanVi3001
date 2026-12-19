@@ -85,13 +85,13 @@
 
   </g>
   </g>
-  <text x="942" y="457" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
+  <text x="942" y="457" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="80" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
-    <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
+    <text x="54" y="78" font-size="30" font-weight="800" fill="#faf8ff" letter-spacing="1.2">ABOUT ME</text>
+    <path d="M244 67 H672" stroke="#9062da" opacity=".8"/>
     <path fill="#debfff" d="M672 55 Q673 66 684 67 Q673 68 672 79 Q671 68 660 67 Q671 66 672 55"/>
-    <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
-      <animate attributeName="cx" values="328;672;328" dur="8s" repeatCount="indefinite"/>
+    <circle cy="67" cx="244" r="3" fill="white" filter="url(#emblemGlow)">
+      <animate attributeName="cx" values="244;672;244" dur="8s" repeatCount="indefinite"/>
     </circle>
     <g font-size="22" fill="#eeeaff">
       <path transform="translate(64 116)" fill="#a6eeff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="124"><tspan font-weight="700" fill="#a6eeff">UIT Student</tspan> passionate about AI, Deep Learning,</text><text x="88" y="154">Data Science, and real-world ML</text><path transform="translate(64 183)" fill="#b5d4ff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="191">Main interests: <tspan font-weight="700" fill="#b5d4ff">Deep Learning, Computer Vision,</tspan></text><text x="88" y="221">Data Analytics</text><path transform="translate(64 250)" fill="#cebcff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="258">Exploring <tspan font-weight="700" fill="#cebcff">Large Language Models (LLMs)</tspan> and</text><text x="88" y="288">Fly Brain / Drosophila modeling</text><path transform="translate(64 317)" fill="#f0aeff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="325">Building &amp; experimenting with <tspan font-weight="700" fill="#f0aeff">SolMEV</tspan> and</text><text x="88" y="355">high-performance systems</text><path transform="translate(64 384)" fill="#d4bcff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="392">Strengths: <tspan font-weight="700" fill="#d4bcff">Problem Solving, Logical Thinking,</tspan></text><text x="88" y="422">Team Collaboration</text><path transform="translate(64 451)" fill="#a6eeff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="459">Mission: Build useful projects</text><text x="88" y="489">and grow into a strong <tspan font-weight="700" fill="#a6eeff">AI Engineer</tspan></text>

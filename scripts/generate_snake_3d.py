@@ -10,7 +10,7 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-from generate_purple_theme import build_magical_border
+from generate_purple_theme import CAPTION, build_magical_border
 
 USERNAME = os.environ.get("GITHUB_USER", "TanVi3001")
 WIDTH = 1200
@@ -333,15 +333,15 @@ def build_snake_svg(grid: list[list[int]]) -> str:
     # HUD labels
     total_active = sum(1 for c in grid for v in c if v > 0)
     parts.append(
-        f'<text x="54" y="42" font-family="ui-monospace, Consolas, monospace" font-size="13" '
+        f'<text x="54" y="42" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" '
         f'fill="#e9d5ff" opacity=".88" letter-spacing="1.2">3D ISOMETRIC CONTRIBUTION TERRAIN • {USERNAME.upper()}</text>'
     )
     parts.append(
-        f'<text x="1146" y="42" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="13" '
+        f'<text x="1146" y="42" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" '
         f'fill="#d8b4fe" opacity=".88" letter-spacing="1.2">ACTIVE DAYS: {total_active} • LIVE GRAPH</text>'
     )
     parts.append(
-        '<text x="600" y="392" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" '
+        f'<text x="600" y="392" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" '
         'fill="#c4b5fd" opacity=".78" letter-spacing="1.5">HEIGHT = COMMIT INTENSITY • CYBER SERPENT EATS TERRAIN</text>'
     )
 

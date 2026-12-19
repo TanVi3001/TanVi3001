@@ -116,14 +116,14 @@
       </circle>
     </g>
 
-    <text x="1042.0" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
+    <text x="1042.0" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.697" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
   </g>
   </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="78" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="1.8">CURRENT FOCUS</text>
-    <path d="M415 65 H674" stroke="#976bea"/>
-    <circle cy="65" cx="415" r="3" fill="#fff">
-      <animate attributeName="cx" values="415;674;415" dur="6.5s" repeatCount="indefinite"/>
+    <text x="54" y="76" font-size="30" font-weight="800" fill="#faf8ff" letter-spacing="1.2">CURRENT FOCUS</text>
+    <path d="M354 65 H674" stroke="#976bea"/>
+    <circle cy="65" cx="354" r="3" fill="#fff">
+      <animate attributeName="cx" values="354;674;354" dur="6.5s" repeatCount="indefinite"/>
     </circle>
     <path d="M674 54 Q675 64 685 65 Q675 66 674 76 Q673 66 663 65 Q673 64 674 54" fill="#dec7ff"/>
     <text x="945" y="69" font-family="Consolas, monospace" font-size="16" letter-spacing="1.4" text-anchor="middle" fill="#d0baff">PIPELINE • ARCHITECTURE • MLOPS</text>

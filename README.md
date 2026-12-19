@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=23&amp;duration=2800&amp;pause=900&amp;color=C4B5FD&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=Deep+Learning+%7C+Computer+Vision+%7C+LLMs;Exploring+Fly+Brain+%2F+Drosophila+Neural+Modeling;Building+SolMEV+%26+Real-World+AI+Systems" alt="Typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;duration=2800&amp;pause=900&amp;color=C4B5FD&amp;center=true&amp;vCenter=true&amp;width=1200&amp;lines=Deep+Learning+%7C+Computer+Vision+%7C+LLMs;Exploring+Fly+Brain+%2F+Drosophila+Neural+Modeling;Building+SolMEV+%26+Real-World+AI+Systems" width="100%" alt="Typing animation" />
 </p>
 
 <p align="center">
@@ -26,8 +26,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 700px)" srcset="assets/about-card-mobile.svg?v=3" />
-    <img src="assets/about-card.svg?v=7" width="100%" alt="About Me — Lê Tấn Vĩ" />
+    <source media="(max-width: 700px)" srcset="assets/about-card-mobile.svg?v=4" />
+    <img src="assets/about-card.svg?v=8" width="100%" alt="About Me — Lê Tấn Vĩ" />
   </picture>
 </p>
 
@@ -43,8 +43,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 700px)" srcset="assets/focus-card-mobile.svg?v=2" />
-    <img src="assets/focus-card.svg?v=4" width="100%" alt="Current Focus — TanVi3001" />
+    <source media="(max-width: 700px)" srcset="assets/focus-card-mobile.svg?v=3" />
+    <img src="assets/focus-card.svg?v=5" width="100%" alt="Current Focus — TanVi3001" />
   </picture>
 </p>
 
@@ -53,16 +53,19 @@
 </p>
 
 <p align="center">
-  <img src="assets/section-dashboard.svg" width="100%" alt="Performance Dashboard" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/section-dashboard-mobile.svg?v=1" />
+    <img src="assets/section-dashboard.svg?v=1" width="100%" alt="Performance Dashboard" />
+  </picture>
 </p>
 
 <p align="center">
-  <img width="49%" src="assets/github-stats.svg?v=3" alt="GitHub statistics for TanVi3001" />
-  <img width="49%" src="assets/streak-stats.svg?v=1" alt="GitHub contribution streak for TanVi3001" />
+  <img width="49%" src="assets/github-stats.svg?v=4" alt="GitHub statistics for TanVi3001" />
+  <img width="49%" src="assets/streak-stats.svg?v=2" alt="GitHub contribution streak for TanVi3001" />
 </p>
 
 <p align="center">
-  <img width="100%" src="assets/top-langs.svg?v=3" alt="Top 10 most used languages in public repositories" />
+  <img width="100%" src="assets/top-langs.svg?v=4" alt="Top 10 most used languages in public repositories" />
 </p>
 
 <p align="center">
@@ -76,7 +79,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/section-techstack.svg" width="100%" alt="Tech Stack & Tools" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/section-techstack-mobile.svg?v=1" />
+    <img src="assets/section-techstack.svg?v=1" width="100%" alt="Tech Stack & Tools" />
+  </picture>
 </p>
 
 <div align="center">
@@ -112,11 +118,14 @@
 </p>
 
 <p align="center">
-  <img src="assets/section-snake.svg" width="100%" alt="Contribution Snake" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/section-snake-mobile.svg?v=1" />
+    <img src="assets/section-snake.svg?v=1" width="100%" alt="Contribution Snake" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="assets/contribution-snake-3d.svg?v=4" width="100%" alt="3D Isometric Contribution Snake for TanVi3001" />
+  <img src="assets/contribution-snake-3d.svg?v=5" width="100%" alt="3D Isometric Contribution Snake for TanVi3001" />
 </p>
 
 <p align="center">
@@ -124,7 +133,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/section-connect.svg" width="100%" alt="Connect & Links" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/section-connect-mobile.svg?v=1" />
+    <img src="assets/section-connect.svg?v=1" width="100%" alt="Connect & Links" />
+  </picture>
 </p>
 
 <p align="center">
@@ -144,5 +156,5 @@
 </p>
 
 <p align="center">
-  <img src="assets/profile-footer.svg" width="100%" alt="Code in silence. Let your results make the noise. — Learn, Build, Test, Repeat — TanVi3001 / UIT" />
+  <img src="assets/profile-footer.svg?v=1" width="100%" alt="Code in silence. Let your results make the noise. — Learn, Build, Test, Repeat — TanVi3001 / UIT" />
 </p>

@@ -7,7 +7,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-from generate_purple_theme import build_magical_border
+from generate_purple_theme import BODY, CAPTION, TITLE, build_magical_border
 
 USERNAME = os.environ.get("GITHUB_USER", "TanVi3001")
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
@@ -109,8 +109,8 @@ def build_top_langs_svg(top_langs: list[tuple[str, int, float]]) -> str:
         rows_svg.append(
             f'<g>'
             f'<circle cx="{lx}" cy="{ly}" r="6" fill="{col}"/>'
-            f'<text x="{lx + 18}" y="{ly + 5}" font-family="\'Segoe UI\', Inter, sans-serif" font-size="16.5" font-weight="700" fill="#f5f3ff">{name}</text>'
-            f'<text x="{lx + bar_len:.0f}" y="{ly + 5}" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="600" fill="#e9d5ff">{pct:.2f}%</text>'
+            f'<text x="{lx + 18}" y="{ly + 5}" font-family="\'Segoe UI\', Inter, sans-serif" font-size="{BODY}" font-weight="700" fill="#f5f3ff">{name}</text>'
+            f'<text x="{lx + bar_len:.0f}" y="{ly + 5}" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="{BODY}" font-weight="600" fill="#e9d5ff">{pct:.2f}%</text>'
             f'<rect x="{lx}" y="{ly + 14}" width="{bar_len:.0f}" height="6" rx="3" fill="#1e103b"/>'
             f'<rect x="{lx}" y="{ly + 14}" width="{fill_w:.1f}" height="6" rx="3" fill="{col}" opacity=".92">'
             f'<animate attributeName="opacity" values=".65;1;.65" dur="3.2s" begin="{-idx * 0.35:.2f}s" repeatCount="indefinite"/></rect>'
@@ -127,8 +127,8 @@ def build_top_langs_svg(top_langs: list[tuple[str, int, float]]) -> str:
     <clipPath id="tlBarClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="8"/></clipPath>
   </defs>
   <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#tlBg)"/>
-  <text x="56" y="50" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.0">TOP 10 MOST USED LANGUAGES</text>
-  <text x="1144" y="49" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#c4b5fd" opacity=".90">PUBLIC REPOS • {USERNAME.upper()}</text>
+  <text x="56" y="50" font-family="'Segoe UI', Inter, sans-serif" font-size="{BODY}" font-weight="800" fill="#f5f3ff" letter-spacing="1.0">TOP 10 MOST USED LANGUAGES</text>
+  <text x="1144" y="49" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" fill="#c4b5fd" opacity=".90">PUBLIC REPOS • {USERNAME.upper()}</text>
   <g clip-path="url(#tlBarClip)">
     {"".join(bar_segs)}
   </g>
@@ -151,9 +151,9 @@ def build_stats_svg(summary: dict) -> str:
         ry = 98 + idx * 38
         rows.append(
             f'<g>'
-            f'<text x="44" y="{ry}" font-family="\'Segoe UI\', Inter, sans-serif" font-size="16" fill="{col}">{icon}</text>'
-            f'<text x="72" y="{ry}" font-family="\'Segoe UI\', Inter, sans-serif" font-size="15" font-weight="600" fill="#ede9fe">{label}</text>'
-            f'<text x="536" y="{ry}" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#ffffff">{val}</text>'
+            f'<text x="44" y="{ry}" font-family="\'Segoe UI\', Inter, sans-serif" font-size="{BODY}" fill="{col}">{icon}</text>'
+            f'<text x="72" y="{ry}" font-family="\'Segoe UI\', Inter, sans-serif" font-size="{BODY}" font-weight="600" fill="#ede9fe">{label}</text>'
+            f'<text x="536" y="{ry}" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="{BODY}" font-weight="700" fill="#ffffff">{val}</text>'
             f'</g>'
         )
 
@@ -166,8 +166,8 @@ def build_stats_svg(summary: dict) -> str:
     </radialGradient>
   </defs>
   <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="16" fill="url(#stBg)"/>
-  <text x="40" y="46" font-family="'Segoe UI', Inter, sans-serif" font-size="19" font-weight="800" fill="#f5f3ff" letter-spacing="0.8">{USERNAME.upper()} GITHUB STATS</text>
-  <text x="540" y="45" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88">LIVE METRICS</text>
+  <text x="40" y="46" font-family="'Segoe UI', Inter, sans-serif" font-size="{BODY}" font-weight="800" fill="#f5f3ff" letter-spacing="0.8">{USERNAME.upper()} GITHUB STATS</text>
+  <text x="540" y="45" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" fill="#c4b5fd" opacity=".88">LIVE METRICS</text>
   <line x1="40" y1="62" x2="540" y2="62" stroke="#7c3aed" stroke-width="1.2" opacity=".55"/>
   {"".join(rows)}
   {border}
@@ -270,6 +270,11 @@ def fetch_streak_stats() -> dict:
 
 
 def build_streak_svg(streak: dict) -> str:
+    def date_lines(value: str, x: int) -> str:
+        # A full date range is wider than a streak column.
+        start, sep, end = value.partition(" → ")
+        return f'{start} <tspan x="{x}" dy="19">→ {end}</tspan>' if sep else value
+
     w, h = 580, 260
     border = build_magical_border(w, h, 16, corner_scale=0.72, compact=False, firefly_dur=11.5)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Contribution Streak — {USERNAME}">
@@ -285,14 +290,14 @@ def build_streak_svg(streak: dict) -> str:
     </filter>
   </defs>
   <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="16" fill="url(#skBg)"/>
-  <text x="40" y="46" font-family="'Segoe UI', Inter, sans-serif" font-size="19" font-weight="800" fill="#f5f3ff" letter-spacing="0.8">CONTRIBUTION STREAK</text>
-  <text x="540" y="45" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#c4b5fd" opacity=".88">DAILY PULSE</text>
+  <text x="40" y="46" font-family="'Segoe UI', Inter, sans-serif" font-size="{BODY}" font-weight="800" fill="#f5f3ff" letter-spacing="0.8">CONTRIBUTION STREAK</text>
+  <text x="540" y="45" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" fill="#c4b5fd" opacity=".88">DAILY PULSE</text>
   <line x1="40" y1="62" x2="540" y2="62" stroke="#7c3aed" stroke-width="1.2" opacity=".55"/>
 
   <!-- Column 1: Total Contributions -->
-  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">{streak["total"]}</text>
-  <text x="115" y="172" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#d8b4fe">Total Contributions</text>
-  <text x="115" y="198" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">{streak["total_range"]}</text>
+  <text x="115" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="{TITLE}" font-weight="800" fill="#ffffff">{streak["total"]}</text>
+  <text x="115" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="{CAPTION}" font-weight="600" fill="#d8b4fe">Total Contributions</text>
+  <text x="115" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" fill="#b9aaca">{date_lines(streak["total_range"], 115)}</text>
 
   <line x1="205" y1="88" x2="205" y2="218" stroke="#7c3aed" stroke-width="1.2" opacity=".45"/>
 
@@ -302,16 +307,16 @@ def build_streak_svg(streak: dict) -> str:
     <animateTransform attributeName="transform" type="rotate" from="0 290 128" to="360 290 128" dur="12s" repeatCount="indefinite"/>
   </circle>
   <path d="M290 82 C294 87, 295 92, 290 96 C285 92, 286 87, 290 82 Z" fill="#f0abfc" filter="url(#skGlow)"/>
-  <text x="290" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="28" font-weight="800" fill="#ffffff">{streak["current"]}</text>
-  <text x="290" y="186" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#f0abfc">Current Streak</text>
-  <text x="290" y="210" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">{streak["current_date"]}</text>
+  <text x="290" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="{TITLE}" font-weight="800" fill="#ffffff">{streak["current"]}</text>
+  <text x="290" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="{CAPTION}" font-weight="700" fill="#f0abfc">Current Streak</text>
+  <text x="290" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" fill="#b9aaca">{date_lines(streak["current_date"], 290)}</text>
 
   <line x1="375" y1="88" x2="375" y2="218" stroke="#7c3aed" stroke-width="1.2" opacity=".45"/>
 
   <!-- Column 3: Longest Streak -->
-  <text x="465" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff">{streak["longest"]}</text>
-  <text x="465" y="172" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#d8b4fe">Longest Streak</text>
-  <text x="465" y="198" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9484a8">{streak["longest_range"]}</text>
+  <text x="465" y="138" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="{TITLE}" font-weight="800" fill="#ffffff">{streak["longest"]}</text>
+  <text x="465" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="{CAPTION}" font-weight="600" fill="#d8b4fe">Longest Streak</text>
+  <text x="465" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="{CAPTION}" fill="#b9aaca">{date_lines(streak["longest_range"], 465)}</text>
 
   {border}
 </svg>"""
