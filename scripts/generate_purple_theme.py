@@ -289,18 +289,45 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
             f'</polygon>'
         )
 
-    # A grid of attention weights on the upper glass slice.
+    # A diagonal scan briefly reveals the TV monogram on the top plane.
+    monogram = (
+        "11111010001",
+        "00100010001",
+        "00100010001",
+        "00100001010",
+        "00100001010",
+        "00100000100",
+        "00100000100",
+    )
     weights = []
-    for i in range(7):
-        for j in range(7):
-            x, y = (i - 3) * 9, (j - 3) * 9
-            cell = [cube_pt(x + a, y + b, 12) for a, b in [(-3,-3),(3,-3),(3,3),(-3,3)]]
-            peak = .8 if i == j or (i + 2*j) % 5 == 0 else .25
+    for i, row in enumerate(monogram):
+        for j, bit in enumerate(row):
+            x, y = (j - 5) * 6.45, (i - 3) * 4.1
+            color = "#a4fbff" if j < 5 else "#ffc1fc"
+            peak = "1" if bit == "1" else ".08"
+            delay = .04 * (i + j)
             weights.append(
-                f'<polygon points="{pstr(cell)}" fill="#a5faff" opacity=".15">'
-                f'<animate attributeName="opacity" values=".06;{peak};.06" dur="3s" '
-                f'begin="{-0.23*(i+j):.2f}s" repeatCount="indefinite"/></polygon>'
+                f'<rect x="{cx+x-2.7:.1f}" y="{cy-75+y-1.65:.1f}" width="5.4" height="3.3" '
+                f'rx="1" fill="{color}" opacity="{peak}">'
+                f'<animate attributeName="opacity" values=".12;.65;{peak};{peak};.12;.12" '
+                f'keyTimes="0;.06;.12;.39;.5;1" dur="4s" begin="{delay:.2f}s" repeatCount="indefinite"/></rect>'
             )
+    # Keep a visible isometric heat map between scans.
+    heatmap = []
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            corners = [cube_pt(i * 9 + a, j * 9 + b, 12)
+                       for a, b in [(-3,-3),(3,-3),(3,3),(-3,3)]]
+            strength = .82 if i == j or (i + 2*j) % 5 == 0 else .32
+            heatmap.append(f'<polygon points="{pstr(corners)}" fill="#a5faff" opacity="{strength}"/>')
+    ripples = []
+    for delay, color in [(2.8, "#78efff"), (3.02, "#f391ff")]:
+        ripples.append(
+            f'<ellipse cx="{min_x}" cy="{min_y}" rx="3" ry="1" fill="none" stroke="{color}" opacity="0">'
+            f'<animate attributeName="rx" values="3;76;76" begin="{delay}s" dur="4s" keyTimes="0;.34;1" repeatCount="indefinite"/>'
+            f'<animate attributeName="ry" values="1;24;24" keyTimes="0;.34;1" begin="{delay}s" dur="4s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.05;.34;1" begin="{delay}s" dur="4s" repeatCount="indefinite"/></ellipse>'
+        )
     return f"""
   <g>
     <g transform="translate({cx:.1f} {cy - 10:.1f}) rotate(-16)">
@@ -310,15 +337,15 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
       </circle>
     </g>
     <path d="M{cx} 158 V{min_y}" stroke="#e7cdff" stroke-width="1" stroke-dasharray="2 4" opacity=".68"/>
-    <circle cx="{cx}" cy="163" r="2" fill="white" filter="url(#emblemGlow)">
-      <animate attributeName="cy" values="165;{min_y}" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" repeatCount="indefinite"/>
+    <circle cx="{cx}" cy="163" opacity="0" r="3" fill="white" filter="url(#emblemGlow)">
+      <animate attributeName="cy" values="104;{min_y};{min_y}" keyTimes="0;.22;1" begin="1.92s" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.2;.23;1" begin="1.92s" dur="4s" repeatCount="indefinite"/>
     </circle>
 
     <!-- 3D Loss Landscape Mesh -->
     <g filter="url(#emblemGlow)">
       {"".join(mesh_lines)}
-      <!-- Global Minimum Star -->
+      {"".join(ripples)}
       <circle cx="{min_x:.1f}" cy="{min_y:.1f}" r="5.5" fill="#f0abfc" opacity=".45">
         <animate attributeName="r" values="4;11;4" dur="2.4s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values=".65;0;.65" dur="2.4s" repeatCount="indefinite"/>
@@ -341,11 +368,15 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
       <line x1="{t_n[0]:.1f}" y1="{t_n[1]:.1f}" x2="{b_n[0]:.1f}" y2="{b_n[1]:.1f}" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
       <!-- Internal Multi-Head Attention Slices -->
       {"".join(slices_svg)}
-      {"".join(weights)}
+      <g>
+        <animate attributeName="opacity" values="1;.08;.08;1;1" keyTimes="0;.18;.47;.68;1" dur="4s" repeatCount="indefinite"/>
+        {"".join(heatmap)}
+      </g>
       <!-- Front Cube Faces (Translucent Glass) -->
       <polygon points="{pstr([t_n, t_e, t_s, t_w])}" fill="#a855f7" fill-opacity=".14" stroke="#e9d5ff" stroke-width="1.3"/>
       <polygon points="{pstr([t_w, t_s, b_s, b_w])}" fill="#7c3aed" fill-opacity=".16" stroke="#c084fc" stroke-width="1.2"/>
       <polygon points="{pstr([t_s, t_e, b_e, b_s])}" fill="#6d28d9" fill-opacity=".20" stroke="#f0abfc" stroke-width="1.2"/>
+      {"".join(weights)}
       <!-- Glowing Tensor Vertex Stars -->
       <circle cx="{t_s[0]:.1f}" cy="{t_s[1]:.1f}" r="2.6" fill="#ffffff"/>
       <circle cx="{t_n[0]:.1f}" cy="{t_n[1]:.1f}" r="2.2" fill="#bae6fd"/>
@@ -358,16 +389,16 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
 def build_about_card(*, mobile: bool = False) -> str:
     import random
 
-    width, height = (730, 1070) if mobile else (1200, 592)
-    center, middle = (365, 307) if mobile else (942, 286)
-    text_top = 613 if mobile else 139
+    width, height = (730, 982) if mobile else (1200, 540)
+    center, middle = (365, 272) if mobile else (942, 264)
+    text_top = 546 if mobile else 124
     border = build_magical_border(width, height, 18, corner_scale=1.15, compact=False, firefly_dur=13.0)
     emblem_3d = build_3d_ml_emblem().strip()
     rng = random.Random(3001)
     stars = []
     for _ in range(155):
         x = rng.randrange(24 if mobile else 685, width - 16)
-        y = rng.randrange(96 if mobile else 24, 514)
+        y = rng.randrange(96 if mobile else 24, middle+172)
         stars.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.6):.1f}" opacity="{rng.uniform(.18,.8):.2f}" fill="#d5e3ff"/>')
     rows = [
         ("{accent} passionate about AI, Deep Learning,", "Data Science, and real-world ML", "UIT Student"),
@@ -379,7 +410,7 @@ def build_about_card(*, mobile: bool = False) -> str:
     ]
     body = []
     for i, (first, second, highlight) in enumerate(rows):
-        y = text_top + (76 if mobile else 74) * i
+        y = text_top + (72 if mobile else 67) * i
         color = ["#a6eeff", "#b5d4ff", "#cebcff", "#f0aeff", "#d4bcff", "#a6eeff"][i]
         body.append(f'<path transform="translate(64 {y-8})" fill="{color}" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>')
         accent = f'<tspan font-weight="700" fill="{color}">{highlight}</tspan>'
@@ -413,14 +444,14 @@ def build_about_card(*, mobile: bool = False) -> str:
   </defs>
   <rect x="2" y="2" width="{width-4}" height="{height-4}" rx="18" fill="url(#cardBg)"/>
   <ellipse cx="{center-2}" cy="{middle-41}" rx="280" ry="260" fill="url(#orbGlow)" opacity=".7"/>
-  <ellipse cx="{center-2}" cy="{middle+132}" rx="196" ry="39" fill="url(#orbGlow)"/>
+  <ellipse cx="{center-2}" cy="{middle+115}" rx="196" ry="39" fill="url(#orbGlow)"/>
   {"".join(stars)}
-  <g transform="translate({center} {middle}) scale(1.85) translate(-1020 -166)">
+  <g transform="translate({center} {middle}) scale(1.66) translate(-1020 -166)">
     {emblem_3d}
   </g>
-  <text x="{center}" y="{middle+224}" text-anchor="middle" font-family="Consolas, monospace" font-size="{20 if mobile else 15}" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
+  <text x="{center}" y="{middle+193}" text-anchor="middle" font-family="Consolas, monospace" font-size="{20 if mobile else 15}" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="82" font-size="44" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
+    <text x="54" y="80" font-size="41" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
     <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
     <path fill="#debfff" d="M672 55 Q673 66 684 67 Q673 68 672 79 Q671 68 660 67 Q671 66 672 55"/>
     <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
