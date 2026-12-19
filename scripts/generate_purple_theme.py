@@ -355,16 +355,19 @@ def build_3d_ml_emblem(cx: float = 1020.0, cy: float = 166.0) -> str:
   </g>"""
 
 
-def build_about_card() -> str:
+def build_about_card(*, mobile: bool = False) -> str:
     import random
 
-    height = 592
-    border = build_magical_border(1200, height, 18, corner_scale=1.15, compact=False, firefly_dur=13.0)
+    width, height = (730, 1070) if mobile else (1200, 592)
+    center, middle = (365, 307) if mobile else (942, 286)
+    text_top = 613 if mobile else 139
+    border = build_magical_border(width, height, 18, corner_scale=1.15, compact=False, firefly_dur=13.0)
     emblem_3d = build_3d_ml_emblem().strip()
     rng = random.Random(3001)
     stars = []
     for _ in range(155):
-        x, y = rng.randrange(685, 1184), rng.randrange(24, 514)
+        x = rng.randrange(24 if mobile else 685, width - 16)
+        y = rng.randrange(96 if mobile else 24, 514)
         stars.append(f'<circle cx="{x}" cy="{y}" r="{rng.uniform(.4,1.6):.1f}" opacity="{rng.uniform(.18,.8):.2f}" fill="#d5e3ff"/>')
     rows = [
         ("{accent} passionate about AI, Deep Learning,", "Data Science, and real-world ML", "UIT Student"),
@@ -376,13 +379,13 @@ def build_about_card() -> str:
     ]
     body = []
     for i, (first, second, highlight) in enumerate(rows):
-        y = 139 + 74 * i
+        y = text_top + (76 if mobile else 74) * i
         color = ["#a6eeff", "#b5d4ff", "#cebcff", "#f0aeff", "#d4bcff", "#a6eeff"][i]
         body.append(f'<path transform="translate(64 {y-8})" fill="{color}" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>')
         accent = f'<tspan font-weight="700" fill="{color}">{highlight}</tspan>'
         for offset, line in [(0, first), (30, second)]:
             body.append(f'<text x="88" y="{y+offset}">{line.format(accent=accent)}</text>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-label="About Me — Lê Tấn Vĩ">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="About Me — Lê Tấn Vĩ">
   <defs>
     <radialGradient id="cardBg" cx="25%" cy="30%" r="85%">
       <stop offset="0%" stop-color="#190b38"/>
@@ -408,14 +411,14 @@ def build_about_card() -> str:
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect x="2" y="2" width="1196" height="{height-4}" rx="18" fill="url(#cardBg)"/>
-  <ellipse cx="940" cy="245" rx="280" ry="260" fill="url(#orbGlow)" opacity=".7"/>
-  <ellipse cx="940" cy="418" rx="196" ry="39" fill="url(#orbGlow)"/>
+  <rect x="2" y="2" width="{width-4}" height="{height-4}" rx="18" fill="url(#cardBg)"/>
+  <ellipse cx="{center-2}" cy="{middle-41}" rx="280" ry="260" fill="url(#orbGlow)" opacity=".7"/>
+  <ellipse cx="{center-2}" cy="{middle+132}" rx="196" ry="39" fill="url(#orbGlow)"/>
   {"".join(stars)}
-  <g transform="translate(942 286) scale(1.85) translate(-1020 -166)">
+  <g transform="translate({center} {middle}) scale(1.85) translate(-1020 -166)">
     {emblem_3d}
   </g>
-  <text x="942" y="510" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
+  <text x="{center}" y="{middle+224}" text-anchor="middle" font-family="Consolas, monospace" font-size="{20 if mobile else 15}" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="54" y="82" font-size="44" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
     <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
@@ -423,12 +426,13 @@ def build_about_card() -> str:
     <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
       <animate attributeName="cx" values="328;672;328" dur="8s" repeatCount="indefinite"/>
     </circle>
-    <g font-size="24" fill="#eeeaff">
+    <g font-size="{25 if mobile else 24}" fill="#eeeaff">
       {"".join(body)}
     </g>
   </g>
   {border}
 </svg>"""
+    return "\n".join(line.rstrip() for line in svg.splitlines())
 
 
 def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str:
@@ -624,6 +628,7 @@ def build_profile_footer() -> str:
 def main() -> None:
     write_svg("divider-purple.svg", build_divider())
     write_svg("about-card.svg", build_about_card())
+    write_svg("about-card-mobile.svg", build_about_card(mobile=True))
     write_svg("focus-card.svg", build_focus_card())
     write_svg("section-dashboard.svg", build_section_header("PERFORMANCE DASHBOARD", "GITHUB TELEMETRY • STREAK"))
     write_svg("section-techstack.svg", build_section_header("TECH STACK &amp; TOOLS", "AI • SYSTEMS • SOLMEV"))
