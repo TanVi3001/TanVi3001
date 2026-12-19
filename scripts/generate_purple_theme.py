@@ -451,13 +451,13 @@ def build_about_card(*, mobile: bool = False) -> str:
   </g>
   <text x="{center}" y="{middle+193}" text-anchor="middle" font-family="Consolas, monospace" font-size="{20 if mobile else 15}" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="80" font-size="41" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
+    <text x="54" y="80" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
     <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
     <path fill="#debfff" d="M672 55 Q673 66 684 67 Q673 68 672 79 Q671 68 660 67 Q671 66 672 55"/>
     <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
       <animate attributeName="cx" values="328;672;328" dur="8s" repeatCount="indefinite"/>
     </circle>
-    <g font-size="{25 if mobile else 24}" fill="#eeeaff">
+    <g font-size="{24 if mobile else 22}" fill="#eeeaff">
       {"".join(body)}
     </g>
   </g>
@@ -574,37 +574,78 @@ def build_3d_data_analytics_emblem(cx: float = 1042.0, cy: float = 152.0) -> str
       </circle>
     </g>
 
-    <text x="{cx + 8:.1f}" y="216" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
+    <text x="{cx:.1f}" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#d8b4fe" opacity=".88" letter-spacing="1.1">3D DATA ANALYTICS • INSIGHT ENGINE</text>
   </g>"""
 
 
-def build_focus_card() -> str:
-    border = build_magical_border(1200, 232, 18, corner_scale=0.88, compact=False, firefly_dur=12.0)
-    emblem_3d = build_3d_data_analytics_emblem(1042.0, 152.0)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-label="Current Focus — TanVi3001">
+def build_focus_card(*, mobile: bool = False) -> str:
+    """Keep the original chart and stack it above the focus list on narrow screens."""
+    import random
+
+    width, height = (730, 792) if mobile else (1200, 402)
+    cx, cy, scale = (365, 277, 1.9) if mobile else (945, 202, 1.65)
+    border = build_magical_border(width, height, 18, corner_scale=1.08, compact=False, firefly_dur=12.0)
+    emblem = build_3d_data_analytics_emblem().strip()
+    rng = random.Random(3001)
+    stars = "".join(
+        f'<circle cx="{cx + rng.randrange(-200, 201)}" cy="{cy + rng.randrange(-103, 111)}" '
+        f'r="{rng.uniform(.5, 1.65):.1f}" fill="#d7e3ff" opacity="{rng.uniform(.2,.85):.2f}"/>'
+        for _ in range(82)
+    )
+    rows = [
+        ('Strengthening <tspan font-weight="700">Deep Learning &amp; ML fundamentals</tspan>', '(end-to-end pipeline)'),
+        ('Practicing <tspan font-weight="700">feature engineering</tspan>, neural architectures,', 'and <tspan font-weight="700">model evaluation</tspan>'),
+        ('Building <tspan font-weight="700">portfolio projects</tspan> with clean structure', ''),
+        ('Learning <tspan font-weight="700">MLOps basics</tspan> and model deployment', ''),
+    ]
+    colors = ("#93eaff", "#b8c6ff", "#d6b4ff", "#f8adf5")
+    baselines = (495, 579, 663, 728) if mobile else (139, 218, 296, 350)
+    body = []
+    for idx, ((line, extra), y) in enumerate(zip(rows, baselines)):
+        color = colors[idx]
+        body.append(f'<g transform="translate(65 {y-8})" fill="{color}">'
+                    f'<path d="M0 -10 L10 0 0 10 -10 0Z" stroke="{color}" stroke-width="1.6" fill="#11082b"/>'
+                    f'<path d="M0 -5 L5 0 0 5 -5 0Z"/>'
+                    f'<circle r="13" fill="none" stroke="{color}" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;.95;0;0" keyTimes="0;.1;.25;1" dur="6s" begin="{idx*1.5}s" repeatCount="indefinite"/>'
+                    f'</circle></g>')
+        for offset, content in [(0, line), (31, extra)]:
+            if content:
+                body.append(f'<text x="95" y="{y + offset}" style="--accent:{color}">{content}</text>')
+    subtitle_x, subtitle_y = (365, 118) if mobile else (cx, 69)
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Current Focus — TanVi3001">
   <defs>
-    <radialGradient id="focusBg" cx="75%" cy="40%" r="85%">
-      <stop offset="0%" stop-color="#190b38"/>
-      <stop offset="55%" stop-color="#0b0519"/>
-      <stop offset="100%" stop-color="#060310"/>
+    <radialGradient id="focusBg" cx="28%" cy="22%" r="90%">
+      <stop stop-color="#1c0d3b"/><stop offset="1" stop-color="#060412"/>
     </radialGradient>
+    <radialGradient id="chartLight">
+      <stop stop-color="#7144f4" stop-opacity=".48"/><stop offset="1" stop-color="#872afa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="65" x2="65" y1="{baselines[0]-8}" y2="{baselines[-1]-8}">
+      <stop stop-color="#83f0ff"/><stop offset="1" stop-color="#ee90ff"/>
+    </linearGradient>
   </defs>
-  <rect x="2" y="2" width="1196" height="228" rx="18" fill="url(#focusBg)"/>
-  {emblem_3d}
-  <text x="56" y="52" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f5f3ff" letter-spacing="1.2">CURRENT FOCUS</text>
-  <text x="1142" y="51" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c4b5fd" opacity=".92">PIPELINE • ARCHITECTURE • MLOPS</text>
-  <line x1="56" y1="66" x2="1142" y2="66" stroke="#7c3aed" stroke-width="1.2" opacity=".6"/>
-  <circle cx="1142" cy="66" r="2.4" fill="#e879f9">
-    <animate attributeName="cx" values="1142;56;1142" dur="6.5s" repeatCount="indefinite"/>
-  </circle>
-  <g font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17.5" fill="#ede9fe">
-    <text x="56" y="102"><tspan fill="#e879f9" font-weight="700">◈</tspan> Strengthening <tspan font-weight="700" fill="#d8b4fe">Deep Learning &amp; ML fundamentals</tspan> (end-to-end pipeline)</text>
-    <text x="56" y="138"><tspan fill="#e879f9" font-weight="700">◈</tspan> Practicing <tspan font-weight="700" fill="#d8b4fe">feature engineering</tspan>, neural architectures, and <tspan font-weight="700" fill="#d8b4fe">model evaluation</tspan></text>
-    <text x="56" y="174"><tspan fill="#e879f9" font-weight="700">◈</tspan> Building portfolio projects with clean structure</text>
-    <text x="56" y="210"><tspan fill="#e879f9" font-weight="700">◈</tspan> Learning <tspan font-weight="700" fill="#d8b4fe">MLOps basics</tspan> and model deployment</text>
+  <style>tspan {{fill:var(--accent, #ddc5ff)}}</style>
+  <rect x="2" y="2" width="{width-4}" height="{height-4}" rx="18" fill="url(#focusBg)"/>
+  <ellipse cx="{cx}" cy="{cy+22}" rx="244" ry="155" fill="url(#chartLight)"/>
+  {stars}
+  <g transform="translate({cx} {cy}) scale({scale}) translate(-1042 -143)">
+    {emblem}
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="54" y="78" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="1.8">CURRENT FOCUS</text>
+    <path d="M415 65 H674" stroke="#976bea"/>
+    <circle cy="65" cx="415" r="3" fill="#fff">
+      <animate attributeName="cx" values="415;674;415" dur="6.5s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M674 54 Q675 64 685 65 Q675 66 674 76 Q673 66 663 65 Q673 64 674 54" fill="#dec7ff"/>
+    <text x="{subtitle_x}" y="{subtitle_y}" font-family="Consolas, monospace" font-size="{19 if mobile else 16}" letter-spacing="1.4" text-anchor="middle" fill="#d0baff">PIPELINE • ARCHITECTURE • MLOPS</text>
+    <path d="M65 {baselines[0]-8} V{baselines[-1]-8}" stroke="url(#rail)" stroke-width="2" opacity=".64"/>
+    <g font-size="{24 if mobile else 22}" fill="#eeeaff">{"".join(body)}</g>
   </g>
   {border}
 </svg>"""
+    return "\n".join(line.rstrip() for line in svg.splitlines())
 
 
 def build_profile_footer() -> str:
@@ -661,6 +702,7 @@ def main() -> None:
     write_svg("about-card.svg", build_about_card())
     write_svg("about-card-mobile.svg", build_about_card(mobile=True))
     write_svg("focus-card.svg", build_focus_card())
+    write_svg("focus-card-mobile.svg", build_focus_card(mobile=True))
     write_svg("section-dashboard.svg", build_section_header("PERFORMANCE DASHBOARD", "GITHUB TELEMETRY • STREAK"))
     write_svg("section-techstack.svg", build_section_header("TECH STACK &amp; TOOLS", "AI • SYSTEMS • SOLMEV"))
     write_svg("section-snake.svg", build_section_header("CONTRIBUTION SNAKE", "COMMIT ACTIVITY GRID"))

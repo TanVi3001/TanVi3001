@@ -26,8 +26,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 700px)" srcset="assets/about-card-mobile.svg?v=2" />
-    <img src="assets/about-card.svg?v=6" width="100%" alt="About Me — Lê Tấn Vĩ" />
+    <source media="(max-width: 700px)" srcset="assets/about-card-mobile.svg?v=3" />
+    <img src="assets/about-card.svg?v=7" width="100%" alt="About Me — Lê Tấn Vĩ" />
   </picture>
 </p>
 
@@ -42,7 +42,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/focus-card.svg?v=2" width="100%" alt="Current Focus — TanVi3001" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/focus-card-mobile.svg?v=1" />
+    <img src="assets/focus-card.svg?v=3" width="100%" alt="Current Focus — TanVi3001" />
+  </picture>
 </p>
 
 <p align="center">

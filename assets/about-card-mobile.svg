@@ -87,13 +87,13 @@
   </g>
   <text x="365" y="465" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="bold" fill="#dbccff" letter-spacing="1">3D LOSS LANDSCAPE • ATTENTION TENSOR</text>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="54" y="80" font-size="41" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
+    <text x="54" y="80" font-size="37" font-weight="800" fill="#faf8ff" letter-spacing="2">ABOUT ME</text>
     <path d="M328 67 H672" stroke="#9062da" opacity=".8"/>
     <path fill="#debfff" d="M672 55 Q673 66 684 67 Q673 68 672 79 Q671 68 660 67 Q671 66 672 55"/>
     <circle cy="67" cx="328" r="3" fill="white" filter="url(#emblemGlow)">
       <animate attributeName="cx" values="328;672;328" dur="8s" repeatCount="indefinite"/>
     </circle>
-    <g font-size="25" fill="#eeeaff">
+    <g font-size="24" fill="#eeeaff">
       <path transform="translate(64 538)" fill="#a6eeff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="546"><tspan font-weight="700" fill="#a6eeff">UIT Student</tspan> passionate about AI, Deep Learning,</text><text x="88" y="576">Data Science, and real-world ML</text><path transform="translate(64 610)" fill="#b5d4ff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="618">Main interests: <tspan font-weight="700" fill="#b5d4ff">Deep Learning, Computer Vision,</tspan></text><text x="88" y="648">Data Analytics</text><path transform="translate(64 682)" fill="#cebcff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="690">Exploring <tspan font-weight="700" fill="#cebcff">Large Language Models (LLMs)</tspan> and</text><text x="88" y="720">Fly Brain / Drosophila modeling</text><path transform="translate(64 754)" fill="#f0aeff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="762">Building &amp; experimenting with <tspan font-weight="700" fill="#f0aeff">SolMEV</tspan> and</text><text x="88" y="792">high-performance systems</text><path transform="translate(64 826)" fill="#d4bcff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="834">Strengths: <tspan font-weight="700" fill="#d4bcff">Problem Solving, Logical Thinking,</tspan></text><text x="88" y="864">Team Collaboration</text><path transform="translate(64 898)" fill="#a6eeff" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/><text x="88" y="906">Mission: Build useful projects</text><text x="88" y="936">and grow into a strong <tspan font-weight="700" fill="#a6eeff">AI Engineer</tspan></text>
     </g>
   </g>
