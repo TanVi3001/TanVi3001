@@ -54,18 +54,9 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 700px)" srcset="assets/section-dashboard-mobile.svg?v=1" />
-    <img src="assets/section-dashboard.svg?v=1" width="100%" alt="Performance Dashboard" />
+    <source media="(max-width: 700px)" srcset="assets/dashboard-mobile.svg" />
+    <img src="assets/dashboard.svg" width="100%" alt="TanVi3001 — GitHub stats, contribution streak and top 10 languages" />
   </picture>
-</p>
-
-<p align="center">
-  <img width="49%" src="assets/github-stats.svg?v=4" alt="GitHub statistics for TanVi3001" />
-  <img width="49%" src="assets/streak-stats.svg?v=2" alt="GitHub contribution streak for TanVi3001" />
-</p>
-
-<p align="center">
-  <img width="100%" src="assets/top-langs.svg?v=4" alt="Top 10 most used languages in public repositories" />
 </p>
 
 <p align="center">

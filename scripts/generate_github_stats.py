@@ -7,6 +7,7 @@ import os
 import urllib.request
 from pathlib import Path
 
+from dashboard import build_dashboard
 from generate_purple_theme import BODY, CAPTION, TITLE, build_magical_border
 
 USERNAME = os.environ.get("GITHUB_USER", "TanVi3001")
@@ -325,10 +326,14 @@ def build_streak_svg(streak: dict) -> str:
 def main() -> None:
     summary, top_langs = fetch_profile_and_langs()
     streak = fetch_streak_stats()
+    for mobile in (False, True):
+        name = "dashboard-mobile.svg" if mobile else "dashboard.svg"
+        svg = build_dashboard(USERNAME, summary, top_langs, streak, mobile=mobile)
+        (ASSETS_DIR / name).write_text(svg, encoding="utf-8")
     (ASSETS_DIR / "top-langs.svg").write_text(build_top_langs_svg(top_langs), encoding="utf-8")
     (ASSETS_DIR / "github-stats.svg").write_text(build_stats_svg(summary), encoding="utf-8")
     (ASSETS_DIR / "streak-stats.svg").write_text(build_streak_svg(streak), encoding="utf-8")
-    print(f"Generated top-langs.svg, github-stats.svg & streak-stats.svg: {summary}, streak={streak}")
+    print(f"Generated dashboards, top-langs.svg, github-stats.svg & streak-stats.svg: {summary}, streak={streak}")
 
 
 if __name__ == "__main__":
