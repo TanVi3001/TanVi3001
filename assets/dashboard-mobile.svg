@@ -74,7 +74,7 @@
 <text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">4</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.2500s" dur="0.0833s"/>
-<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">5</text>
+<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">6</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.3333s" dur="0.0833s"/>
 <text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">7</text>
@@ -83,13 +83,13 @@
 <text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">9</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.5000s" dur="0.0833s"/>
-<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">10</text>
+<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">11</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.5833s" dur="0.0833s"/>
-<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">12</text>
+<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">13</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.6667s" dur="0.0833s"/>
-<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">14</text>
+<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">15</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.7500s" dur="0.0833s"/>
 <text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">16</text>
@@ -98,11 +98,11 @@
 <text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">18</text>
 </g>
 <g opacity="0"><set attributeName="opacity" to="1" begin="0.9167s" dur="0.0833s"/>
-<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">19</text>
+<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">20</text>
 </g>
 <g>
 <set attributeName="opacity" to="0" begin="0s" dur="1s"/>
-<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">21</text>
+<text x="346" y="525" font-size="26" fill="#fff" font-weight="700" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">22</text>
 </g>
 <path d="M46 545 H346" stroke="#392758" stroke-width="1"/>
 <path transform="translate(386 504)" d="M12 1L15 8L23 9L17 15L19 23L12 19L5 23L7 15L1 9L9 8Z" stroke="#ffd180" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="opacity" values=".65;1;.65" dur="3s" begin="-0.6s" repeatCount="indefinite"/></path>
@@ -149,7 +149,7 @@
 </g>
 <text x="385" y="130" font-size="16" fill="#b8a2ff" font-weight="600" text-anchor="start" font-family="Consolas,monospace" letter-spacing="1.1">CONTRIBUTION STREAK</text>
 <text x="385" y="177" font-size="22" fill="#eee9ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Total Contributions</text>
-<text x="383" y="225" font-size="45" fill="#fcf8ff" font-weight="800" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">2,269</text>
+<text x="383" y="225" font-size="45" fill="#fcf8ff" font-weight="800" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">2,297</text>
 <text x="385" y="253" font-size="17" fill="#bbaad9" font-weight="400" text-anchor="start" font-family="Consolas,monospace" letter-spacing="0">2025-12-21 → Present</text>
 <text x="385" y="298" font-size="22" fill="#eee9ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Longest Streak</text>
 <text x="383" y="346" font-size="45" fill="#ffbe83" font-weight="800" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">15</text>
@@ -282,14 +282,15 @@
 <path d="M50.85,-104.26 A116 116 0 0 1 83.44,-80.58" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M50.85,-104.26 A116 116 0 0 1 83.44,-80.58" fill="none" stroke="#ff7979" stroke-width="12" filter="url(#glow)"/>
 <path d="M88.86,-74.56 A116 116 0 0 1 109.00,-39.67" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M88.86,-74.56 A116 116 0 0 1 109.00,-39.67" fill="none" stroke="#ff994f" stroke-width="12" filter="url(#glow)"/>
+<path d="M88.86,-74.56 A116 116 0 0 1 109.00,-39.67" fill="none" stroke="#ff7979" stroke-width="12" filter="url(#glow)"/>
 <path d="M111.51,-31.97 A116 116 0 0 1 115.72,8.09" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M111.51,-31.97 A116 116 0 0 1 115.72,8.09" fill="none" stroke="#ff994f" stroke-width="12" filter="url(#glow)"/>
 <path d="M114.87,16.14 A116 116 0 0 1 102.42,54.46" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M114.87,16.14 A116 116 0 0 1 102.42,54.46" fill="none" stroke="#ffbd60" stroke-width="12" filter="url(#glow)"/>
 <path d="M98.37,61.47 A116 116 0 0 1 71.42,91.41" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M98.37,61.47 A116 116 0 0 1 71.42,91.41" fill="none" stroke="#ffe492" stroke-width="12" filter="url(#glow)"/>
+<path d="M98.37,61.47 A116 116 0 0 1 71.42,91.41" fill="none" stroke="#ffbd60" stroke-width="12" filter="url(#glow)"/>
 <path d="M64.87,96.17 A116 116 0 0 1 28.06,112.55" fill="none" stroke="#513571" stroke-width="12"/>
+<path d="M64.87,96.17 A116 116 0 0 1 28.06,112.55" fill="none" stroke="#ffe492" stroke-width="12" filter="url(#glow)"/>
 <path d="M20.14,114.24 A116 116 0 0 1 -20.14,114.24" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M-28.06,112.55 A116 116 0 0 1 -64.87,96.17" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M-71.42,91.41 A116 116 0 0 1 -98.37,61.47" fill="none" stroke="#513571" stroke-width="12"/>
@@ -303,121 +304,121 @@
     <g filter="url(#glow)"><animateTransform attributeName="transform" type="scale" values="1 1;.95 1.12;1 1" dur="1.8s" repeatCount="indefinite"/>
     <path fill="url(#hot)" d="M-3 -22Q11 -15 8 -4Q13 -6 13 -11C24 4 14 19 0 19C-16 19 -22 4 -12 -9Q-12 -4 -8 -3Q0 -11 -3 -22Z"/>
     <path fill="#fff0a4" d="M0 -4Q-1 2 -5 6C-16 21 13 23 7 7Q6 4 0 -4Z"/></g></g>
-<text x="0" y="20" font-size="74" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">6</text>
+<text x="0" y="20" font-size="74" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">7</text>
 <text x="0" y="46" font-size="16" fill="#ffd3a5" font-weight="600" text-anchor="middle" font-family="Consolas,monospace" letter-spacing="1.1">DAYS</text>
 <text x="0" y="74" font-size="17" fill="#ede4ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Current Streak</text>
-<text x="0" y="172" font-size="16" fill="#cebde8" font-weight="600" text-anchor="middle" font-family="Consolas,monospace" letter-spacing="1.1">2026-12-20</text>
+<text x="0" y="172" font-size="16" fill="#cebde8" font-weight="600" text-anchor="middle" font-family="Consolas,monospace" letter-spacing="1.1">2026-12-21</text>
 </g>
 <path d="M24 619 H706" stroke="url(#rule)" stroke-width="1"/>
 <text x="48" y="670" font-size="24" fill="#faf8ff" font-weight="800" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0.8">TOP 10 MOST USED LANGUAGES</text>
 <text x="682" y="668" font-size="16" fill="#c9b6ef" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="1.1">PUBLIC REPOS</text>
 <g transform="translate(365 836)"><g transform="scale(1 .76)"><ellipse rx="163" ry="163" fill="none" stroke="#7659a8" stroke-dasharray="3 7"/>
 <defs><g id="slices" fill="none" stroke-width="43"><circle r="121" stroke="#382558"/>
-<path d="M11.91,-120.41 A121 121 0 0 1 -10.54,120.54" stroke="#ab83ff"/>
-<path d="M-13.28,120.27 A121 121 0 0 1 -117.26,-29.84" stroke="#f187ed"/>
-<path d="M-116.56,-32.49 A121 121 0 0 1 -70.59,-98.27" stroke="#ffa35d"/>
-<path d="M-68.35,-99.85 A121 121 0 0 1 -32.61,-116.52" stroke="#69e1ff"/>
-<path d="M-29.95,-117.23 A121 121 0 0 1 -13.74,-120.22" stroke="#ffda66"/>
-<path d="M-11.00,-120.50 A121 121 0 0 1 -3.29,-120.96" stroke="#ff7888"/>
-<path d="M-1.11,-120.99 A121 121 0 0 1 1.31,-120.99" stroke="#8595ff"/>
-<path d="M2.76,-120.97 A121 121 0 0 1 4.68,-120.91" stroke="#72e5c0"/>
-<path d="M5.69,-120.87 A121 121 0 0 1 6.77,-120.81" stroke="#eab2ff"/>
-<path d="M7.38,-120.77 A121 121 0 0 1 8.13,-120.73" stroke="#8ec7ff"/>
+<path d="M11.91,-120.41 A121 121 0 1 1 -46.19,111.84" stroke="#ab83ff"/>
+<path d="M-48.71,110.76 A121 121 0 0 1 -112.89,-43.55" stroke="#f187ed"/>
+<path d="M-111.88,-46.10 A121 121 0 0 1 -67.11,-100.68" stroke="#ffa35d"/>
+<path d="M-64.81,-102.18 A121 121 0 0 1 -33.43,-116.29" stroke="#69e1ff"/>
+<path d="M-30.78,-117.02 A121 121 0 0 1 -16.88,-119.82" stroke="#ffda66"/>
+<path d="M-14.16,-120.17 A121 121 0 0 1 -7.71,-120.75" stroke="#ff7888"/>
+<path d="M-5.63,-120.87 A121 121 0 0 1 -3.51,-120.95" stroke="#8595ff"/>
+<path d="M-2.23,-120.98 A121 121 0 0 1 -0.54,-121.00" stroke="#72e5c0"/>
+<path d="M0.55,-121.00 A121 121 0 0 1 2.12,-120.98" stroke="#eab2ff"/>
+<path d="M3.15,-120.96 A121 121 0 0 1 4.69,-120.91" stroke="#8ec7ff"/>
 </g></defs>
 <g transform="translate(0 21)" opacity="0.44"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/><use href="#slices"/></g></g>
 <g transform="translate(0 0)" opacity="1"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/><use href="#slices"/></g></g>
 <g><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="19s" repeatCount="indefinite"/><circle cx="163" r="5" fill="#fff" filter="url(#glow)"/></g></g>
 <g opacity="1"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">50.18%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">55.03%</text>
 <text x="0" y="33" font-size="20" fill="#ab83ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Python</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">27.58%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">24.63%</text>
 <text x="0" y="33" font-size="16.875" fill="#f187ed" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Jupyter Notebook</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">11.12%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">9.78%</text>
 <text x="0" y="33" font-size="20" fill="#ffa35d" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Java</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">5.57%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">4.90%</text>
 <text x="0" y="33" font-size="20" fill="#69e1ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Solidity</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">2.53%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">2.23%</text>
 <text x="0" y="33" font-size="20" fill="#ffda66" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">JavaScript</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">1.38%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">1.21%</text>
 <text x="0" y="33" font-size="20" fill="#ff7888" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">HTML</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.53%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.47%</text>
 <text x="0" y="33" font-size="20" fill="#8595ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">CSS</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.42%</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.37%</text>
 <text x="0" y="33" font-size="20" fill="#72e5c0" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">TSQL</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.24%</text>
-<text x="0" y="33" font-size="20" fill="#eab2ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">PLSQL</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.34%</text>
+<text x="0" y="33" font-size="20" fill="#eab2ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">TeX</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="30s" repeatCount="indefinite"/>
-<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.16%</text>
-<text x="0" y="33" font-size="20" fill="#8ec7ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">MDX</text>
+<text x="0" y="5" font-size="32" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0.34%</text>
+<text x="0" y="33" font-size="20" fill="#8ec7ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Shell</text>
 </g>
 </g>
 <circle cx="44" cy="1013" r="5.4" fill="#ab83ff"/>
 <text x="60" y="1020" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Python</text>
-<text x="348" y="1020" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">50.18%</text>
+<text x="348" y="1020" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">55.03%</text>
 <path d="M60 1032 H348" stroke="#33254f" stroke-width="4"/>
-<path d="M60 1032 H204.51915605400572" stroke="#ab83ff" stroke-width="4"/>
+<path d="M60 1032 H218.47261398659523" stroke="#ab83ff" stroke-width="4"/>
 <circle cx="44" cy="1064" r="5.4" fill="#f187ed"/>
 <text x="60" y="1071" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Jupyter Notebook</text>
-<text x="348" y="1071" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">27.58%</text>
+<text x="348" y="1071" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">24.63%</text>
 <path d="M60 1083 H348" stroke="#33254f" stroke-width="4"/>
-<path d="M60 1083 H139.42162512394634" stroke="#f187ed" stroke-width="4"/>
+<path d="M60 1083 H130.9220246415571" stroke="#f187ed" stroke-width="4"/>
 <circle cx="44" cy="1115" r="5.4" fill="#ffa35d"/>
 <text x="60" y="1122" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Java</text>
-<text x="348" y="1122" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">11.12%</text>
+<text x="348" y="1122" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">9.78%</text>
 <path d="M60 1134 H348" stroke="#33254f" stroke-width="4"/>
-<path d="M60 1134 H92.02641707410771" stroke="#ffa35d" stroke-width="4"/>
+<path d="M60 1134 H88.17676251198644" stroke="#ffa35d" stroke-width="4"/>
 <circle cx="44" cy="1166" r="5.4" fill="#69e1ff"/>
 <text x="60" y="1173" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Solidity</text>
-<text x="348" y="1173" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">5.57%</text>
+<text x="348" y="1173" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">4.90%</text>
 <path d="M60 1185 H348" stroke="#33254f" stroke-width="4"/>
-<path d="M60 1185 H76.04625435360101" stroke="#69e1ff" stroke-width="4"/>
+<path d="M60 1185 H74.11745488363971" stroke="#69e1ff" stroke-width="4"/>
 <circle cx="44" cy="1217" r="5.4" fill="#ffda66"/>
 <text x="60" y="1224" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">JavaScript</text>
-<text x="348" y="1224" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">2.53%</text>
+<text x="348" y="1224" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">2.23%</text>
 <path d="M60 1236 H348" stroke="#33254f" stroke-width="4"/>
-<path d="M60 1236 H67.29192512172943" stroke="#ffda66" stroke-width="4"/>
+<path d="M60 1236 H66.41541768268132" stroke="#ffda66" stroke-width="4"/>
 <circle cx="386" cy="1013" r="5.4" fill="#ff7888"/>
 <text x="402" y="1020" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">HTML</text>
-<text x="690" y="1020" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">1.38%</text>
+<text x="690" y="1020" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">1.21%</text>
 <path d="M402 1032 H690" stroke="#33254f" stroke-width="4"/>
-<path d="M402 1032 H405.9687325652185" stroke="#ff7888" stroke-width="4"/>
+<path d="M402 1032 H405.4916810926738" stroke="#ff7888" stroke-width="4"/>
 <circle cx="386" cy="1064" r="5.4" fill="#8595ff"/>
 <text x="402" y="1071" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">CSS</text>
-<text x="690" y="1071" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.53%</text>
+<text x="690" y="1071" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.47%</text>
 <path d="M402 1083 H690" stroke="#33254f" stroke-width="4"/>
-<path d="M402 1083 H403.52685431480313" stroke="#8595ff" stroke-width="4"/>
+<path d="M402 1083 H403.34332264889514" stroke="#8595ff" stroke-width="4"/>
 <circle cx="386" cy="1115" r="5.4" fill="#72e5c0"/>
 <text x="402" y="1122" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">TSQL</text>
-<text x="690" y="1122" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.42%</text>
+<text x="690" y="1122" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.37%</text>
 <path d="M402 1134 H690" stroke="#33254f" stroke-width="4"/>
-<path d="M402 1134 H403.2176864416578" stroke="#72e5c0" stroke-width="4"/>
+<path d="M402 1134 H403.071317518949" stroke="#72e5c0" stroke-width="4"/>
 <circle cx="386" cy="1166" r="5.4" fill="#eab2ff"/>
-<text x="402" y="1173" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">PLSQL</text>
-<text x="690" y="1173" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.24%</text>
+<text x="402" y="1173" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">TeX</text>
+<text x="690" y="1173" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.34%</text>
 <path d="M402 1185 H690" stroke="#33254f" stroke-width="4"/>
-<path d="M402 1185 H402.6840170222767" stroke="#eab2ff" stroke-width="4"/>
+<path d="M402 1185 H402.9904890114088" stroke="#eab2ff" stroke-width="4"/>
 <circle cx="386" cy="1217" r="5.4" fill="#8ec7ff"/>
-<text x="402" y="1224" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">MDX</text>
-<text x="690" y="1224" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.16%</text>
+<text x="402" y="1224" font-size="21" fill="#faf8ff" font-weight="600" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0">Shell</text>
+<text x="690" y="1224" font-size="20" fill="#f3edff" font-weight="600" text-anchor="end" font-family="Consolas,monospace" letter-spacing="0">0.34%</text>
 <path d="M402 1236 H690" stroke="#33254f" stroke-width="4"/>
-<path d="M402 1236 H402.4747590356826" stroke="#8ec7ff" stroke-width="4"/>
+<path d="M402 1236 H402.970812812713" stroke="#8ec7ff" stroke-width="4"/>
 
   <defs>
     <filter id="borderGlow" x="-150%" y="-150%" width="400%" height="400%">
