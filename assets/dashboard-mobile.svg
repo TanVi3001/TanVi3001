@@ -278,19 +278,12 @@
 <path d="M131.28,-13.80 L134.26,-14.11" stroke="#c79dff" opacity=".6"/>
 <path d="M131.82,-6.91 L134.81,-7.07" stroke="#c79dff" opacity=".6"/>
 <path d="M4.05,-115.93 A116 116 0 0 1 43.45,-107.55" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M4.05,-115.93 A116 116 0 0 1 43.45,-107.55" fill="none" stroke="#ff609f" stroke-width="12" filter="url(#glow)"/>
 <path d="M50.85,-104.26 A116 116 0 0 1 83.44,-80.58" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M50.85,-104.26 A116 116 0 0 1 83.44,-80.58" fill="none" stroke="#ff7979" stroke-width="12" filter="url(#glow)"/>
 <path d="M88.86,-74.56 A116 116 0 0 1 109.00,-39.67" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M88.86,-74.56 A116 116 0 0 1 109.00,-39.67" fill="none" stroke="#ff7979" stroke-width="12" filter="url(#glow)"/>
 <path d="M111.51,-31.97 A116 116 0 0 1 115.72,8.09" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M111.51,-31.97 A116 116 0 0 1 115.72,8.09" fill="none" stroke="#ff994f" stroke-width="12" filter="url(#glow)"/>
 <path d="M114.87,16.14 A116 116 0 0 1 102.42,54.46" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M114.87,16.14 A116 116 0 0 1 102.42,54.46" fill="none" stroke="#ffbd60" stroke-width="12" filter="url(#glow)"/>
 <path d="M98.37,61.47 A116 116 0 0 1 71.42,91.41" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M98.37,61.47 A116 116 0 0 1 71.42,91.41" fill="none" stroke="#ffbd60" stroke-width="12" filter="url(#glow)"/>
 <path d="M64.87,96.17 A116 116 0 0 1 28.06,112.55" fill="none" stroke="#513571" stroke-width="12"/>
-<path d="M64.87,96.17 A116 116 0 0 1 28.06,112.55" fill="none" stroke="#ffe492" stroke-width="12" filter="url(#glow)"/>
 <path d="M20.14,114.24 A116 116 0 0 1 -20.14,114.24" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M-28.06,112.55 A116 116 0 0 1 -64.87,96.17" fill="none" stroke="#513571" stroke-width="12"/>
 <path d="M-71.42,91.41 A116 116 0 0 1 -98.37,61.47" fill="none" stroke="#513571" stroke-width="12"/>
@@ -302,12 +295,12 @@
 <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/><path d="M97.69,-108.50 A146 146 0 0 1 146.00,0.00" fill="none" stroke="#d2beff" opacity=".7"/><circle cx="146" r="4" fill="white" filter="url(#glow)"/></g>
     <g transform="translate(0 -63)">
     <g filter="url(#glow)"><animateTransform attributeName="transform" type="scale" values="1 1;.95 1.12;1 1" dur="1.8s" repeatCount="indefinite"/>
-    <path fill="url(#hot)" d="M-3 -22Q11 -15 8 -4Q13 -6 13 -11C24 4 14 19 0 19C-16 19 -22 4 -12 -9Q-12 -4 -8 -3Q0 -11 -3 -22Z"/>
+    <path fill="#826a9a" d="M-3 -22Q11 -15 8 -4Q13 -6 13 -11C24 4 14 19 0 19C-16 19 -22 4 -12 -9Q-12 -4 -8 -3Q0 -11 -3 -22Z"/>
     <path fill="#fff0a4" d="M0 -4Q-1 2 -5 6C-16 21 13 23 7 7Q6 4 0 -4Z"/></g></g>
-<text x="0" y="20" font-size="74" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">7</text>
+<text x="0" y="20" font-size="74" fill="#fff" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">0</text>
 <text x="0" y="46" font-size="16" fill="#ffd3a5" font-weight="600" text-anchor="middle" font-family="Consolas,monospace" letter-spacing="1.1">DAYS</text>
 <text x="0" y="74" font-size="17" fill="#ede4ff" font-weight="600" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="0">Current Streak</text>
-<text x="0" y="172" font-size="16" fill="#cebde8" font-weight="600" text-anchor="middle" font-family="Consolas,monospace" letter-spacing="1.1">2026-12-22</text>
+<text x="0" y="172" font-size="16" fill="#cebde8" font-weight="600" text-anchor="middle" font-family="Consolas,monospace" letter-spacing="1.1">2026-12-23</text>
 </g>
 <path d="M24 619 H706" stroke="url(#rule)" stroke-width="1"/>
 <text x="48" y="670" font-size="24" fill="#faf8ff" font-weight="800" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="0.8">TOP 10 MOST USED LANGUAGES</text>
